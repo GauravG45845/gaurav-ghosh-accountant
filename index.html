@@ -10,57 +10,104 @@
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
   <!-- Navbar -->
-  <header class="bg-slate-900 text-white sticky top-0 z-50 shadow-md">
+  <header class="bg-slate-950/95 backdrop-blur-md text-white sticky top-0 z-50 border-b border-slate-800">
     <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-      <a href="#" class="text-xl font-bold tracking-wide text-amber-400">GAURAV GHOSH</a>
-      <nav class="hidden md:flex space-x-6 text-sm font-medium">
+      <a href="#" class="text-xl font-extrabold tracking-wider text-white flex items-center gap-2">
+        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded font-black">GG</span>
+        <span>GAURAV <span class="text-amber-400">GHOSH</span></span>
+      </a>
+      <nav class="hidden md:flex space-x-7 text-sm font-medium text-slate-300">
         <a href="#about" class="hover:text-amber-400 transition">About</a>
         <a href="#services" class="hover:text-amber-400 transition">Services</a>
-        <a href="#skills" class="hover:text-amber-400 transition">Skills</a>
+        <a href="#why-me" class="hover:text-amber-400 transition">Why Hire Me</a>
         <a href="#experience" class="hover:text-amber-400 transition">Experience</a>
         <a href="#contact" class="hover:text-amber-400 transition">Contact</a>
       </nav>
-      <a href="https://wa.me." target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition flex items-center gap-2">
-        <i class="fab fa-whatsapp text-lg"></i> Hire Me
+      <a href="https://wa.me." target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow transition flex items-center gap-2">
+        <i class="fab fa-whatsapp text-lg"></i> <span>WhatsApp</span>
       </a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white py-20 px-4">
-    <div class="max-w-5xl mx-auto text-center">
-      <span class="inline-block bg-amber-400/20 text-amber-300 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-4">
-        Available for Freelance & Part-Time Outsourced Accounting
-      </span>
-      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
-        Hi, I'm <span class="text-amber-400">Gaurav Ghosh</span>
-      </h1>
-      <p class="text-xl md:text-2xl text-slate-300 font-medium mb-6">
-        Accountant | GST, TDS, TallyPrime & Financial Reporting Specialist
-      </p>
-      <p class="max-w-2xl mx-auto text-slate-400 text-base md:text-lg mb-8 leading-relaxed">
-        Helping small businesses, startups, and professionals manage accurate books, timely GST/TDS filings, bank reconciliations, and clear financial reports—remotely and reliably.
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="https://wa.me." target="_blank" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-7 py-3.5 rounded-lg shadow-lg transition flex items-center justify-center gap-2">
-          <i class="fab fa-whatsapp text-xl"></i> Chat on WhatsApp
-        </a>
-        <a href="#services" class="border border-slate-500 hover:border-white text-white font-semibold px-7 py-3.5 rounded-lg transition">
-          Explore My Services
-        </a>
+  <!-- Hero Section with Photo Placeholder -->
+  <section class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white py-20 px-4 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 items-center">
+      
+      <!-- Left Text -->
+      <div class="md:col-span-7 text-center md:text-left">
+        <div class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-5">
+          <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+          Available for Freelance & Outsourced Accounting
+        </div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
+          Gaurav Ghosh
+        </h1>
+        <p class="text-xl md:text-2xl text-amber-400 font-semibold mb-5">
+          Accountant | GST, TDS, TallyPrime & Financial Reporting Specialist
+        </p>
+        <p class="text-slate-300 text-base md:text-lg mb-8 leading-relaxed max-w-2xl">
+          Helping businesses, startups, and CA firms with accurate bookkeeping, timely GST/TDS compliance, bank reconciliation, and insightful Excel MIS reports—remotely and cost-effectively.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+          <a href="#contact" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold px-7 py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+            <i class="fas fa-paper-plane"></i> Get Free Consultation
+          </a>
+          <a href="#services" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold px-7 py-3.5 rounded-xl transition text-center">
+            View Services
+          </a>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-slate-800 max-w-md mx-auto md:mx-0">
+          <div>
+            <p class="text-2xl md:text-3xl font-extrabold text-amber-400">5+</p>
+            <p class="text-xs text-slate-400 uppercase tracking-wider">Years Exp.</p>
+          </div>
+          <div>
+            <p class="text-2xl md:text-3xl font-extrabold text-amber-400">100%</p>
+            <p class="text-xs text-slate-400 uppercase tracking-wider">Data Privacy</p>
+          </div>
+          <div>
+            <p class="text-2xl md:text-3xl font-extrabold text-amber-400">On-Time</p>
+            <p class="text-xs text-slate-400 uppercase tracking-wider">Tax Filings</p>
+          </div>
+        </div>
       </div>
+
+      <!-- Right Profile Card -->
+      <div class="md:col-span-5 flex justify-center">
+        <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl shadow-2xl max-w-sm w-full text-center">
+          <!-- Replace 'profile.jpg' with your uploaded photo filename on GitHub -->
+          <div class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-amber-400 shadow-lg bg-slate-700 flex items-center justify-center mb-4">
+            <img src="profile.jpg" alt="Gaurav Ghosh" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+            <div style="display:none;" class="w-full h-full items-center justify-center text-4xl font-extrabold text-amber-400">
+              GG
+            </div>
+          </div>
+          <h2 class="text-xl font-bold text-white">Gaurav Ghosh</h2>
+          <p class="text-sm text-amber-400 font-medium mb-4">Remote Accounting & Tax Partner</p>
+          <div class="text-left text-xs text-slate-300 space-y-2 bg-slate-900/70 p-4 rounded-xl border border-slate-700/70">
+            <p><i class="fas fa-map-marker-alt text-amber-400 w-5"></i> Katihar, Bihar (Serving All India)</p>
+            <p><i class="fas fa-check-circle text-emerald-400 w-5"></i> TallyPrime Multi-User Expert</p>
+            <p><i class="fas fa-check-circle text-emerald-400 w-5"></i> GST, TDS & ITR Compliance</p>
+            <p><i class="fas fa-language text-amber-400 w-5"></i> English, Hindi, Bengali</p>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
   <!-- About Section -->
-  <section id="about" class="py-16 px-4 max-w-5xl mx-auto">
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 md:p-10">
-      <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-4 border-l-4 border-amber-400 pl-4">About Me</h2>
+  <section id="about" class="py-16 px-4 max-w-6xl mx-auto">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 md:p-12">
+      <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Who I Am</span>
+      <h2 class="text-3xl font-bold text-slate-900 mt-1 mb-5">Reliable Part-Time & Outsourced Accounting Support</h2>
       <p class="text-slate-600 leading-relaxed text-base md:text-lg mb-4">
-        I am a results-oriented Accountant with <strong>5+ years of overall professional experience</strong> specializing in end-to-end accounting operations, Multi-User TallyPrime management, GST compliance, TDS management, bank reconciliation, and financial reporting.
+        I am a results-oriented Accountant with <strong>5+ years of professional experience</strong> in day-to-day accounting operations, Multi-User TallyPrime management, GST compliance, TDS filing, bank reconciliation, and financial reporting.
       </p>
       <p class="text-slate-600 leading-relaxed text-base md:text-lg">
-        Alongside my full-time accounting role, I offer flexible <strong>part-time and freelance outsourcing support</strong> for businesses and CA firms looking for accurate, confidential, and on-time financial record management without the overhead of a full-time hire.
+        Alongside my full-time accounting career, I partner with <strong>small business owners, startups, traders, and Chartered Accountants</strong> on a flexible part-time or project basis—helping you keep your financial records clean, compliant, and audit-ready without hiring full-time staff.
       </p>
     </div>
   </section>
@@ -69,114 +116,110 @@
   <section id="services" class="py-16 px-4 bg-slate-100">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-12">
-        <h2 class="text-3xl font-bold text-slate-900 mb-3">Outsourced & Freelance Services</h2>
-        <p class="text-slate-600 max-w-2xl mx-auto">Reliable remote accounting and compliance support tailored to your business workflow.</p>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">What I Offer</span>
+        <h2 class="text-3xl font-bold text-slate-900 mt-1 mb-3">Freelance & Outsourced Services</h2>
+        <p class="text-slate-600 max-w-2xl mx-auto">End-to-end remote accounting solutions tailored to save your time and reduce compliance stress.</p>
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Service 1 -->
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition">
-          <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-lg flex items-center justify-center text-xl mb-4">
+        <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 hover:-translate-y-1 hover:shadow-md transition">
+          <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-xl mb-4">
             <i class="fas fa-book"></i>
           </div>
           <h3 class="text-xl font-bold text-slate-900 mb-2">Bookkeeping & TallyPrime</h3>
           <p class="text-slate-600 text-sm leading-relaxed">
-            Day-to-day cash/bank voucher entries, journal entries, ledger scrutiny, and complete accounting setup in TallyPrime (Multi-User).
+            Daily cash/bank voucher entries, journal entries, ledger scrutiny, and complete books maintenance in TallyPrime (Multi-User).
           </p>
         </div>
 
-        <!-- Service 2 -->
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition">
-          <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-xl mb-4">
+        <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 hover:-translate-y-1 hover:shadow-md transition">
+          <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4">
             <i class="fas fa-file-invoice-dollar"></i>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 mb-2">GST Compliance & Filing</h3>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">GST Return Filing & Recon</h3>
           <p class="text-slate-600 text-sm leading-relaxed">
-            Accurate preparation and timely filing of GSTR-1, GSTR-2B reconciliation, GSTR-3B returns, and vendor GST invoice verification.
+            Timely GSTR-1 & GSTR-3B filing, GSTR-2B input tax credit reconciliation, and vendor GST invoice verification.
           </p>
         </div>
 
-        <!-- Service 3 -->
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition">
-          <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center text-xl mb-4">
+        <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 hover:-translate-y-1 hover:shadow-md transition">
+          <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-4">
             <i class="fas fa-percent"></i>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 mb-2">TDS & ITR Preparation</h3>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">TDS & ITR Filing</h3>
           <p class="text-slate-600 text-sm leading-relaxed">
-            Quarterly TDS return preparation and filing (Form 24Q & 26Q) along with Income Tax Return (ITR) preparation for individuals and businesses.
+            Quarterly TDS return preparation and filing (Form 24Q & 26Q) and accurate Income Tax Return (ITR) preparation.
           </p>
         </div>
 
-        <!-- Service 4 -->
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition">
-          <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center text-xl mb-4">
+        <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 hover:-translate-y-1 hover:shadow-md transition">
+          <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-xl mb-4">
             <i class="fas fa-chart-line"></i>
           </div>
           <h3 class="text-xl font-bold text-slate-900 mb-2">Financial Reporting & BRS</h3>
           <p class="text-slate-600 text-sm leading-relaxed">
-            Monthly Bank Reconciliation Statements (BRS), Trial Balance, Profit & Loss, Income & Expenditure statements, and Balance Sheet schedules.
+            Monthly Bank Reconciliation Statements (BRS), Trial Balance, Profit & Loss, Income & Expenditure, and Balance Sheet schedules.
           </p>
         </div>
 
-        <!-- Service 5 -->
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition">
-          <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-lg flex items-center justify-center text-xl mb-4">
+        <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 hover:-translate-y-1 hover:shadow-md transition">
+          <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center text-xl mb-4">
             <i class="fas fa-hand-holding-usd"></i>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 mb-2">AP / AR & Fee Trackers</h3>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">AP / AR & Dues Management</h3>
           <p class="text-slate-600 text-sm leading-relaxed">
-            Accounts Payable & Receivable tracking, vendor payment scheduling, stock inventory records, and institutional fee/dues management.
+            Accounts Payable & Receivable tracking, vendor payment scheduling, stock inventory records, and fee/dues trackers.
           </p>
         </div>
 
-        <!-- Service 6 -->
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition">
-          <div class="w-12 h-12 bg-cyan-100 text-cyan-600 rounded-lg flex items-center justify-center text-xl mb-4">
+        <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 hover:-translate-y-1 hover:shadow-md transition">
+          <div class="w-12 h-12 bg-cyan-100 text-cyan-600 rounded-xl flex items-center justify-center text-xl mb-4">
             <i class="fas fa-table"></i>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 mb-2">Advanced Excel & MIS Reports</h3>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">Advanced Excel & MIS</h3>
           <p class="text-slate-600 text-sm leading-relaxed">
-            Custom MIS dashboards, data cleanup, exception reports, and automated tracking sheets using VLOOKUP, XLOOKUP, and Pivot Tables.
+            Custom MIS reports, exception reports, and automated trackers built using VLOOKUP, XLOOKUP, and Pivot Tables.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Skills & Tools -->
-  <section id="skills" class="py-16 px-4 max-w-5xl mx-auto">
-    <h2 class="text-3xl font-bold text-slate-900 mb-8 text-center">Core Accounting & Technical Skills</h2>
-    <div class="grid sm:grid-cols-2 gap-6">
-      <div class="bg-white p-6 rounded-xl border border-slate-200">
-        <h3 class="font-bold text-slate-900 mb-3 text-lg"><i class="fas fa-laptop-code text-amber-500 mr-2"></i>Accounting & Reporting</h3>
-        <div class="flex flex-wrap gap-2">
-          <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-full">TallyPrime (Multi-User)</span>
-          <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-full">Trial Balance</span>
-          <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-full">Balance Sheet & P&L</span>
-          <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-full">Bank Reconciliation (BRS)</span>
-          <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-full">Ledger Scrutiny</span>
-        </div>
+  <!-- Why Hire Me -->
+  <section id="why-me" class="py-16 px-4 max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-slate-900">Why Outsource Your Accounting to Me?</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white p-6 rounded-xl border border-slate-200 text-center">
+        <i class="fas fa-wallet text-3xl text-amber-500 mb-3"></i>
+        <h3 class="font-bold text-slate-900 mb-1">Cost-Effective</h3>
+        <p class="text-xs text-slate-600">Pay only for the work you need—save up to 60% compared to a full-time hire.</p>
       </div>
-      <div class="bg-white p-6 rounded-xl border border-slate-200">
-        <h3 class="font-bold text-slate-900 mb-3 text-lg"><i class="fas fa-calculator text-amber-500 mr-2"></i>Taxation & MS Office</h3>
-        <div class="flex flex-wrap gap-2">
-          <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-full">GSTR-1, 2B, 3B</span>
-          <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-full">TDS (24Q / 26Q)</span>
-          <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-full">ITR Filing</span>
-          <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-full">Advanced Excel (VLOOKUP, XLOOKUP, Pivot)</span>
-          <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-full">MIS Reporting</span>
-        </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 text-center">
+        <i class="fas fa-shield-alt text-3xl text-emerald-500 mb-3"></i>
+        <h3 class="font-bold text-slate-900 mb-1">100% Confidential</h3>
+        <p class="text-xs text-slate-600">Strict data security and disciplined financial record handling.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 text-center">
+        <i class="fas fa-clock text-3xl text-blue-500 mb-3"></i>
+        <h3 class="font-bold text-slate-900 mb-1">Zero Missed Deadlines</h3>
+        <p class="text-xs text-slate-600">Proactive tracking of monthly GST, quarterly TDS, and reporting dates.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 text-center">
+        <i class="fas fa-headset text-3xl text-purple-500 mb-3"></i>
+        <h3 class="font-bold text-slate-900 mb-1">Easy Communication</h3>
+        <p class="text-xs text-slate-600">Available on WhatsApp, Call, and Email in English, Hindi, and Bengali.</p>
       </div>
     </div>
   </section>
 
   <!-- Experience & Education -->
   <section id="experience" class="py-16 px-4 bg-slate-100">
-    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
-      <!-- Work Experience -->
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
       <div>
         <h2 class="text-2xl font-bold text-slate-900 mb-6 border-l-4 border-amber-400 pl-3">Work Experience</h2>
-        <div class="space-y-6">
+        <div class="space-y-5">
           <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
             <span class="text-xs font-bold text-amber-600 uppercase">May 2022 – Present</span>
             <h3 class="text-lg font-bold text-slate-900 mt-1">Accountant</h3>
@@ -184,7 +227,7 @@
             <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
               <li>Complete day-to-day accounting in Multi-User TallyPrime.</li>
               <li>Monthly BRS, Trial Balance, Income & Expenditure, and Balance Sheet schedules.</li>
-              <li>AP/AR management, vendor GST invoice verification, and statutory compliance.</li>
+              <li>AP/AR management, vendor GST verification, and statutory compliance.</li>
               <li>Student fee trackers & MIS reports in Advanced Excel.</li>
             </ul>
           </div>
@@ -201,7 +244,6 @@
         </div>
       </div>
 
-      <!-- Education & Certifications -->
       <div>
         <h2 class="text-2xl font-bold text-slate-900 mb-6 border-l-4 border-amber-400 pl-3">Education & Certifications</h2>
         <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
@@ -218,56 +260,106 @@
             <p class="text-sm text-slate-600">Entech Computer Education, Patna • 2017</p>
           </div>
           <div>
-            <h3 class="font-bold text-slate-900">Languages Known</h3>
-            <p class="text-sm text-slate-600">English (Working Proficiency), Hindi (Fluent), Bengali (Fluent)</p>
+            <h3 class="font-bold text-slate-900">Core Software & Tools</h3>
+            <p class="text-sm text-slate-600">TallyPrime (Multi-User), GST Portal, Traces/TDS, Income Tax Portal, Advanced MS Excel (VLOOKUP, XLOOKUP, Pivot)</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="py-16 px-4 max-w-4xl mx-auto text-center">
-    <div class="bg-slate-900 text-white rounded-2xl p-8 md:p-12 shadow-xl">
-      <h2 class="text-3xl font-bold mb-3">Let’s Work Together</h2>
-      <p class="text-slate-300 max-w-xl mx-auto mb-8">
-        Looking for a reliable part-time or freelance accountant for Tally entries, GST/TDS filings, or Excel MIS reports? Reach out directly!
-      </p>
+  <!-- Contact & Direct Inquiry Form -->
+  <section id="contact" class="py-16 px-4 max-w-5xl mx-auto">
+    <div class="bg-slate-950 text-white rounded-3xl p-8 md:p-12 shadow-2xl grid md:grid-cols-2 gap-10 items-center">
+      
+      <!-- Left Contact Info -->
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Get In Touch</span>
+        <h2 class="text-3xl font-bold mt-1 mb-4">Let’s Discuss Your Accounting Needs</h2>
+        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+          Need a reliable part-time accountant for Tally entries, GST/TDS filings, or Excel MIS reports? Send a quick inquiry or reach out directly.
+        </p>
 
-      <div class="grid sm:grid-cols-3 gap-4 text-left mb-8">
-        <a href="tel:+918392038031" class="bg-slate-800 hover:bg-slate-700 p-4 rounded-xl transition flex items-center gap-3">
-          <i class="fas fa-phone-alt text-amber-400 text-xl"></i>
-          <div>
-            <p class="text-xs text-slate-400">Call / WhatsApp</p>
-            <p class="text-sm font-semibold">+91-8392038031</p>
-          </div>
-        </a>
-        <a href="tel:+917585054974" class="bg-slate-800 hover:bg-slate-700 p-4 rounded-xl transition flex items-center gap-3">
-          <i class="fas fa-mobile-alt text-amber-400 text-xl"></i>
-          <div>
-            <p class="text-xs text-slate-400">Alternate Phone</p>
-            <p class="text-sm font-semibold">+91-7585054974</p>
-          </div>
-        </a>
-        <a href="mailto:Gauravghosh307@gmail.com" class="bg-slate-800 hover:bg-slate-700 p-4 rounded-xl transition flex items-center gap-3">
-          <i class="fas fa-envelope text-amber-400 text-xl"></i>
-          <div>
-            <p class="text-xs text-slate-400">Email Me</p>
-            <p class="text-sm font-semibold break-all">Gauravghosh307@gmail.com</p>
-          </div>
-        </a>
+        <div class="space-y-4 text-sm">
+          <a href="tel:+918392038031" class="flex items-center gap-3 text-slate-200 hover:text-amber-400 transition">
+            <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center text-amber-400">
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400">Primary Phone / WhatsApp</p>
+              <p class="font-semibold">+91-8392038031</p>
+            </div>
+          </a>
+
+          <a href="tel:+917585054974" class="flex items-center gap-3 text-slate-200 hover:text-amber-400 transition">
+            <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center text-amber-400">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400">Alternate Phone</p>
+              <p class="font-semibold">+91-7585054974</p>
+            </div>
+          </a>
+
+          <a href="mailto:Gauravghosh307@gmail.com" class="flex items-center gap-3 text-slate-200 hover:text-amber-400 transition">
+            <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center text-amber-400">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400">Email Address</p>
+              <p class="font-semibold">Gauravghosh307@gmail.com</p>
+            </div>
+          </a>
+        </div>
       </div>
 
-      <a href="https://wa.me." target="_blank" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-8 py-4 rounded-xl text-lg shadow-lg transition">
-        <i class="fab fa-whatsapp text-2xl"></i> Message on WhatsApp Now
-      </a>
+      <!-- Right Interactive WhatsApp Form -->
+      <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+        <h3 class="text-lg font-bold mb-4 text-white">Send Quick Inquiry via WhatsApp</h3>
+        <form onsubmit="sendToWhatsApp(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Your Name / Business Name</label>
+            <input type="text" id="clientName" required placeholder="e.g., Rahul Sharma / ABC Traders" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Service Required</label>
+            <select id="serviceType" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+              <option value="Bookkeeping & TallyPrime">Bookkeeping & TallyPrime</option>
+              <option value="GST Filing & Reconciliation">GST Filing & Reconciliation</option>
+              <option value="TDS & ITR Filing">TDS & ITR Filing</option>
+              <option value="Balance Sheet & Financial Reporting">Balance Sheet & Financial Reporting</option>
+              <option value="Advanced Excel & MIS Reports">Advanced Excel & MIS Reports</option>
+              <option value="Part-Time / Monthly Retainer">Part-Time / Monthly Retainer</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Message / Details</label>
+            <textarea id="clientMsg" rows="3" placeholder="Briefly describe your requirement..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+            <i class="fab fa-whatsapp text-xl"></i> Send Inquiry on WhatsApp
+          </button>
+        </form>
+      </div>
+
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-slate-950 text-slate-400 text-center py-6 text-sm">
-    <p>© 2026 Gaurav Ghosh • Katihar, Bihar | Available for Remote & Freelance Accounting Projects</p>
+  <footer class="bg-slate-950 text-slate-400 text-center py-6 text-sm border-t border-slate-900">
+    <p>© 2026 Gaurav Ghosh • Freelance Accountant & Tax Consultant • Katihar, Bihar</p>
   </footer>
+
+  <script>
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value;
+      const service = document.getElementById('serviceType').value;
+      const msg = document.getElementById('clientMsg').value;
+      const text = `Hello Gaurav, my name is ${name}. I am looking for *${service}* services. ${msg ? 'Details: ' + msg : ''}`;
+      window.open(`https://wa.me{encodeURIComponent(text)}`, '_blank');
+    }
+  </script>
 
 </body>
 </html>
