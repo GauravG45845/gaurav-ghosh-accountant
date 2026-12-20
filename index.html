@@ -1,3 +1,4 @@
+html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -91,10 +92,10 @@
       color: var(--white);
       padding: 9px 18px;
       border-radius: 8px;
-      border: none;
-      cursor: pointer;
+      text-decoration: none;
       font-weight: 600;
       font-size: 0.9rem;
+      display: inline-block;
       transition: background 0.3s;
     }
 
@@ -446,8 +447,7 @@
       text-align: center;
       padding: 12px;
       border-radius: 10px;
-      border: none;
-      cursor: pointer;
+      text-decoration: none;
       font-weight: 700;
       font-size: 0.92rem;
       background: var(--primary);
@@ -624,8 +624,8 @@
       color: var(--white);
       padding: 13px 20px;
       border-radius: 50px;
-      border: none;
-      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
       font-weight: 700;
       font-size: 0.95rem;
       box-shadow: 0 8px 25px rgba(16, 185, 129, 0.45);
@@ -683,9 +683,9 @@
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button type="button" onclick="openWhatsApp('Hello Gaurav, I visited your website and want to discuss accounting services.')" class="btn-whatsapp-nav">
+      <a href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-nav">
         💬 WhatsApp Me
-      </button>
+      </a>
     </div>
   </header>
 
@@ -820,7 +820,7 @@
             <li>Annual Income Tax Return (ITR)</li>
           </ul>
         </div>
-        <button type="button" onclick="openWhatsApp('Hello Gaurav, I want a quote for Tax & Compliance Filing (GST/TDS/ITR).')" class="btn-plan">Ask for Quote</button>
+        <a href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn-plan">Ask for Quote</a>
       </div>
 
       <div class="plan-card featured">
@@ -835,7 +835,7 @@
             <li>Monthly P&L, Balance Sheet & Excel MIS</li>
           </ul>
         </div>
-        <button type="button" onclick="openWhatsApp('Hello Gaurav, I am interested in your Monthly Part-Time Retainer accounting plan.')" class="btn-plan">Get Monthly Quote</button>
+        <a href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn-plan">Get Monthly Quote</a>
       </div>
 
       <div class="plan-card">
@@ -849,7 +849,7 @@
             <li>Flexible Per-Hour or Per-Project Billing</li>
           </ul>
         </div>
-        <button type="button" onclick="openWhatsApp('Hello Gaurav, I want to discuss project-based accounting or CA firm outsourcing support.')" class="btn-plan">Discuss Project</button>
+        <a href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn-plan">Discuss Project</a>
       </div>
     </div>
   </section>
@@ -972,7 +972,7 @@
 
       <div class="contact-form">
         <h3>Send Quick Inquiry on WhatsApp</h3>
-        <form onsubmit="sendToWhatsApp(event)">
+        <form id="inquiryForm">
           <div class="form-group">
             <label>Your Name / Business Name</label>
             <input type="text" id="clientName" required placeholder="e.g., Rahul Sharma / ABC Enterprises" />
@@ -999,32 +999,25 @@
   </section>
 
   <!-- Floating WhatsApp Button -->
-  <button type="button" onclick="openWhatsApp('Hello Gaurav, I found your website and would like to inquire about accounting services.')" class="floating-wa">
+  <a href="https://wa.me." target="_blank" rel="noopener noreferrer" class="floating-wa">
     💬 Chat on WhatsApp
-  </button>
+  </a>
 
   <footer>
     <p>© 2026 Gaurav Ghosh • Freelance Accountant & Tax Consultant • Katihar, Bihar</p>
   </footer>
 
   <script>
-   html
-  <script>
-    function openWhatsApp(message) {
-      var u = "https://api." + "whatsapp.com" + encodeURIComponent(message);
-      window.open(u, "_blank");
-    }
-
-    function sendToWhatsApp(e) {
+    document.getElementById('inquiryForm').addEventListener('submit', function(e) {
       e.preventDefault();
       var name = document.getElementById('clientName').value;
       var service = document.getElementById('serviceType').value;
       var msg = document.getElementById('clientMsg').value;
       var text = "Hello Gaurav, my name is " + name + ". I need help with *" + service + "*." + (msg ? " Details: " + msg : "");
-      openWhatsApp(text);
-    }
+      window.open("https://wa.me" + encodeURIComponent(text), "_blank");
+    });
   </script>
-Use code with caution.
 
 </body>
 </html>
+Use code with caution.
