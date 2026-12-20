@@ -71,13 +71,13 @@
 
     .nav-links {
       display: flex;
-      gap: 24px;
+      gap: 22px;
     }
 
     .nav-links a {
       color: #cbd5e1;
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 500;
       transition: color 0.3s;
     }
@@ -241,6 +241,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top center;
     }
 
     .fallback-initials {
@@ -327,7 +328,7 @@
       margin-bottom: 16px;
     }
 
-    /* Services Grid */
+    /* Services & Plans Grid */
     .bg-gray {
       background-color: #f1f5f9;
     }
@@ -371,6 +372,108 @@
     .card p {
       font-size: 0.93rem;
       color: var(--text-muted);
+    }
+
+    /* Engagement / Pricing Plans */
+    .plan-card {
+      background: var(--white);
+      padding: 32px 26px;
+      border-radius: 18px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-card.featured {
+      border: 2px solid var(--accent);
+      position: relative;
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.15);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -13px;
+      right: 20px;
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 50px;
+      text-transform: uppercase;
+    }
+
+    .plan-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .plan-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .plan-list {
+      list-style: none;
+      margin-bottom: 24px;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    .plan-list li {
+      margin-bottom: 10px;
+      padding-left: 22px;
+      position: relative;
+    }
+
+    .plan-list li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 800;
+      position: absolute;
+      left: 0;
+    }
+
+    .btn-plan {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      background: var(--primary);
+      color: var(--white);
+      transition: 0.3s;
+    }
+
+    .plan-card.featured .btn-plan {
+      background: var(--accent);
+      color: var(--primary);
+    }
+
+    .btn-plan:hover {
+      opacity: 0.9;
+    }
+
+    /* How It Works Steps */
+    .step-num {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: var(--accent);
+      font-weight: 800;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
     }
 
     /* Experience & Education */
@@ -509,6 +612,28 @@
       background: var(--green-hover);
     }
 
+    /* Floating WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--green);
+      color: var(--white);
+      padding: 13px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.45);
+      z-index: 999;
+      transition: transform 0.25s;
+    }
+
+    .floating-wa:hover {
+      transform: scale(1.05);
+      background: var(--green-hover);
+    }
+
     footer {
       background: #060911;
       color: #94a3b8;
@@ -549,6 +674,8 @@
       <nav class="nav-links">
         <a href="#about">About</a>
         <a href="#services">Services</a>
+        <a href="#plans">Plans</a>
+        <a href="#process">How It Works</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -669,6 +796,89 @@
     </section>
   </div>
 
+  <!-- Engagement Models / Plans -->
+  <section id="plans" class="section">
+    <div class="section-header">
+      <span class="section-tag">Flexible Hiring</span>
+      <h2 class="section-title">Engagement Models</h2>
+      <p class="section-subtitle">Choose a flexible plan that matches your business volume and budget—save up to 60% vs. full-time hiring.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="plan-card">
+        <div>
+          <h3 class="plan-title">Tax & Compliance Filing</h3>
+          <p class="plan-sub">Best for freelancers, shops & small traders</p>
+          <ul class="plan-list">
+            <li>Monthly / Quarterly GSTR-1 & 3B</li>
+            <li>GSTR-2B Input Tax Reconciliation</li>
+            <li>Quarterly TDS Return (24Q / 26Q)</li>
+            <li>Annual Income Tax Return (ITR)</li>
+          </ul>
+        </div>
+        <a href="https://wa.me." target="_blank" class="btn-plan">Ask for Quote</a>
+      </div>
+
+      <div class="plan-card featured">
+        <span class="popular-badge">Most Popular</span>
+        <div>
+          <h3 class="plan-title">Monthly Part-Time Retainer</h3>
+          <p class="plan-sub">Complete remote accountant for growing businesses</p>
+          <ul class="plan-list">
+            <li>Weekly TallyPrime Voucher & Ledger Entry</li>
+            <li>Monthly Bank Reconciliation (BRS)</li>
+            <li>All GST & TDS Statutory Filings</li>
+            <li>Monthly P&L, Balance Sheet & Excel MIS</li>
+          </ul>
+        </div>
+        <a href="https://wa.me." target="_blank" class="btn-plan">Get Monthly Quote</a>
+      </div>
+
+      <div class="plan-card">
+        <div>
+          <h3 class="plan-title">CA Firm & Project Support</h3>
+          <p class="plan-sub">On-demand outsourcing & backlog cleanup</p>
+          <ul class="plan-list">
+            <li>Year-End Audit & Finalization Schedules</li>
+            <li>Pending Accounts Backlog Cleanup</li>
+            <li>Custom Excel MIS & Data Reconciliation</li>
+            <li>Flexible Per-Hour or Per-Project Billing</li>
+          </ul>
+        </div>
+        <a href="https://wa.me." target="_blank" class="btn-plan">Discuss Project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <div class="bg-gray">
+    <section id="process" class="section">
+      <div class="section-header">
+        <span class="section-tag">Workflow</span>
+        <h2 class="section-title">How Remote Accounting Works</h2>
+        <p class="section-subtitle">Simple, secure, and transparent process without disrupting your daily routine.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Share Invoices & Statements</h3>
+          <p>Send bills, bank statements, and Tally backup securely via WhatsApp, Email, or Google Drive.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Bookkeeping & Reconciliation</h3>
+          <p>I record all entries in TallyPrime, reconcile bank & GSTR-2B data, and prepare tax challans.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>On-Time Filing & MIS Reports</h3>
+          <p>Returns are filed before deadlines and you receive clean P&L, BRS, and Excel MIS summaries.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <!-- Experience & Education -->
   <section id="experience" class="section">
     <div class="section-header">
@@ -766,12 +976,12 @@
           <div class="form-group">
             <label>Service Needed</label>
             <select id="serviceType">
+              <option value="Monthly Part-Time Accounting">Monthly Part-Time Accounting</option>
               <option value="Bookkeeping & TallyPrime">Bookkeeping & TallyPrime</option>
               <option value="GST Filing & Reconciliation">GST Filing & Reconciliation</option>
               <option value="TDS & ITR Filing">TDS & ITR Filing</option>
               <option value="Balance Sheet & BRS">Balance Sheet & BRS</option>
               <option value="Advanced Excel & MIS">Advanced Excel & MIS</option>
-              <option value="Part-Time Monthly Accounting">Part-Time Monthly Accounting</option>
             </select>
           </div>
           <div class="form-group">
@@ -783,6 +993,11 @@
       </div>
     </div>
   </section>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me." target="_blank" class="floating-wa">
+    💬 Chat on WhatsApp
+  </a>
 
   <footer>
     <p>© 2026 Gaurav Ghosh • Freelance Accountant & Tax Consultant • Katihar, Bihar</p>
