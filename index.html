@@ -91,7 +91,8 @@
       color: var(--white);
       padding: 9px 18px;
       border-radius: 8px;
-      text-decoration: none;
+      border: none;
+      cursor: pointer;
       font-weight: 600;
       font-size: 0.9rem;
       transition: background 0.3s;
@@ -441,10 +442,12 @@
 
     .btn-plan {
       display: block;
+      width: 100%;
       text-align: center;
       padding: 12px;
       border-radius: 10px;
-      text-decoration: none;
+      border: none;
+      cursor: pointer;
       font-weight: 700;
       font-size: 0.92rem;
       background: var(--primary);
@@ -621,7 +624,8 @@
       color: var(--white);
       padding: 13px 20px;
       border-radius: 50px;
-      text-decoration: none;
+      border: none;
+      cursor: pointer;
       font-weight: 700;
       font-size: 0.95rem;
       box-shadow: 0 8px 25px rgba(16, 185, 129, 0.45);
@@ -679,9 +683,9 @@
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a href="https://whatsapp.com." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-nav">
+      <button onclick="openWhatsApp('Hello Gaurav, I visited your website and want to discuss accounting services.')" class="btn-whatsapp-nav">
         💬 WhatsApp Me
-      </a>
+      </button>
     </div>
   </header>
 
@@ -816,7 +820,7 @@
             <li>Annual Income Tax Return (ITR)</li>
           </ul>
         </div>
-        <a href="https://whatsapp.com." target="_blank" rel="noopener noreferrer" class="btn-plan">Ask for Quote</a>
+        <button onclick="openWhatsApp('Hello Gaurav, I want a quote for Tax & Compliance Filing (GST/TDS/ITR).')" class="btn-plan">Ask for Quote</button>
       </div>
 
       <div class="plan-card featured">
@@ -831,7 +835,7 @@
             <li>Monthly P&L, Balance Sheet & Excel MIS</li>
           </ul>
         </div>
-        <a href="https://whatsapp.com." target="_blank" rel="noopener noreferrer" class="btn-plan">Get Monthly Quote</a>
+        <button onclick="openWhatsApp('Hello Gaurav, I am interested in your Monthly Part-Time Retainer accounting plan.')" class="btn-plan">Get Monthly Quote</button>
       </div>
 
       <div class="plan-card">
@@ -845,7 +849,7 @@
             <li>Flexible Per-Hour or Per-Project Billing</li>
           </ul>
         </div>
-        <a href="https://whatsapp.com." target="_blank" rel="noopener noreferrer" class="btn-plan">Discuss Project</a>
+        <button onclick="openWhatsApp('Hello Gaurav, I want to discuss project-based accounting or CA firm outsourcing support.')" class="btn-plan">Discuss Project</button>
       </div>
     </div>
   </section>
@@ -995,22 +999,29 @@
   </section>
 
   <!-- Floating WhatsApp Button -->
-  <a href="https://whatsapp.com." target="_blank" rel="noopener noreferrer" class="floating-wa">
+  <button onclick="openWhatsApp('Hello Gaurav, I found your website and would like to inquire about accounting services.')" class="floating-wa">
     💬 Chat on WhatsApp
-  </a>
+  </button>
 
   <footer>
     <p>© 2026 Gaurav Ghosh • Freelance Accountant & Tax Consultant • Katihar, Bihar</p>
   </footer>
 
   <script>
+    const phone = "91" + "8392038031";
+
+    function openWhatsApp(message) {
+      const url = "https://whatsapp.com" + phone + "&text=" + encodeURIComponent(message);
+      window.open(url, "_blank");
+    }
+
     function sendToWhatsApp(e) {
       e.preventDefault();
       const name = document.getElementById('clientName').value;
       const service = document.getElementById('serviceType').value;
       const msg = document.getElementById('clientMsg').value;
-      const text = `Hello Gaurav, my name is ${name}. I need help with *${service}*. ${msg ? 'Details: ' + msg : ''}`;
-      window.open(`https://whatsapp.com{encodeURIComponent(text)}`, '_blank');
+      const text = "Hello Gaurav, my name is " + name + ". I need help with *" + service + "*." + (msg ? " Details: " + msg : "");
+      openWhatsApp(text);
     }
   </script>
 
