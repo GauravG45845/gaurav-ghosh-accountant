@@ -1008,9 +1008,11 @@
   </footer>
 
   <script>
+   html
+  <script>
     function openWhatsApp(message) {
-      var target = ["https:/", "/whatsapp.com", "/send?phone=918392038031&text="].join("") + encodeURIComponent(message);
-      window.open(target, "_blank");
+      var u = "https://api." + "whatsapp.com" + encodeURIComponent(message);
+      window.open(u, "_blank");
     }
 
     function sendToWhatsApp(e) {
@@ -1022,6 +1024,7 @@
       openWhatsApp(text);
     }
   </script>
+Use code with caution.
 
 </body>
 </html>
