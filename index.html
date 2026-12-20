@@ -1,352 +1,790 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gaurav Ghosh | Freelance Accountant & Tax Consultant</title>
-  <script src="https://tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cloudflare.com" />
-</head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e293b;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --green: #10b981;
+      --green-hover: #059669;
+      --bg-light: #f8fafc;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --white: #ffffff;
+    }
 
-  <!-- Navbar -->
-  <header class="bg-slate-950/95 backdrop-blur-md text-white sticky top-0 z-50 border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-      <a href="#" class="text-xl font-extrabold tracking-wider text-white flex items-center gap-2">
-        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded font-black">GG</span>
-        <span>GAURAV <span class="text-amber-400">GHOSH</span></span>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      background-color: var(--primary);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      background: var(--accent);
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn-whatsapp-nav {
+      background: var(--green);
+      color: var(--white);
+      padding: 9px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.3s;
+    }
+
+    .btn-whatsapp-nav:hover {
+      background: var(--green-hover);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #090d16 0%, #1e293b 100%);
+      color: var(--white);
+      padding: 70px 20px;
+    }
+
+    .hero-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .availability-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: #e2e8f0;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      color: #94a3b8;
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 580px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--primary);
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      border: 1px solid #475569;
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      border-top: 1px solid #334155;
+      padding-top: 24px;
+      max-width: 480px;
+    }
+
+    .stat-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #94a3b8;
+      letter-spacing: 0.5px;
+    }
+
+    /* Profile Card */
+    .profile-card {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .profile-img-wrap {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
+      overflow: hidden;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .fallback-initials {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .profile-card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .profile-role {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .profile-details {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: left;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .profile-details p {
+      margin-bottom: 8px;
+    }
+
+    .profile-details p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Sections General */
+    .section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 65px 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-tag {
+      color: var(--accent-hover);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .section-title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* About Box */
+    .about-box {
+      background: var(--white);
+      padding: 40px;
+      border-radius: 18px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .about-box p {
+      color: #475569;
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    /* Services Grid */
+    .bg-gray {
+      background-color: #f1f5f9;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+      display: inline-block;
+      background: #fef3c7;
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Experience & Education */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .exp-card {
+      background: var(--white);
+      padding: 25px;
+      border-radius: 14px;
+      border-left: 4px solid var(--accent);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      margin-bottom: 20px;
+    }
+
+    .exp-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-hover);
+      text-transform: uppercase;
+    }
+
+    .exp-card h3 {
+      font-size: 1.15rem;
+      margin: 4px 0;
+    }
+
+    .exp-company {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .exp-card ul {
+      padding-left: 18px;
+      font-size: 0.92rem;
+      color: #475569;
+    }
+
+    .exp-card li {
+      margin-bottom: 6px;
+    }
+
+    /* Contact Section */
+    .contact-wrapper {
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 24px;
+      padding: 50px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .contact-info h2 {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .contact-info p {
+      color: #cbd5e1;
+      margin-bottom: 25px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--secondary);
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      text-decoration: none;
+      color: var(--white);
+      transition: 0.3s;
+    }
+
+    .contact-item:hover {
+      background: #334155;
+    }
+
+    .contact-form {
+      background: var(--secondary);
+      padding: 30px;
+      border-radius: 18px;
+      border: 1px solid #334155;
+    }
+
+    .contact-form h3 {
+      margin-bottom: 18px;
+      font-size: 1.25rem;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 0.95rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+      background: var(--green-hover);
+    }
+
+    footer {
+      background: #060911;
+      color: #94a3b8;
+      text-align: center;
+      padding: 25px 20px;
+      font-size: 0.9rem;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 900px) {
+      .hero-container,
+      .grid-3,
+      .grid-2,
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+      .contact-wrapper {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-badge">GG</span>
+        <span>GAURAV GHOSH</span>
       </a>
-      <nav class="hidden md:flex space-x-7 text-sm font-medium text-slate-300">
-        <a href="#about" class="hover:text-amber-400 transition">About</a>
-        <a href="#services" class="hover:text-amber-400 transition">Services</a>
-        <a href="#why-me" class="hover:text-amber-400 transition">Why Hire Me</a>
-        <a href="#experience" class="hover:text-amber-400 transition">Experience</a>
-        <a href="#contact" class="hover:text-amber-400 transition">Contact</a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <a href="https://wa.me." target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow transition flex items-center gap-2">
-        <i class="fab fa-whatsapp text-lg"></i> <span>WhatsApp</span>
+      <a href="https://wa.me." target="_blank" class="btn-whatsapp-nav">
+        💬 WhatsApp Me
       </a>
     </div>
   </header>
 
-  <!-- Hero Section with Photo Placeholder -->
-  <section class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white py-20 px-4 relative overflow-hidden">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 items-center">
-      
-      <!-- Left Text -->
-      <div class="md:col-span-7 text-center md:text-left">
-        <div class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-5">
-          <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
-          Available for Freelance & Outsourced Accounting
-        </div>
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
-          Gaurav Ghosh
-        </h1>
-        <p class="text-xl md:text-2xl text-amber-400 font-semibold mb-5">
-          Accountant | GST, TDS, TallyPrime & Financial Reporting Specialist
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <div>
+        <span class="availability-pill">● Available for Part-Time & Freelance Accounting</span>
+        <h1>Hi, I'm <span>Gaurav Ghosh</span></h1>
+        <p class="hero-subtitle">Accountant | GST, TDS, TallyPrime & Financial Reporting Specialist</p>
+        <p class="hero-desc">
+          Helping small businesses, startups, and CA firms maintain accurate books, timely GST/TDS filings, bank reconciliations, and clear Excel MIS reports—remotely and reliably.
         </p>
-        <p class="text-slate-300 text-base md:text-lg mb-8 leading-relaxed max-w-2xl">
-          Helping businesses, startups, and CA firms with accurate bookkeeping, timely GST/TDS compliance, bank reconciliation, and insightful Excel MIS reports—remotely and cost-effectively.
-        </p>
-        <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
-          <a href="#contact" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold px-7 py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
-            <i class="fas fa-paper-plane"></i> Get Free Consultation
-          </a>
-          <a href="#services" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold px-7 py-3.5 rounded-xl transition text-center">
-            View Services
-          </a>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn-primary">Book Free Consultation</a>
+          <a href="#services" class="btn-outline">Explore Services</a>
         </div>
-
-        <!-- Quick Stats -->
-        <div class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-slate-800 max-w-md mx-auto md:mx-0">
+        <div class="hero-stats">
           <div>
-            <p class="text-2xl md:text-3xl font-extrabold text-amber-400">5+</p>
-            <p class="text-xs text-slate-400 uppercase tracking-wider">Years Exp.</p>
+            <div class="stat-num">5+ Yrs</div>
+            <div class="stat-label">Experience</div>
           </div>
           <div>
-            <p class="text-2xl md:text-3xl font-extrabold text-amber-400">100%</p>
-            <p class="text-xs text-slate-400 uppercase tracking-wider">Data Privacy</p>
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Data Privacy</div>
           </div>
           <div>
-            <p class="text-2xl md:text-3xl font-extrabold text-amber-400">On-Time</p>
-            <p class="text-xs text-slate-400 uppercase tracking-wider">Tax Filings</p>
+            <div class="stat-num">On-Time</div>
+            <div class="stat-label">Tax Compliance</div>
           </div>
         </div>
       </div>
 
-      <!-- Right Profile Card -->
-      <div class="md:col-span-5 flex justify-center">
-        <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl shadow-2xl max-w-sm w-full text-center">
-          <!-- Replace 'profile.jpg' with your uploaded photo filename on GitHub -->
-          <div class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-amber-400 shadow-lg bg-slate-700 flex items-center justify-center mb-4">
-            <img src="profile.jpg" alt="Gaurav Ghosh" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
-            <div style="display:none;" class="w-full h-full items-center justify-center text-4xl font-extrabold text-amber-400">
-              GG
-            </div>
-          </div>
-          <h2 class="text-xl font-bold text-white">Gaurav Ghosh</h2>
-          <p class="text-sm text-amber-400 font-medium mb-4">Remote Accounting & Tax Partner</p>
-          <div class="text-left text-xs text-slate-300 space-y-2 bg-slate-900/70 p-4 rounded-xl border border-slate-700/70">
-            <p><i class="fas fa-map-marker-alt text-amber-400 w-5"></i> Katihar, Bihar (Serving All India)</p>
-            <p><i class="fas fa-check-circle text-emerald-400 w-5"></i> TallyPrime Multi-User Expert</p>
-            <p><i class="fas fa-check-circle text-emerald-400 w-5"></i> GST, TDS & ITR Compliance</p>
-            <p><i class="fas fa-language text-amber-400 w-5"></i> English, Hindi, Bengali</p>
-          </div>
+      <!-- Profile Photo Card -->
+      <div class="profile-card">
+        <div class="profile-img-wrap">
+          <img src="profile.jpg" alt="Gaurav Ghosh" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="fallback-initials" style="display:none;">GG</span>
+        </div>
+        <h2>Gaurav Ghosh</h2>
+        <p class="profile-role">Outsourced Accounting & Tax Partner</p>
+        <div class="profile-details">
+          <p>📍 <strong>Location:</strong> Katihar, Bihar (Remote All India)</p>
+          <p>💻 <strong>Expertise:</strong> TallyPrime (Multi-User), Excel MIS</p>
+          <p>📑 <strong>Taxation:</strong> GST (1, 2B, 3B), TDS (24Q/26Q), ITR</p>
+          <p>🗣️ <strong>Languages:</strong> English, Hindi, Bengali</p>
         </div>
       </div>
-
     </div>
   </section>
 
   <!-- About Section -->
-  <section id="about" class="py-16 px-4 max-w-6xl mx-auto">
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 md:p-12">
-      <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Who I Am</span>
-      <h2 class="text-3xl font-bold text-slate-900 mt-1 mb-5">Reliable Part-Time & Outsourced Accounting Support</h2>
-      <p class="text-slate-600 leading-relaxed text-base md:text-lg mb-4">
-        I am a results-oriented Accountant with <strong>5+ years of professional experience</strong> in day-to-day accounting operations, Multi-User TallyPrime management, GST compliance, TDS filing, bank reconciliation, and financial reporting.
+  <section id="about" class="section">
+    <div class="about-box">
+      <span class="section-tag">About Me</span>
+      <h2 class="section-title">Reliable Remote Accounting Support for Your Business</h2>
+      <p>
+        I am a dedicated Accountant with <strong>5+ years of hands-on experience</strong> in end-to-end accounting operations, Multi-User TallyPrime management, GST compliance, TDS filing, bank reconciliation, and financial reporting.
       </p>
-      <p class="text-slate-600 leading-relaxed text-base md:text-lg">
-        Alongside my full-time accounting career, I partner with <strong>small business owners, startups, traders, and Chartered Accountants</strong> on a flexible part-time or project basis—helping you keep your financial records clean, compliant, and audit-ready without hiring full-time staff.
+      <p>
+        Alongside my full-time accounting role, I offer flexible <strong>part-time and freelance outsourcing services</strong> for business owners, traders, and Chartered Accountants looking for accurate, confidential, and audit-ready books without the cost of hiring full-time staff.
       </p>
     </div>
   </section>
 
   <!-- Services Section -->
-  <section id="services" class="py-16 px-4 bg-slate-100">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-12">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">What I Offer</span>
-        <h2 class="text-3xl font-bold text-slate-900 mt-1 mb-3">Freelance & Outsourced Services</h2>
-        <p class="text-slate-600 max-w-2xl mx-auto">End-to-end remote accounting solutions tailored to save your time and reduce compliance stress.</p>
+  <div class="bg-gray">
+    <section id="services" class="section">
+      <div class="section-header">
+        <span class="section-tag">Services</span>
+        <h2 class="section-title">Freelance & Outsourced Services</h2>
+        <p class="section-subtitle">Complete remote bookkeeping, taxation, and reporting solutions tailored to your workflow.</p>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 hover:-translate-y-1 hover:shadow-md transition">
-          <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-xl mb-4">
-            <i class="fas fa-book"></i>
-          </div>
-          <h3 class="text-xl font-bold text-slate-900 mb-2">Bookkeeping & TallyPrime</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Daily cash/bank voucher entries, journal entries, ledger scrutiny, and complete books maintenance in TallyPrime (Multi-User).
-          </p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-icon">📒</span>
+          <h3>Bookkeeping & TallyPrime</h3>
+          <p>Day-to-day cash/bank voucher entries, journal entries, ledger scrutiny, and complete accounting setup in TallyPrime (Multi-User).</p>
         </div>
 
-        <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 hover:-translate-y-1 hover:shadow-md transition">
-          <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4">
-            <i class="fas fa-file-invoice-dollar"></i>
-          </div>
-          <h3 class="text-xl font-bold text-slate-900 mb-2">GST Return Filing & Recon</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Timely GSTR-1 & GSTR-3B filing, GSTR-2B input tax credit reconciliation, and vendor GST invoice verification.
-          </p>
+        <div class="card">
+          <span class="card-icon">🧾</span>
+          <h3>GST Compliance & Filing</h3>
+          <p>Accurate preparation and timely filing of GSTR-1, GSTR-2B input credit reconciliation, GSTR-3B returns, and vendor invoice verification.</p>
         </div>
 
-        <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 hover:-translate-y-1 hover:shadow-md transition">
-          <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-4">
-            <i class="fas fa-percent"></i>
-          </div>
-          <h3 class="text-xl font-bold text-slate-900 mb-2">TDS & ITR Filing</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Quarterly TDS return preparation and filing (Form 24Q & 26Q) and accurate Income Tax Return (ITR) preparation.
-          </p>
+        <div class="card">
+          <span class="card-icon">📊</span>
+          <h3>TDS & ITR Preparation</h3>
+          <p>Quarterly TDS return preparation and filing (Form 24Q & 26Q) along with Income Tax Return (ITR) filing for individuals and businesses.</p>
         </div>
 
-        <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 hover:-translate-y-1 hover:shadow-md transition">
-          <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-xl mb-4">
-            <i class="fas fa-chart-line"></i>
-          </div>
-          <h3 class="text-xl font-bold text-slate-900 mb-2">Financial Reporting & BRS</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Monthly Bank Reconciliation Statements (BRS), Trial Balance, Profit & Loss, Income & Expenditure, and Balance Sheet schedules.
-          </p>
+        <div class="card">
+          <span class="card-icon">🏦</span>
+          <h3>Financial Reporting & BRS</h3>
+          <p>Monthly Bank Reconciliation Statements (BRS), Trial Balance, Profit & Loss, Income & Expenditure, and Balance Sheet schedules.</p>
         </div>
 
-        <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 hover:-translate-y-1 hover:shadow-md transition">
-          <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center text-xl mb-4">
-            <i class="fas fa-hand-holding-usd"></i>
-          </div>
-          <h3 class="text-xl font-bold text-slate-900 mb-2">AP / AR & Dues Management</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Accounts Payable & Receivable tracking, vendor payment scheduling, stock inventory records, and fee/dues trackers.
-          </p>
+        <div class="card">
+          <span class="card-icon">💼</span>
+          <h3>AP / AR & Dues Tracking</h3>
+          <p>Accounts Payable & Receivable tracking, vendor payment scheduling, stock inventory records, and institutional fee trackers.</p>
         </div>
 
-        <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 hover:-translate-y-1 hover:shadow-md transition">
-          <div class="w-12 h-12 bg-cyan-100 text-cyan-600 rounded-xl flex items-center justify-center text-xl mb-4">
-            <i class="fas fa-table"></i>
-          </div>
-          <h3 class="text-xl font-bold text-slate-900 mb-2">Advanced Excel & MIS</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Custom MIS reports, exception reports, and automated trackers built using VLOOKUP, XLOOKUP, and Pivot Tables.
-          </p>
+        <div class="card">
+          <span class="card-icon">📈</span>
+          <h3>Advanced Excel & MIS</h3>
+          <p>Custom MIS dashboards, data cleanup, exception reports, and automated tracking sheets using VLOOKUP, XLOOKUP, and Pivot Tables.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Why Hire Me -->
-  <section id="why-me" class="py-16 px-4 max-w-6xl mx-auto">
-    <div class="text-center mb-12">
-      <h2 class="text-3xl font-bold text-slate-900">Why Outsource Your Accounting to Me?</h2>
-    </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="bg-white p-6 rounded-xl border border-slate-200 text-center">
-        <i class="fas fa-wallet text-3xl text-amber-500 mb-3"></i>
-        <h3 class="font-bold text-slate-900 mb-1">Cost-Effective</h3>
-        <p class="text-xs text-slate-600">Pay only for the work you need—save up to 60% compared to a full-time hire.</p>
-      </div>
-      <div class="bg-white p-6 rounded-xl border border-slate-200 text-center">
-        <i class="fas fa-shield-alt text-3xl text-emerald-500 mb-3"></i>
-        <h3 class="font-bold text-slate-900 mb-1">100% Confidential</h3>
-        <p class="text-xs text-slate-600">Strict data security and disciplined financial record handling.</p>
-      </div>
-      <div class="bg-white p-6 rounded-xl border border-slate-200 text-center">
-        <i class="fas fa-clock text-3xl text-blue-500 mb-3"></i>
-        <h3 class="font-bold text-slate-900 mb-1">Zero Missed Deadlines</h3>
-        <p class="text-xs text-slate-600">Proactive tracking of monthly GST, quarterly TDS, and reporting dates.</p>
-      </div>
-      <div class="bg-white p-6 rounded-xl border border-slate-200 text-center">
-        <i class="fas fa-headset text-3xl text-purple-500 mb-3"></i>
-        <h3 class="font-bold text-slate-900 mb-1">Easy Communication</h3>
-        <p class="text-xs text-slate-600">Available on WhatsApp, Call, and Email in English, Hindi, and Bengali.</p>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <!-- Experience & Education -->
-  <section id="experience" class="py-16 px-4 bg-slate-100">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
-      <div>
-        <h2 class="text-2xl font-bold text-slate-900 mb-6 border-l-4 border-amber-400 pl-3">Work Experience</h2>
-        <div class="space-y-5">
-          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-            <span class="text-xs font-bold text-amber-600 uppercase">May 2022 – Present</span>
-            <h3 class="text-lg font-bold text-slate-900 mt-1">Accountant</h3>
-            <p class="text-sm text-slate-500 font-medium mb-3">Kosi Educational & Welfare Trust (Katihar B.Sc. Nursing College)</p>
-            <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
-              <li>Complete day-to-day accounting in Multi-User TallyPrime.</li>
-              <li>Monthly BRS, Trial Balance, Income & Expenditure, and Balance Sheet schedules.</li>
-              <li>AP/AR management, vendor GST verification, and statutory compliance.</li>
-              <li>Student fee trackers & MIS reports in Advanced Excel.</li>
-            </ul>
-          </div>
+  <section id="experience" class="section">
+    <div class="section-header">
+      <span class="section-tag">Background</span>
+      <h2 class="section-title">Work Experience & Qualifications</h2>
+    </div>
 
-          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-            <span class="text-xs font-bold text-slate-500 uppercase">Feb 2021 – Apr 2022</span>
-            <h3 class="text-lg font-bold text-slate-900 mt-1">Computer Operator & Accounts Support</h3>
-            <p class="text-sm text-slate-500 font-medium mb-3">Aparna Agency, Patna</p>
-            <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
-              <li>Daily invoice entry, bank reconciliation, and systematic voucher filing.</li>
-              <li>Warehouse stock inventory records and dispatch documentation.</li>
-            </ul>
-          </div>
+    <div class="grid-2">
+      <div>
+        <div class="exp-card">
+          <span class="exp-date">May 2022 – Present</span>
+          <h3>Accountant</h3>
+          <p class="exp-company">Kosi Educational & Welfare Trust (Katihar B.Sc. Nursing College)</p>
+          <ul>
+            <li>Complete day-to-day accounting in Multi-User TallyPrime.</li>
+            <li>Monthly BRS, Trial Balance, Income & Expenditure, and Balance Sheet schedules.</li>
+            <li>AP/AR management, vendor GST verification, and statutory compliance.</li>
+            <li>Student fee trackers & MIS reports in Advanced Excel.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card">
+          <span class="exp-date">Feb 2021 – Apr 2022</span>
+          <h3>Computer Operator & Accounts Support</h3>
+          <p class="exp-company">Aparna Agency, Patna</p>
+          <ul>
+            <li>Daily invoice entry, bank reconciliation, and systematic voucher filing.</li>
+            <li>Warehouse stock inventory records and dispatch documentation.</li>
+          </ul>
         </div>
       </div>
 
       <div>
-        <h2 class="text-2xl font-bold text-slate-900 mb-6 border-l-4 border-amber-400 pl-3">Education & Certifications</h2>
-        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
-          <div class="border-b border-slate-100 pb-3">
-            <h3 class="font-bold text-slate-900">Bachelor of Commerce (B.Com.)</h3>
-            <p class="text-sm text-slate-600">Sikkim Manipal University (SMU Online) • Pursuing (2028)</p>
-          </div>
-          <div class="border-b border-slate-100 pb-3">
-            <h3 class="font-bold text-slate-900">Certificate in Financial Accounting (CFA)</h3>
-            <p class="text-sm text-slate-600">Ideal Eyes, Patna • 2019</p>
-          </div>
-          <div class="border-b border-slate-100 pb-3">
-            <h3 class="font-bold text-slate-900">Adv. Diploma in Computer Application (ADCA)</h3>
-            <p class="text-sm text-slate-600">Entech Computer Education, Patna • 2017</p>
-          </div>
-          <div>
-            <h3 class="font-bold text-slate-900">Core Software & Tools</h3>
-            <p class="text-sm text-slate-600">TallyPrime (Multi-User), GST Portal, Traces/TDS, Income Tax Portal, Advanced MS Excel (VLOOKUP, XLOOKUP, Pivot)</p>
-          </div>
+        <div class="exp-card">
+          <span class="exp-date">Education</span>
+          <h3>Bachelor of Commerce (B.Com.)</h3>
+          <p class="exp-company">Sikkim Manipal University (SMU Online) • Pursuing (2028)</p>
+        </div>
+
+        <div class="exp-card">
+          <span class="exp-date">Certification (2019)</span>
+          <h3>Certificate in Financial Accounting (CFA)</h3>
+          <p class="exp-company">Ideal Eyes, Patna</p>
+        </div>
+
+        <div class="exp-card">
+          <span class="exp-date">Diploma (2017)</span>
+          <h3>Adv. Diploma in Computer Application (ADCA)</h3>
+          <p class="exp-company">Entech Computer Education, Patna</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Contact & Direct Inquiry Form -->
-  <section id="contact" class="py-16 px-4 max-w-5xl mx-auto">
-    <div class="bg-slate-950 text-white rounded-3xl p-8 md:p-12 shadow-2xl grid md:grid-cols-2 gap-10 items-center">
-      
-      <!-- Left Contact Info -->
-      <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Get In Touch</span>
-        <h2 class="text-3xl font-bold mt-1 mb-4">Let’s Discuss Your Accounting Needs</h2>
-        <p class="text-slate-300 text-sm leading-relaxed mb-6">
-          Need a reliable part-time accountant for Tally entries, GST/TDS filings, or Excel MIS reports? Send a quick inquiry or reach out directly.
-        </p>
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <span class="section-tag" style="color: #fbbf24;">Contact Me</span>
+        <h2>Let’s Manage Your Accounts Smoothly</h2>
+        <p>Looking for a reliable part-time accountant for Tally, GST, TDS, or Excel MIS? Reach out directly via phone, email, or WhatsApp.</p>
 
-        <div class="space-y-4 text-sm">
-          <a href="tel:+918392038031" class="flex items-center gap-3 text-slate-200 hover:text-amber-400 transition">
-            <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center text-amber-400">
-              <i class="fas fa-phone-alt"></i>
-            </div>
-            <div>
-              <p class="text-xs text-slate-400">Primary Phone / WhatsApp</p>
-              <p class="font-semibold">+91-8392038031</p>
-            </div>
-          </a>
+        <a href="tel:+918392038031" class="contact-item">
+          <span>📞</span>
+          <div>
+            <small style="color:#94a3b8; display:block;">Primary Phone / WhatsApp</small>
+            <strong>+91-8392038031</strong>
+          </div>
+        </a>
 
-          <a href="tel:+917585054974" class="flex items-center gap-3 text-slate-200 hover:text-amber-400 transition">
-            <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center text-amber-400">
-              <i class="fas fa-mobile-alt"></i>
-            </div>
-            <div>
-              <p class="text-xs text-slate-400">Alternate Phone</p>
-              <p class="font-semibold">+91-7585054974</p>
-            </div>
-          </a>
+        <a href="tel:+917585054974" class="contact-item">
+          <span>📱</span>
+          <div>
+            <small style="color:#94a3b8; display:block;">Alternate Phone</small>
+            <strong>+91-7585054974</strong>
+          </div>
+        </a>
 
-          <a href="mailto:Gauravghosh307@gmail.com" class="flex items-center gap-3 text-slate-200 hover:text-amber-400 transition">
-            <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center text-amber-400">
-              <i class="fas fa-envelope"></i>
-            </div>
-            <div>
-              <p class="text-xs text-slate-400">Email Address</p>
-              <p class="font-semibold">Gauravghosh307@gmail.com</p>
-            </div>
-          </a>
-        </div>
+        <a href="mailto:Gauravghosh307@gmail.com" class="contact-item">
+          <span>✉️</span>
+          <div>
+            <small style="color:#94a3b8; display:block;">Email Address</small>
+            <strong>Gauravghosh307@gmail.com</strong>
+          </div>
+        </a>
       </div>
 
-      <!-- Right Interactive WhatsApp Form -->
-      <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
-        <h3 class="text-lg font-bold mb-4 text-white">Send Quick Inquiry via WhatsApp</h3>
-        <form onsubmit="sendToWhatsApp(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Your Name / Business Name</label>
-            <input type="text" id="clientName" required placeholder="e.g., Rahul Sharma / ABC Traders" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+      <div class="contact-form">
+        <h3>Send Quick Inquiry on WhatsApp</h3>
+        <form onsubmit="sendToWhatsApp(event)">
+          <div class="form-group">
+            <label>Your Name / Business Name</label>
+            <input type="text" id="clientName" required placeholder="e.g., Rahul Sharma / ABC Enterprises" />
           </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Service Required</label>
-            <select id="serviceType" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+          <div class="form-group">
+            <label>Service Needed</label>
+            <select id="serviceType">
               <option value="Bookkeeping & TallyPrime">Bookkeeping & TallyPrime</option>
               <option value="GST Filing & Reconciliation">GST Filing & Reconciliation</option>
               <option value="TDS & ITR Filing">TDS & ITR Filing</option>
-              <option value="Balance Sheet & Financial Reporting">Balance Sheet & Financial Reporting</option>
-              <option value="Advanced Excel & MIS Reports">Advanced Excel & MIS Reports</option>
-              <option value="Part-Time / Monthly Retainer">Part-Time / Monthly Retainer</option>
+              <option value="Balance Sheet & BRS">Balance Sheet & BRS</option>
+              <option value="Advanced Excel & MIS">Advanced Excel & MIS</option>
+              <option value="Part-Time Monthly Accounting">Part-Time Monthly Accounting</option>
             </select>
           </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Message / Details</label>
-            <textarea id="clientMsg" rows="3" placeholder="Briefly describe your requirement..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
+          <div class="form-group">
+            <label>Project Details</label>
+            <textarea id="clientMsg" rows="3" placeholder="Tell me briefly about your requirement..."></textarea>
           </div>
-          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
-            <i class="fab fa-whatsapp text-xl"></i> Send Inquiry on WhatsApp
-          </button>
+          <button type="submit" class="btn-submit">Send Inquiry via WhatsApp →</button>
         </form>
       </div>
-
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="bg-slate-950 text-slate-400 text-center py-6 text-sm border-t border-slate-900">
+  <footer>
     <p>© 2026 Gaurav Ghosh • Freelance Accountant & Tax Consultant • Katihar, Bihar</p>
   </footer>
 
@@ -356,7 +794,7 @@
       const name = document.getElementById('clientName').value;
       const service = document.getElementById('serviceType').value;
       const msg = document.getElementById('clientMsg').value;
-      const text = `Hello Gaurav, my name is ${name}. I am looking for *${service}* services. ${msg ? 'Details: ' + msg : ''}`;
+      const text = `Hello Gaurav, my name is ${name}. I need help with *${service}*. ${msg ? 'Details: ' + msg : ''}`;
       window.open(`https://wa.me{encodeURIComponent(text)}`, '_blank');
     }
   </script>
