@@ -1452,6 +1452,273 @@
   </div>
 </section>
 <!-- ===== HOW I WORK, CHECKLIST & FAQ SECTION END ===== -->
+  
+<!-- ===== VIDEO TUTORIALS & Q&A COMMUNITY SECTION START ===== -->
+<style>
+  #video-tutorials {
+    max-width: 1100px;
+    margin: 70px auto;
+    padding: 40px 20px;
+    font-family: inherit;
+  }
+  #video-tutorials .section-badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 10px;
+    background: rgba(245, 158, 11, 0.15);
+    color: #d97706;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  #video-tutorials .section-heading {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 10px;
+    color: #0f172a !important;
+  }
+  #video-tutorials .section-subheading {
+    text-align: center;
+    color: #475569 !important;
+    margin: 0 auto 40px;
+    max-width: 680px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  #video-tutorials .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 24px;
+    margin-bottom: 50px;
+  }
+  #video-tutorials .video-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-direction: column;
+  }
+  #video-tutorials .video-frame {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    background: #0f172a;
+  }
+  #video-tutorials .video-frame iframe,
+  #video-tutorials .video-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  #video-tutorials .video-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #f8fafc;
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+  }
+  #video-tutorials .video-placeholder span {
+    font-size: 36px;
+    margin-bottom: 8px;
+  }
+  #video-tutorials .video-info {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  #video-tutorials .video-tag {
+    display: inline-block;
+    width: fit-content;
+    background: #fef3c7;
+    color: #b45309;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+  #video-tutorials .video-info h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a !important;
+  }
+  #video-tutorials .video-info p {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: #475569 !important;
+    line-height: 1.5;
+  }
+  #video-tutorials .comment-btn {
+    display: inline-block;
+    text-align: center;
+    background: #0f172a;
+    color: #fbbf24 !important;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+  }
+  #video-tutorials .comment-btn:hover {
+    background: #1e293b;
+  }
+
+  /* Ask Question / Doubt Box */
+  #video-tutorials .doubt-box {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 820px;
+    margin: 0 auto;
+    color: #f8fafc;
+    box-shadow: 0 12px 28px -5px rgba(15, 23, 42, 0.15);
+  }
+  #video-tutorials .doubt-box h3 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    color: #fbbf24 !important;
+  }
+  #video-tutorials .doubt-box p {
+    margin: 0 0 20px;
+    font-size: 14.5px;
+    color: #cbd5e1 !important;
+  }
+  #video-tutorials .doubt-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #video-tutorials .doubt-form input,
+  #video-tutorials .doubt-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+  #video-tutorials .doubt-submit {
+    background: #fbbf24;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: fit-content;
+  }
+</style>
+
+<section id="video-tutorials">
+  <span class="section-badge">Learn &amp; Grow Together</span>
+  <h2 class="section-heading">Accounting Video Tutorials &amp; Practical Solutions</h2>
+  <p class="section-subheading">Practical TallyPrime, GST, TDS &amp; Excel guides for fellow accountants and business owners. Watch, learn, and ask your accounting doubts below!</p>
+
+  <div class="video-grid">
+    <!-- Video Card 1 (ভবিষ্যতে YouTube ভিডিও বানালে শুধু iframe বসাবেন) -->
+    <div class="video-card">
+      <div class="video-frame">
+        <div class="video-placeholder">
+          <span>🎬</span>
+          <strong>Coming Soon: TallyPrime &amp; GSTR-2B Reconciliation</strong>
+          <small style="color:#94a3b8; margin-top:4px;">Step-by-step practical guide in Hindi</small>
+        </div>
+        <!-- যখন ভিডিও রেডি হবে, উপরের placeholder মুছে নিচের লাইনটি চালু করবেন:
+        <iframe src="https://youtube.comার_VIDEO_ID" allowfullscreen></iframe>
+        -->
+      </div>
+      <div class="video-info">
+        <div>
+          <span class="video-tag">TallyPrime &amp; GST</span>
+          <h3>How to Reconcile GSTR-2B in TallyPrime Easily</h3>
+          <p>Learn how to match purchase invoices with GSTR-2B and avoid ITC mismatch errors.</p>
+        </div>
+        <a href="#ask-doubt" class="comment-btn">💬 Ask a Doubt / Request Video</a>
+      </div>
+    </div>
+
+    <!-- Video Card 2 -->
+    <div class="video-card">
+      <div class="video-frame">
+        <div class="video-placeholder">
+          <span>📊</span>
+          <strong>Coming Soon: Monthly BRS &amp; Excel MIS Report</strong>
+          <small style="color:#94a3b8; margin-top:4px;">Practical tips for working accountants</small>
+        </div>
+      </div>
+      <div class="video-info">
+        <div>
+          <span class="video-tag">Excel &amp; Reporting</span>
+          <h3>Fast Bank Reconciliation (BRS) &amp; VLOOKUP Tricks</h3>
+          <p>Save hours every month using smart Excel formulas and TallyPrime reconciliation shortcuts.</p>
+        </div>
+        <a href="#ask-doubt" class="comment-btn">💬 Ask a Doubt / Request Video</a>
+      </div>
+    </div>
+
+    <!-- Video Card 3 -->
+    <div class="video-card">
+      <div class="video-frame">
+        <div class="video-placeholder">
+          <span>🧾</span>
+          <strong>Coming Soon: TDS Return (24Q/26Q) &amp; ITR Filing</strong>
+          <small style="color:#94a3b8; margin-top:4px;">Complete compliance checklist</small>
+        </div>
+      </div>
+      <div class="video-info">
+        <div>
+          <span class="video-tag">Taxation &amp; TDS</span>
+          <h3>Common Mistakes in TDS Deduction &amp; Return Filing</h3>
+          <p>Understand TDS sections, due dates, and how to prevent late fees and notices.</p>
+        </div>
+        <a href="#ask-doubt" class="comment-btn">💬 Ask a Doubt / Request Video</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- সরাসরি প্রশ্ন বা কমেন্ট করার বক্স -->
+  <div class="doubt-box" id="ask-doubt">
+    <h3>💬 Have an Accounting Doubt or Video Topic Request?</h3>
+    <p>Are you an accountant, student, or business owner facing an issue in TallyPrime, GST, TDS, or Excel? Ask your question below—I will reply directly and may feature your problem in my next tutorial video!</p>
+    <form class="doubt-form" onsubmit="sendDoubtToWhatsApp(event)">
+      <input type="text" id="asker-name" placeholder="Your Name & City (e.g., Rahul, Katihar)" required>
+      <textarea id="asker-question" rows="3" placeholder="Write your accounting problem, comment, or video topic request here..." required></textarea>
+      <button type="submit" class="doubt-submit">Send Question / Comment via WhatsApp 🚀</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  function sendDoubtToWhatsApp(e) {
+    e.preventDefault();
+    const name = document.getElementById("asker-name").value.trim();
+    const question = document.getElementById("asker-question").value.trim();
+    const msg = `Hello Gaurav Sir, I visited your website's Video Tutorial section.%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Accounting Doubt / Comment:* ${encodeURIComponent(question)}`;
+    window.open(`https://wa.me{msg}`, "_blank");
+  }
+</script>
+<!-- ===== VIDEO TUTORIALS & Q&A COMMUNITY SECTION END ===== -->
 
   <!-- Contact Section -->
   <section id="contact" class="section">
