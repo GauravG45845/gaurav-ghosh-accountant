@@ -816,38 +816,66 @@
     transform: translateY(5px);
   }
 </style>
-
+  
 <div class="daily-quote-box">
-  <span class="quote-badge">💡 आज का सुझाव</span>
+  <span id="quote-badge" class="quote-badge">💡 आज का सुझाव</span>
   <p id="animated-quote" class="quote-text">
     "सही हिसाब-किताब ही सफल व्यापार की असली नींव है — आज का सही रिकॉर्ड, कल की निश्चिंतता।"
   </p>
 </div>
 
 <script>
+  const today = new Date();
+  const month = today.getMonth() + 1; // 1 = Jan, 12 = Dec
+  const date = today.getDate();
+  const dateKey = `${month}-${date}`;
+
+  // নির্দিষ্ট তারিখের উৎসব ও বিশেষ দিনের শুভেচ্ছা (প্রতি বছর নিজে থেকেই কাজ করবে)
+  const fixedHolidays = {
+    "1-1":  { badge: "🎉 Happy New Year", msg: "नए साल की हार्दिक शुभकामनाएं! यह नया वर्ष आपके व्यापार और जीवन में अपार सफलता व समृद्धि लाए। — Gaurav Ghosh" },
+    "1-14": { badge: "🪁 मकर संक्रांति", msg: "मकर संक्रांति एवं पोंगल की हार्दिक शुभकामनाएं! आपके जीवन में खुशियों की मिठास बनी रहे।" },
+    "1-26": { badge: "🇮🇳 गणतंत्र दिवस", msg: "गणतंत्र दिवस की हार्दिक शुभकामनाएं! आइए एक सशक्त और आत्मनिर्भर भारत के निर्माण में योगदान दें। जय हिंद!" },
+    "3-8":  { badge: "💐 Women's Day", msg: "अंतर्राष्ट्रीय महिला दिवस की हार्दिक शुभकामनाएं! समाज और व्यापार को नई ऊंचाइयों पर ले जाने वाली सभी महिलाओं को नमन।" },
+    "4-1":  { badge: "📊 नया वित्तीय वर्ष", msg: "नए वित्तीय वर्ष (New Financial Year) की शुभकामनाएं! अपने खातों को व्यवस्थित रखें और व्यापार को नई ऊंचाइयों पर ले जाएं।" },
+    "8-15": { badge: "🇮🇳 स्वतंत्रता दिवस", msg: "स्वतंत्रता दिवस की हार्दिक शुभकामनाएं! आइए अपने देश की प्रगति और समृद्धि के लिए मिलकर काम करें। जय हिंद!" },
+    "9-5":  { badge: "🙏 शिक्षक दिवस", msg: "शिक्षक दिवस की हार्दिक शुभकामनाएं! सही मार्गदर्शन ही सफलता का मार्ग प्रशस्त करता है।" },
+    "10-2": { badge: "🕊️ गांधी जयंती", msg: "गांधी जयंती की हार्दिक शुभकामनाएं! सत्य, ईमानदारी और पारदर्शिता ही हर सफल कार्य की नींव है।" },
+    "12-25":{ badge: "🎄 Merry Christmas", msg: "Merry Christmas! क्रिसमस का यह पावन पर्व आपके जीवन और व्यापार में खुशियां, शांति और समृद्धि लेकर आए।" },
+    "12-31":{ badge: "✨ Year End", msg: "साल के अंतिम दिन की शुभकामनाएं! आने वाला नया साल आपके लिए नई उम्मीदें और सफलता लेकर आए।" }
+  };
+
+  // সাধারণ দিনের জন্য হিন্দি অ্যাকাউন্টিং ও ট্যাক্স টিপস
   const dailyQuotes = [
     "सही हिसाब-किताब ही सफल व्यापार की असली नींव है — आज का सही रिकॉर्ड, कल की निश्चिंतता।",
     "हर महीने की 11 तारीख तक GSTR-1 और 20 तारीख तक GSTR-3B समय पर फाइल करें, और लेट फीस व पेनल्टी से बचें।",
     "टैक्स प्लानिंग का मतलब टैक्स चोरी नहीं, बल्कि कानूनी तरीके से अपनी मेहनत की कमाई बचाना है।",
     "समय पर Income Tax Return (ITR) फाइल करने से बैंक लोन और व्यापार बढ़ाना आसान हो जाता है।",
     "हर महीने बैंक स्टेटमेंट (BRS) का मिलान जरूर करें, ताकि कैश फ्लो साफ रहे और कोई गलती न हो।",
-    "अगर आप अपने व्यापार का हर एक रुपया ट्रैक नहीं कर रहे हैं, तो मुनाफा भी धीरे-धीरे कम हो सकता है।",
     "TallyPrime में सही लेजर और स्टॉक मैनेजमेंट आपके व्यापार को व्यवस्थित और ऑडिट-रेडी रखता है।",
     "कटिहार, पूर्णिया या भारत में कहीं भी GST, ITR और TallyPrime अकाउंटिंग सेवा के लिए आज ही संपर्क करें!"
   ];
 
-  let quoteIndex = 0;
+  const badgeElement = document.getElementById("quote-badge");
   const quoteElement = document.getElementById("animated-quote");
 
-  setInterval(() => {
-    quoteElement.classList.add("quote-fade");
-    setTimeout(() => {
-      quoteIndex = (quoteIndex + 1) % dailyQuotes.length;
-      quoteElement.textContent = `"${dailyQuotes[quoteIndex]}"`;
-      quoteElement.classList.remove("quote-fade");
-    }, 600);
-  }, 5000);
+  if (fixedHolidays[dateKey]) {
+    // আজ যদি কোনো উৎসব থাকে তবে স্বয়ংক্রিয়ভাবে শুভেচ্ছা দেখাবে
+    badgeElement.textContent = fixedHolidays[dateKey].badge;
+    quoteElement.textContent = `"${fixedHolidays[dateKey].msg}"`;
+  } else {
+    // অন্য দিনে প্রতি ৫ সেকেন্ড পরপর অ্যাকাউন্টিং টিপস ঘুরতে থাকবে
+    let quoteIndex = 0;
+    setInterval(() => {
+      quoteElement.classList.add("quote-fade");
+      setTimeout(() => {
+        quoteIndex = (quoteIndex + 1) % dailyQuotes.length;
+        quoteElement.textContent = `"${dailyQuotes[quoteIndex]}"`;
+        quoteElement.classList.remove("quote-fade");
+      }, 600);
+    }, 5000);
+  }
 </script>
+
 <!-- ===== DAILY QUOTE / ACCOUNTING TIP TICKER END ===== -->
 
   <!-- About Section -->
