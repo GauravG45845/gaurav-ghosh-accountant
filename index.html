@@ -780,6 +780,75 @@
       </div>
     </div>
   </section>
+<!-- ===== DAILY QUOTE / ACCOUNTING TIP TICKER START ===== -->
+<style>
+  .daily-quote-box {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+    border-left: 4px solid #fbbf24;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .quote-badge {
+    background: #fbbf24;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .quote-text {
+    color: #f8fafc;
+    font-size: 15px;
+    font-style: italic;
+    margin: 0;
+    transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+  }
+  .quote-fade {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+</style>
+
+<div class="daily-quote-box">
+  <span class="quote-badge">💡 आज का सुझाव</span>
+  <p id="animated-quote" class="quote-text">
+    "सही हिसाब-किताब ही सफल व्यापार की असली नींव है — आज का सही रिकॉर्ड, कल की निश्चिंतता।"
+  </p>
+</div>
+
+<script>
+  const dailyQuotes = [
+    "सही हिसाब-किताब ही सफल व्यापार की असली नींव है — आज का सही रिकॉर्ड, कल की निश्चिंतता।",
+    "हर महीने की 11 तारीख तक GSTR-1 और 20 तारीख तक GSTR-3B समय पर फाइल करें, और लेट फीस व पेनल्टी से बचें।",
+    "टैक्स प्लानिंग का मतलब टैक्स चोरी नहीं, बल्कि कानूनी तरीके से अपनी मेहनत की कमाई बचाना है।",
+    "समय पर Income Tax Return (ITR) फाइल करने से बैंक लोन और व्यापार बढ़ाना आसान हो जाता है।",
+    "हर महीने बैंक स्टेटमेंट (BRS) का मिलान जरूर करें, ताकि कैश फ्लो साफ रहे और कोई गलती न हो।",
+    "अगर आप अपने व्यापार का हर एक रुपया ट्रैक नहीं कर रहे हैं, तो मुनाफा भी धीरे-धीरे कम हो सकता है।",
+    "TallyPrime में सही लेजर और स्टॉक मैनेजमेंट आपके व्यापार को व्यवस्थित और ऑडिट-रेडी रखता है।",
+    "कटिहार, पूर्णिया या भारत में कहीं भी GST, ITR और TallyPrime अकाउंटिंग सेवा के लिए आज ही संपर्क करें!"
+  ];
+
+  let quoteIndex = 0;
+  const quoteElement = document.getElementById("animated-quote");
+
+  setInterval(() => {
+    quoteElement.classList.add("quote-fade");
+    setTimeout(() => {
+      quoteIndex = (quoteIndex + 1) % dailyQuotes.length;
+      quoteElement.textContent = `"${dailyQuotes[quoteIndex]}"`;
+      quoteElement.classList.remove("quote-fade");
+    }, 600);
+  }, 5000);
+</script>
+<!-- ===== DAILY QUOTE / ACCOUNTING TIP TICKER END ===== -->
 
   <!-- About Section -->
   <section id="about" class="section">
