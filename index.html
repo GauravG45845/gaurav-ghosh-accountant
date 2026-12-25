@@ -736,7 +736,68 @@
           <span class="availability-pill">● Open for Part-Time & Freelance Work</span>
           <span class="fulltime-pill">💼 Open for Full-Time Accountant Roles</span>
         </div>
-        <h1>Hi, I'm <span>Gaurav Ghosh</span></h1>
+        <h1>Hi, I'm <span id="festival-name" style="position: relative; display: inline-block;">Gaurav Ghosh
+  <!-- ক্রিসমাসের সান্তা টুপি -->
+  <svg id="santa-hat-icon" xmlns="http://w3.org" viewBox="0 0 64 64" style="display: none; position: absolute; top: -26px; left: -18px; width: 44px; height: 44px; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.4)); animation: festSwing 3s ease-in-out infinite;">
+    <path d="M12 42 C14 20, 34 10, 52 18 C46 24, 44 34, 44 42 Z" fill="#e11d48"/>
+    <path d="M52 18 C56 20, 58 26, 54 30 C50 32, 46 28, 48 24 Z" fill="#be123c"/>
+    <circle cx="55" cy="27" r="5.5" fill="#ffffff"/>
+    <rect x="8" y="39" width="39" height="9" rx="4.5" fill="#ffffff"/>
+  </svg>
+  <!-- অন্যান্য সব ধর্ম ও উৎসবের আইকন -->
+  <span id="festival-emoji-icon" style="display: none; position: absolute; top: -28px; left: -14px; font-size: 32px; pointer-events: none; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.5)); animation: festSwing 3s ease-in-out infinite;"></span>
+</span></h1>
+
+<style>
+  @keyframes festSwing {
+    0%, 100% { transform: rotate(-16deg) scale(1); }
+    50% { transform: rotate(-6deg) scale(1.06); }
+  }
+</style>
+
+<script>
+  (function() {
+    const now = new Date();
+    const m = now.getMonth() + 1;
+    const d = now.getDate();
+    const md = `${m}-${d}`;
+
+    const santaHat = document.getElementById("santa-hat-icon");
+    const festEmoji = document.getElementById("festival-emoji-icon");
+
+    // ক্রিসমাস (২০ থেকে ২৬ ডিসেম্বর)
+    if (m === 12 && d >= 20 && d <= 26) {
+      if (santaHat) santaHat.style.display = "block";
+      return;
+    }
+
+    // হিন্দু, মুসলিম ও জাতীয় উৎসবের ক্যালেন্ডার (২০২৭ অনুযায়ী আপডেট করা)
+    const festivalIcons = {
+      "12-31": "🎉", "1-1": "🎉", "1-2": "🎉",       // New Year
+      "1-14": "🪁", "1-15": "🪁",                     // Makar Sankranti
+      "1-26": "🇮🇳",                                   // Republic Day
+      "2-11": "🪷",                                   // Saraswati Puja (2027)
+      "3-6": "🔱",                                    // Maha Shivratri (2027)
+      "3-9": "🌙", "3-10": "🌙", "3-11": "🌙",        // Eid-ul-Fitr (2027)
+      "3-21": "🎨", "3-22": "🎨", "3-23": "🎨",       // Holi (2027)
+      "5-16": "🌙", "5-17": "🌙", "5-18": "🌙",       // Eid-ul-Adha / Bakrid (2027)
+      "8-15": "🇮🇳",                                   // Independence Day
+      "8-17": "🧵",                                   // Raksha Bandhan (2027)
+      "8-25": "🦚",                                   // Janmashtami (2027)
+      "9-4": "🐘",                                    // Ganesh Chaturthi (2027)
+      "10-5": "🔱", "10-6": "🔱", "10-7": "🔱", "10-8": "🔱", "10-9": "🔱", "10-10": "🔱", // Durga Puja & Dussehra (2027)
+      "10-28": "🪔", "10-29": "🪔", "10-30": "🪔",    // Diwali & Kali Puja (2027)
+      "11-4": "🌅", "11-5": "🌅",                     // Chhath Puja (2027)
+      "11-14": "🕯️"                                   // Guru Nanak Jayanti (2027)
+    };
+
+    if (festivalIcons[md] && festEmoji) {
+      festEmoji.textContent = festivalIcons[md];
+      festEmoji.style.display = "block";
+    }
+  })();
+</script>
+
         <p class="hero-subtitle">Accountant in Katihar | GST, TDS, TallyPrime & Financial Reporting Specialist</p>
         <p class="hero-desc">
           Available for <strong>Full-Time Accounting Opportunities</strong> as well as <strong>Part-Time / Freelance Outsourced Accounting</strong>—helping businesses, institutions, and CA firms maintain accurate books, GST/TDS compliance, BRS, and Excel MIS reports.
@@ -835,6 +896,13 @@
     "1-1":  { badge: "🎉 Happy New Year", msg: "नए साल की हार्दिक शुभकामनाएं! यह नया वर्ष आपके व्यापार और जीवन में अपार सफलता व समृद्धि लाए। — Gaurav Ghosh" },
     "1-14": { badge: "🪁 मकर संक्रांति", msg: "मकर संक्रांति एवं पोंगल की हार्दिक शुभकामनाएं! आपके जीवन में खुशियों की मिठास बनी रहे।" },
     "1-26": { badge: "🇮🇳 गणतंत्र दिवस", msg: "गणतंत्र दिवस की हार्दिक शुभकामनाएं! आइए एक सशक्त और आत्मनिर्भर भारत के निर्माण में योगदान दें। जय हिंद!" },
+        "2-11": { badge: "🪷 सरस्वती पूजा", msg: "बसंत पंचमी एवं सरस्वती पूजा की हार्दिक शुभकामनाएं! ज्ञान और समृद्धि सदैव आपके साथ रहे।" },
+    "3-10": { badge: "🌙 ईद मुबारक", msg: "ईद-उल-फितर (Eid Mubarak) की हार्दिक शुभकामनाएं! यह त्योहार आपके जीवन और व्यापार में खुशियां और बरकत लाए।" },
+    "3-22": { badge: "🎨 शुभ होली", msg: "रंगों के पावन पर्व होली की हार्दिक शुभकामनाएं! आपके जीवन और व्यापार में खुशियों के रंग हमेशा बने रहें।" },
+    "5-17": { badge: "🌙 ईद मुबारक", msg: "ईद-उल-अजहा (Bakrid) की हार्दिक शुभकामनाएं! अमन, भाईचारे और तरक्की की दुआओं के साथ।" },
+    "10-9": { badge: "🔱 शुभ दुर्गा पूजा", msg: "दुर्गा पूजा एवं विजयादशमी की हार्दिक शुभकामनाएं! माँ दुर्गा आपके व्यापार को नई ऊंचाइयों पर ले जाएं।" },
+    "10-29":{ badge: "🪔 शुभ दीपावली", msg: "दीपावली एवं लक्ष्मी पूजा की हार्दिक शुभकामनाएं! यह रोशनी का पर्व आपके घर और व्यापार में सुख-समृद्धि लाए।" },
+    "11-4": { badge: "🌅 शुभ छठ पूजा", msg: "लोक आस्था के महापर्व छठ पूजा की हार्दिक शुभकामनाएं! सूर्य देव की कृपा से आपका जीवन और व्यापार सदा चमकता रहे।" },
     "3-8":  { badge: "💐 Women's Day", msg: "अंतर्राष्ट्रीय महिला दिवस की हार्दिक शुभकामनाएं! समाज और व्यापार को नई ऊंचाइयों पर ले जाने वाली सभी महिलाओं को नमन।" },
     "4-1":  { badge: "📊 नया वित्तीय वर्ष", msg: "नए वित्तीय वर्ष (New Financial Year) की शुभकामनाएं! अपने खातों को व्यवस्थित रखें और व्यापार को नई ऊंचाइयों पर ले जाएं।" },
     "8-15": { badge: "🇮🇳 स्वतंत्रता दिवस", msg: "स्वतंत्रता दिवस की हार्दिक शुभकामनाएं! आइए अपने देश की प्रगति और समृद्धि के लिए मिलकर काम करें। जय हिंद!" },
