@@ -1349,7 +1349,7 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     font-size: 14.5px;
   }
-  .res-row.total {
+    .res-row.total {
     border-bottom: none;
     margin-top: 8px;
     padding-top: 12px;
@@ -1358,17 +1358,33 @@
     font-weight: 800;
     color: #fbbf24;
   }
-  .calc-cta {
-    display: block;
-    text-align: center;
+  .calc-btn-group {
+    display: flex;
+    gap: 10px;
     margin-top: 18px;
+  }
+  .calc-cta {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
     background: #10b981;
     color: #ffffff !important;
     text-decoration: none;
     font-weight: 700;
-    font-size: 14px;
-    padding: 11px 16px;
+    font-size: 13.5px;
+    padding: 11px 12px;
     border-radius: 8px;
+    cursor: pointer;
+    border: none;
+  }
+  .calc-cta.email-btn {
+    background: #3b82f6;
+  }
+  .calc-cta:hover {
+    opacity: 0.92;
   }
   .calc-note {
     font-size: 12px;
@@ -1379,16 +1395,15 @@
 </style>
 
 <section id="tax-calculator-hub">
-  <span class="calc-badge">Interactive Financial Tools</span>
-  <h2>Free India Tax &amp; GST Calculator (FY 2026-27)</h2>
-  <p class="calc-sub">Calculate GST, Income Tax (New vs Old Regime), Capital Gains (STCG/LTCG), and TDS instantly as per latest Indian tax rules.</p>
+  <span class="calc-badge">Income-tax Act, 2025 &amp; 1961 Updated</span>
+  <h2>Free India Tax &amp; GST Calculator (TY / FY 2026-27)</h2>
+  <p class="calc-sub">Calculate GST, Income Tax (New vs Old Regime), Capital Gains, and TDS with both New Income-tax Act, 2025 &amp; Old 1961 Act section references.</p>
 
-  <!-- 4 Calculator Tabs -->
   <div class="calc-tabs">
     <button class="calc-tab-btn active" onclick="switchCalcTab('gst', this)">🧾 GST Calculator</button>
     <button class="calc-tab-btn" onclick="switchCalcTab('itr', this)">💼 Income Tax (ITR)</button>
     <button class="calc-tab-btn" onclick="switchCalcTab('cg', this)">📈 Capital Gains Tax</button>
-    <button class="calc-tab-btn" onclick="switchCalcTab('tds', this)">✂️ TDS &amp; Penalty</button>
+    <button class="calc-tab-btn" onclick="switchCalcTab('tds', this)">✂️ TDS &amp; Sections</button>
   </div>
 
   <!-- 1. GST CALCULATOR -->
@@ -1432,11 +1447,14 @@
       <div class="res-row" id="row-igst" style="display:none;"><span>IGST (Full):</span><strong id="gst-igst">₹1,800.00</strong></div>
       <div class="res-row"><span>Total GST Amount:</span><strong id="gst-tax">₹1,800.00</strong></div>
       <div class="res-row total"><span>Final Invoice Total:</span><span id="gst-total">₹11,800.00</span></div>
-      <a href="https://wa.me." target="_blank" class="calc-cta">Need Help with GST Filing? Chat Now 💬</a>
+      <div class="calc-btn-group">
+        <button type="button" onclick="openCalcWA('Hello Gaurav, I used your GST Calculator and need help with GST Filing.')" class="calc-cta">💬 WhatsApp</button>
+        <button type="button" onclick="openCalcEmail('GST Filing Inquiry', 'Hello Gaurav, I used your GST Calculator on your website and need help with GST Registration / Return Filing.')" class="calc-cta email-btn">✉️ Email</button>
+      </div>
     </div>
   </div>
 
-  <!-- 2. INCOME TAX (ITR) CALCULATOR (FY 2026-27) -->
+  <!-- 2. INCOME TAX (ITR) CALCULATOR (2025 ACT & 1961 ACT) -->
   <div id="tab-itr" class="calc-panel">
     <div class="calc-inputs">
       <div class="calc-field">
@@ -1444,9 +1462,9 @@
         <input type="number" id="itr-income" value="1250000" min="0" oninput="calcITR()">
       </div>
       <div class="calc-field">
-        <label>Taxpayer Type</label>
+        <label>Taxpayer Type (Std. Ded: Sec 19 [2025] / Sec 16 [1961])</label>
         <select id="itr-salaried" onchange="calcITR()">
-          <option value="yes">Salaried Individual (Std. Deduction ₹75k New / ₹50k Old)</option>
+          <option value="yes">Salaried (Std. Ded. ₹75k New / ₹50k Old)</option>
           <option value="no">Business / Profession / Freelancer</option>
         </select>
       </div>
@@ -1459,20 +1477,23 @@
         </select>
       </div>
       <div class="calc-field" style="margin-bottom:0;">
-        <label>Total Deductions for Old Regime (80C, 80D, HRA etc. in ₹)</label>
+        <label>Old Regime Deductions: Sec 123/126 (2025) | Sec 80C/80D (1961)</label>
         <input type="number" id="itr-ded" value="150000" min="0" oninput="calcITR()">
       </div>
     </div>
 
     <div class="calc-result-box">
-      <h4>FY 2026-27 Tax Comparison (Incl. 4% Cess)</h4>
-      <div class="res-row"><span>New Regime Taxable Income:</span><strong id="itr-new-ti">₹11,75,000</strong></div>
+      <h4>Tax Comparison (TY / FY 2026-27)</h4>
+      <div class="res-row"><span>New Regime (Sec 202 / 115BAC):</span><strong id="itr-new-ti">₹11,75,000</strong></div>
       <div class="res-row"><span>New Regime Tax Payable:</span><strong id="itr-new-tax" style="color:#4ade80;">₹0</strong></div>
       <div class="res-row"><span>Old Regime Taxable Income:</span><strong id="itr-old-ti">₹10,50,000</strong></div>
       <div class="res-row"><span>Old Regime Tax Payable:</span><strong id="itr-old-tax">₹1,32,600</strong></div>
       <div class="res-row total"><span>Best Option:</span><span id="itr-best">New Regime (Saves ₹1,32,600)</span></div>
-      <p class="calc-note">*Includes Section 87A/156 rebate up to ₹12L taxable income (₹12.75L for salaried) under New Regime, plus marginal relief &amp; 4% Health &amp; Education Cess.</p>
-      <a href="https://wa.me." target="_blank" class="calc-cta">File Your ITR with Gaurav (₹700) 🚀</a>
+      <p class="calc-note">*Rebate under <strong>Sec 156 (2025 Act) / Sec 87A (1961 Act)</strong> makes tax ₹0 up to ₹12L taxable income (₹12.75L for salaried) under New Regime + 4% Cess.</p>
+      <div class="calc-btn-group">
+        <button type="button" onclick="openCalcWA('Hello Gaurav, I checked my Income Tax on your calculator and want to file my ITR.')" class="calc-cta">💬 WhatsApp</button>
+        <button type="button" onclick="openCalcEmail('ITR Filing Inquiry', 'Hello Gaurav, I calculated my Income Tax on your website and want to book ITR Filing.')" class="calc-cta email-btn">✉️ Email</button>
+      </div>
     </div>
   </div>
 
@@ -1480,12 +1501,12 @@
   <div id="tab-cg" class="calc-panel">
     <div class="calc-inputs">
       <div class="calc-field">
-        <label>Asset Type</label>
+        <label>Asset Type (2025 Act &amp; 1961 Act Mapping)</label>
         <select id="cg-asset" onchange="calcCG()">
-          <option value="equity">Listed Shares / Equity Mutual Funds (STT Paid)</option>
-          <option value="property">Property (Land/Building), Gold or Unlisted Shares</option>
-          <option value="debt">Debt Mutual Funds (Bought after 1 Apr 2023)</option>
-          <option value="crypto">Crypto / Virtual Digital Assets (VDA)</option>
+          <option value="equity">Listed Equity / MF (Sec 196, 198 [2025] | Sec 111A, 112A [1961])</option>
+          <option value="property">Property / Gold / Unlisted (Sec 197 [2025] | Sec 112 [1961])</option>
+          <option value="debt">Debt Mutual Funds (Bought after 1 Apr 2023 – Slab Rate)</option>
+          <option value="crypto">Crypto / VDA (Sec 194 [2025] | Sec 115BBH [1961])</option>
         </select>
       </div>
       <div class="calc-field">
@@ -1496,7 +1517,7 @@
         </select>
       </div>
       <div class="calc-field">
-        <label>Purchase Value + Transfer Expenses (₹)</label>
+        <label>Purchase Cost + Expenses (Sec 72 [2025] | Sec 48 [1961]) (₹)</label>
         <input type="number" id="cg-buy" value="200000" min="0" oninput="calcCG()">
       </div>
       <div class="calc-field" style="margin-bottom:0;">
@@ -1506,30 +1527,33 @@
     </div>
 
     <div class="calc-result-box">
-      <h4>Capital Gains Tax Summary (FY 2026-27)</h4>
+      <h4>Capital Gains Tax Summary (TY / FY 2026-27)</h4>
       <div class="res-row"><span>Total Capital Gain:</span><strong id="cg-gain">₹2,50,000</strong></div>
-      <div class="res-row"><span>Annual Exemption (u/s 112A/198):</span><strong id="cg-exempt">₹1,25,000</strong></div>
+      <div class="res-row"><span>Exemption (Sec 198 / 112A):</span><strong id="cg-exempt">₹1,25,000</strong></div>
       <div class="res-row"><span>Taxable Capital Gain:</span><strong id="cg-taxable">₹1,25,000</strong></div>
-      <div class="res-row"><span>Applicable Tax Rate:</span><strong id="cg-rate">12.5% + 4% Cess</strong></div>
+      <div class="res-row"><span>Applicable Section &amp; Rate:</span><strong id="cg-rate">Sec 198 / 112A: 12.5% + 4% Cess</strong></div>
       <div class="res-row total"><span>Total Capital Gains Tax:</span><span id="cg-tax">₹16,250</span></div>
-      <p class="calc-note">*For short-term property/gold or debt funds taxed at slab rate, an estimated 20% slab is shown for quick reference.</p>
-      <a href="https://wa.me." target="_blank" class="calc-cta">Consult for ITR-2 &amp; Capital Gains 📊</a>
+      <p class="calc-note">*Shows both Income-tax Act, 2025 sections and parallel 1961 Act sections for easy filing &amp; compliance.</p>
+      <div class="calc-btn-group">
+        <button type="button" onclick="openCalcWA('Hello Gaurav, I need help with Capital Gains Tax and ITR-2 filing.')" class="calc-cta">💬 WhatsApp</button>
+        <button type="button" onclick="openCalcEmail('Capital Gains & ITR-2 Inquiry', 'Hello Gaurav, I need consultation for Capital Gains Tax calculation and ITR-2 filing.')" class="calc-cta email-btn">✉️ Email</button>
+      </div>
     </div>
   </div>
 
-  <!-- 4. TDS & LATE FEE CALCULATOR -->
+  <!-- 4. TDS CALCULATOR (SEC 393 [2025] & SEC 194 SERIES [1961]) -->
   <div id="tab-tds" class="calc-panel">
     <div class="calc-inputs">
       <div class="calc-field">
-        <label>Select TDS Section / Nature of Payment</label>
+        <label>Select TDS Section (2025 Act Table &amp; Old 1961 Act)</label>
         <select id="tds-sec" onchange="calcTDS()">
-          <option value="1">Sec 194C – Individual/HUF Contractor (1%)</option>
-          <option value="2">Sec 194C – Company/Firm Contractor (2%)</option>
-          <option value="10">Sec 194J – Professional / Technical Fees (10%)</option>
-          <option value="2">Sec 194J(a) – Technical Services / Call Centre (2%)</option>
-          <option value="10">Sec 194I(b) – Rent of Land / Building (10%)</option>
-          <option value="2">Sec 194I(a) – Rent of Plant &amp; Machinery (2%)</option>
-          <option value="2">Sec 194H – Commission or Brokerage (2%)</option>
+          <option value="1">Contractor Ind/HUF (1%) – Sec 393(1) Sl.6 [2025] | Sec 194C [1961]</option>
+          <option value="2">Contractor Co./Firm (2%) – Sec 393(1) Sl.6 [2025] | Sec 194C [1961]</option>
+          <option value="10">Professional Fees (10%) – Sec 393(1) Sl.6 [2025] | Sec 194J [1961]</option>
+          <option value="2">Technical Services (2%) – Sec 393(1) Sl.6 [2025] | Sec 194J(a) [1961]</option>
+          <option value="10">Rent Land/Building (10%) – Sec 393(1) Sl.2 [2025] | Sec 194I(b) [1961]</option>
+          <option value="2">Rent Machinery (2%) – Sec 393(1) Sl.2 [2025] | Sec 194I(a) [1961]</option>
+          <option value="2">Commission/Brokerage (2%) – Sec 393(1) Sl.1 [2025] | Sec 194H [1961]</option>
         </select>
       </div>
       <div class="calc-field">
@@ -1537,10 +1561,10 @@
         <input type="number" id="tds-amount" value="50000" min="0" oninput="calcTDS()">
       </div>
       <div class="calc-field" style="margin-bottom:0;">
-        <label>PAN Status of Deductee</label>
+        <label>PAN Status (Higher Rate u/s 397 [2025] / Sec 206AA [1961])</label>
         <select id="tds-pan" onchange="calcTDS()">
           <option value="yes">Valid PAN Available (Normal Rate)</option>
-          <option value="no">No PAN Provided (Sec 206AA – Flat 20%)</option>
+          <option value="no">No PAN Provided (Flat 20% Penalty Rate)</option>
         </select>
       </div>
     </div>
@@ -1551,14 +1575,27 @@
       <div class="res-row"><span>Effective TDS Rate:</span><strong id="tds-rate-disp">1%</strong></div>
       <div class="res-row"><span>TDS Amount to Deduct:</span><strong id="tds-deduct" style="color:#f87171;">₹500.00</strong></div>
       <div class="res-row total"><span>Net Payable to Party:</span><span id="tds-net">₹49,500.00</span></div>
-      <p class="calc-note">*Remember to deposit deducted TDS by the 7th of next month and file quarterly TDS returns (24Q/26Q) on time.</p>
-      <a href="https://wa.me." target="_blank" class="calc-cta">Book Quarterly TDS Return Filing 🧾</a>
+      <p class="calc-note">*In Income-tax Act, 2025, all 194-series TDS sections are consolidated under <strong>Section 393</strong> (Salary under Sec 392).</p>
+      <div class="calc-btn-group">
+        <button type="button" onclick="openCalcWA('Hello Gaurav, I need help with TDS calculation and Quarterly Return Filing.')" class="calc-cta">💬 WhatsApp</button>
+        <button type="button" onclick="openCalcEmail('TDS Return Filing Inquiry', 'Hello Gaurav, I need assistance with TDS deduction and Quarterly TDS Return Filing.')" class="calc-cta email-btn">✉️ Email</button>
+      </div>
     </div>
   </div>
 </section>
 
 <script>
   let currentGstRate = 18;
+
+  function openCalcWA(text) {
+    const waHost = ["https://api.", "whatsapp", ".com/send?phone=918392038031&text="].join("");
+    window.open(waHost + encodeURIComponent(text), "_blank");
+  }
+
+  function openCalcEmail(subject, body) {
+    const email = "gauravghosh307@gmail.com";
+    window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
 
   function formatINR(num) {
     return "₹" + Number(num).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1621,7 +1658,6 @@
     const age = document.getElementById("itr-age").value;
     const oldDed = parseFloat(document.getElementById("itr-ded").value) || 0;
 
-    // NEW REGIME FY 2026-27
     const stdNew = salaried ? 75000 : 0;
     const tiNew = Math.max(0, gross - stdNew);
     let taxNew = 0;
@@ -1633,7 +1669,6 @@
       else if (tiNew <= 2400000) taxNew = 200000 + (tiNew - 2000000) * 0.25;
       else taxNew = 300000 + (tiNew - 2400000) * 0.30;
     }
-    // Rebate u/s 87A / 156 up to 12L + Marginal Relief
     if (tiNew <= 1200000) {
       taxNew = 0;
     } else if (tiNew > 1200000 && taxNew > (tiNew - 1200000)) {
@@ -1641,7 +1676,6 @@
     }
     const finalNew = Math.round(taxNew * 1.04);
 
-    // OLD REGIME FY 2026-27
     const stdOld = salaried ? 50000 : 0;
     const tiOld = Math.max(0, gross - stdOld - oldDed);
     let exemptOld = 250000;
@@ -1683,7 +1717,7 @@
 
     if (asset === "crypto") {
       rate = 30;
-      rateLabel = "30% Flat (Sec 115BBH) + 4% Cess";
+      rateLabel = "Sec 194 / 115BBH: 30% + 4% Cess";
     } else if (asset === "debt") {
       rate = 20;
       rateLabel = "Slab Rate (~20% Est.) + 4% Cess";
@@ -1691,15 +1725,15 @@
       if (term === "long") {
         exempt = Math.min(gain, 125000);
         rate = 12.5;
-        rateLabel = "12.5% (u/s 112A/198) + 4% Cess";
+        rateLabel = "Sec 198 / 112A: 12.5% + 4% Cess";
       } else {
         rate = 20;
-        rateLabel = "20% (u/s 111A/196) + 4% Cess";
+        rateLabel = "Sec 196 / 111A: 20% + 4% Cess";
       }
     } else if (asset === "property") {
       if (term === "long") {
         rate = 12.5;
-        rateLabel = "12.5% (No Indexation) + 4% Cess";
+        rateLabel = "Sec 197 / 112: 12.5% + 4% Cess";
       } else {
         rate = 20;
         rateLabel = "Slab Rate (~20% Est.) + 4% Cess";
@@ -1726,12 +1760,11 @@
     const net = amt - tds;
 
     document.getElementById("tds-gross").textContent = formatINR(amt);
-    document.getElementById("tds-rate-disp").textContent = rate + (hasPan ? "%" : "% (No PAN)");
+    document.getElementById("tds-rate-disp").textContent = rate + (hasPan ? "%" : "% (Sec 397/206AA)");
     document.getElementById("tds-deduct").textContent = formatINR(tds);
     document.getElementById("tds-net").textContent = formatINR(net);
   }
 
-  // Initialize defaults
   calcGST();
   calcITR();
   calcCG();
