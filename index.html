@@ -1206,6 +1206,539 @@
       </div>
     </section>
   </div>
+  
+  <!-- ===== ALL-IN-ONE INDIA TAX CALCULATOR HUB (FY 2026-27) START ===== -->
+<style>
+  #tax-calculator-hub {
+    max-width: 980px;
+    margin: 70px auto;
+    padding: 36px 24px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 5px solid #f59e0b;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px -5px rgba(15, 23, 42, 0.08);
+    font-family: inherit;
+  }
+  #tax-calculator-hub .calc-badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 10px;
+    background: rgba(245, 158, 11, 0.15);
+    color: #d97706;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+  #tax-calculator-hub h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    color: #0f172a !important;
+  }
+  #tax-calculator-hub .calc-sub {
+    text-align: center;
+    color: #475569 !important;
+    font-size: 14.5px;
+    margin: 0 auto 28px;
+    max-width: 660px;
+  }
+  .calc-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 28px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 16px;
+  }
+  .calc-tab-btn {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .calc-tab-btn.active {
+    background: #0f172a;
+    color: #fbbf24;
+    border-color: #0f172a;
+  }
+  .calc-panel {
+    display: none;
+  }
+  .calc-panel.active {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+  .calc-inputs {
+    background: #f8fafc;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .calc-field {
+    margin-bottom: 16px;
+  }
+  .calc-field label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 6px;
+  }
+  .calc-field input,
+  .calc-field select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f172a;
+    background: #ffffff;
+    box-sizing: border-box;
+  }
+  .gst-rate-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .gst-pill {
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    color: #0f172a;
+  }
+  .gst-pill.active {
+    background: #f59e0b;
+    color: #0f172a;
+    border-color: #d97706;
+  }
+  .calc-result-box {
+    background: linear-gradient(145deg, #0f172a, #1e293b);
+    color: #f8fafc;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  }
+  .calc-result-box h4 {
+    margin: 0 0 16px;
+    color: #fbbf24 !important;
+    font-size: 18px;
+    border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+    padding-bottom: 10px;
+  }
+  .res-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 14.5px;
+  }
+  .res-row.total {
+    border-bottom: none;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(251, 191, 36, 0.5);
+    font-size: 17px;
+    font-weight: 800;
+    color: #fbbf24;
+  }
+  .calc-cta {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    background: #10b981;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 11px 16px;
+    border-radius: 8px;
+  }
+  .calc-note {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+</style>
+
+<section id="tax-calculator-hub">
+  <span class="calc-badge">Interactive Financial Tools</span>
+  <h2>Free India Tax &amp; GST Calculator (FY 2026-27)</h2>
+  <p class="calc-sub">Calculate GST, Income Tax (New vs Old Regime), Capital Gains (STCG/LTCG), and TDS instantly as per latest Indian tax rules.</p>
+
+  <!-- 4 Calculator Tabs -->
+  <div class="calc-tabs">
+    <button class="calc-tab-btn active" onclick="switchCalcTab('gst', this)">🧾 GST Calculator</button>
+    <button class="calc-tab-btn" onclick="switchCalcTab('itr', this)">💼 Income Tax (ITR)</button>
+    <button class="calc-tab-btn" onclick="switchCalcTab('cg', this)">📈 Capital Gains Tax</button>
+    <button class="calc-tab-btn" onclick="switchCalcTab('tds', this)">✂️ TDS &amp; Penalty</button>
+  </div>
+
+  <!-- 1. GST CALCULATOR -->
+  <div id="tab-gst" class="calc-panel active">
+    <div class="calc-inputs">
+      <div class="calc-field">
+        <label>Amount (₹)</label>
+        <input type="number" id="gst-amount" value="10000" min="0" oninput="calcGST()">
+      </div>
+      <div class="calc-field">
+        <label>GST Slab Rate (Updated GST 2.0 Slabs)</label>
+        <div class="gst-rate-pills" id="gst-pills">
+          <button type="button" class="gst-pill" onclick="setGstRate(0.25, this)">0.25%</button>
+          <button type="button" class="gst-pill" onclick="setGstRate(3, this)">3%</button>
+          <button type="button" class="gst-pill" onclick="setGstRate(5, this)">5%</button>
+          <button type="button" class="gst-pill active" onclick="setGstRate(18, this)">18%</button>
+          <button type="button" class="gst-pill" onclick="setGstRate(40, this)">40%</button>
+        </div>
+      </div>
+      <div class="calc-field">
+        <label>Calculation Type</label>
+        <select id="gst-type" onchange="calcGST()">
+          <option value="exclusive">GST Exclusive (Add GST to Base Price)</option>
+          <option value="inclusive">GST Inclusive (Extract GST from Total Price)</option>
+        </select>
+      </div>
+      <div class="calc-field" style="margin-bottom:0;">
+        <label>Supply Type</label>
+        <select id="gst-supply" onchange="calcGST()">
+          <option value="intra">Intra-State (Within Bihar: CGST + SGST)</option>
+          <option value="inter">Inter-State (Outside State: IGST)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="calc-result-box">
+      <h4>GST Breakdown Summary</h4>
+      <div class="res-row"><span>Base / Taxable Value:</span><strong id="gst-base">₹10,000.00</strong></div>
+      <div class="res-row" id="row-cgst"><span>CGST (Half):</span><strong id="gst-cgst">₹900.00</strong></div>
+      <div class="res-row" id="row-sgst"><span>SGST (Half):</span><strong id="gst-sgst">₹900.00</strong></div>
+      <div class="res-row" id="row-igst" style="display:none;"><span>IGST (Full):</span><strong id="gst-igst">₹1,800.00</strong></div>
+      <div class="res-row"><span>Total GST Amount:</span><strong id="gst-tax">₹1,800.00</strong></div>
+      <div class="res-row total"><span>Final Invoice Total:</span><span id="gst-total">₹11,800.00</span></div>
+      <a href="https://wa.me." target="_blank" class="calc-cta">Need Help with GST Filing? Chat Now 💬</a>
+    </div>
+  </div>
+
+  <!-- 2. INCOME TAX (ITR) CALCULATOR (FY 2026-27) -->
+  <div id="tab-itr" class="calc-panel">
+    <div class="calc-inputs">
+      <div class="calc-field">
+        <label>Annual Gross Income (₹)</label>
+        <input type="number" id="itr-income" value="1250000" min="0" oninput="calcITR()">
+      </div>
+      <div class="calc-field">
+        <label>Taxpayer Type</label>
+        <select id="itr-salaried" onchange="calcITR()">
+          <option value="yes">Salaried Individual (Std. Deduction ₹75k New / ₹50k Old)</option>
+          <option value="no">Business / Profession / Freelancer</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label>Age Group (For Old Regime)</label>
+        <select id="itr-age" onchange="calcITR()">
+          <option value="below60">Below 60 Years</option>
+          <option value="60to80">Senior Citizen (60 to 79 Years)</option>
+          <option value="above80">Super Senior Citizen (80+ Years)</option>
+        </select>
+      </div>
+      <div class="calc-field" style="margin-bottom:0;">
+        <label>Total Deductions for Old Regime (80C, 80D, HRA etc. in ₹)</label>
+        <input type="number" id="itr-ded" value="150000" min="0" oninput="calcITR()">
+      </div>
+    </div>
+
+    <div class="calc-result-box">
+      <h4>FY 2026-27 Tax Comparison (Incl. 4% Cess)</h4>
+      <div class="res-row"><span>New Regime Taxable Income:</span><strong id="itr-new-ti">₹11,75,000</strong></div>
+      <div class="res-row"><span>New Regime Tax Payable:</span><strong id="itr-new-tax" style="color:#4ade80;">₹0</strong></div>
+      <div class="res-row"><span>Old Regime Taxable Income:</span><strong id="itr-old-ti">₹10,50,000</strong></div>
+      <div class="res-row"><span>Old Regime Tax Payable:</span><strong id="itr-old-tax">₹1,32,600</strong></div>
+      <div class="res-row total"><span>Best Option:</span><span id="itr-best">New Regime (Saves ₹1,32,600)</span></div>
+      <p class="calc-note">*Includes Section 87A/156 rebate up to ₹12L taxable income (₹12.75L for salaried) under New Regime, plus marginal relief &amp; 4% Health &amp; Education Cess.</p>
+      <a href="https://wa.me." target="_blank" class="calc-cta">File Your ITR with Gaurav (₹700) 🚀</a>
+    </div>
+  </div>
+
+  <!-- 3. CAPITAL GAINS TAX CALCULATOR -->
+  <div id="tab-cg" class="calc-panel">
+    <div class="calc-inputs">
+      <div class="calc-field">
+        <label>Asset Type</label>
+        <select id="cg-asset" onchange="calcCG()">
+          <option value="equity">Listed Shares / Equity Mutual Funds (STT Paid)</option>
+          <option value="property">Property (Land/Building), Gold or Unlisted Shares</option>
+          <option value="debt">Debt Mutual Funds (Bought after 1 Apr 2023)</option>
+          <option value="crypto">Crypto / Virtual Digital Assets (VDA)</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label>Holding Period</label>
+        <select id="cg-term" onchange="calcCG()">
+          <option value="long">Long-Term (&gt;12 Months Equity / &gt;24 Months Property &amp; Gold)</option>
+          <option value="short">Short-Term (≤12 Months Equity / ≤24 Months Property &amp; Gold)</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label>Purchase Value + Transfer Expenses (₹)</label>
+        <input type="number" id="cg-buy" value="200000" min="0" oninput="calcCG()">
+      </div>
+      <div class="calc-field" style="margin-bottom:0;">
+        <label>Sale Value (₹)</label>
+        <input type="number" id="cg-sell" value="450000" min="0" oninput="calcCG()">
+      </div>
+    </div>
+
+    <div class="calc-result-box">
+      <h4>Capital Gains Tax Summary (FY 2026-27)</h4>
+      <div class="res-row"><span>Total Capital Gain:</span><strong id="cg-gain">₹2,50,000</strong></div>
+      <div class="res-row"><span>Annual Exemption (u/s 112A/198):</span><strong id="cg-exempt">₹1,25,000</strong></div>
+      <div class="res-row"><span>Taxable Capital Gain:</span><strong id="cg-taxable">₹1,25,000</strong></div>
+      <div class="res-row"><span>Applicable Tax Rate:</span><strong id="cg-rate">12.5% + 4% Cess</strong></div>
+      <div class="res-row total"><span>Total Capital Gains Tax:</span><span id="cg-tax">₹16,250</span></div>
+      <p class="calc-note">*For short-term property/gold or debt funds taxed at slab rate, an estimated 20% slab is shown for quick reference.</p>
+      <a href="https://wa.me." target="_blank" class="calc-cta">Consult for ITR-2 &amp; Capital Gains 📊</a>
+    </div>
+  </div>
+
+  <!-- 4. TDS & LATE FEE CALCULATOR -->
+  <div id="tab-tds" class="calc-panel">
+    <div class="calc-inputs">
+      <div class="calc-field">
+        <label>Select TDS Section / Nature of Payment</label>
+        <select id="tds-sec" onchange="calcTDS()">
+          <option value="1">Sec 194C – Individual/HUF Contractor (1%)</option>
+          <option value="2">Sec 194C – Company/Firm Contractor (2%)</option>
+          <option value="10">Sec 194J – Professional / Technical Fees (10%)</option>
+          <option value="2">Sec 194J(a) – Technical Services / Call Centre (2%)</option>
+          <option value="10">Sec 194I(b) – Rent of Land / Building (10%)</option>
+          <option value="2">Sec 194I(a) – Rent of Plant &amp; Machinery (2%)</option>
+          <option value="2">Sec 194H – Commission or Brokerage (2%)</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label>Gross Bill / Payment Amount (₹)</label>
+        <input type="number" id="tds-amount" value="50000" min="0" oninput="calcTDS()">
+      </div>
+      <div class="calc-field" style="margin-bottom:0;">
+        <label>PAN Status of Deductee</label>
+        <select id="tds-pan" onchange="calcTDS()">
+          <option value="yes">Valid PAN Available (Normal Rate)</option>
+          <option value="no">No PAN Provided (Sec 206AA – Flat 20%)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="calc-result-box">
+      <h4>TDS Deduction Breakdown</h4>
+      <div class="res-row"><span>Gross Invoice / Bill Amount:</span><strong id="tds-gross">₹50,000.00</strong></div>
+      <div class="res-row"><span>Effective TDS Rate:</span><strong id="tds-rate-disp">1%</strong></div>
+      <div class="res-row"><span>TDS Amount to Deduct:</span><strong id="tds-deduct" style="color:#f87171;">₹500.00</strong></div>
+      <div class="res-row total"><span>Net Payable to Party:</span><span id="tds-net">₹49,500.00</span></div>
+      <p class="calc-note">*Remember to deposit deducted TDS by the 7th of next month and file quarterly TDS returns (24Q/26Q) on time.</p>
+      <a href="https://wa.me." target="_blank" class="calc-cta">Book Quarterly TDS Return Filing 🧾</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  let currentGstRate = 18;
+
+  function formatINR(num) {
+    return "₹" + Number(num).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function formatINRInt(num) {
+    return "₹" + Math.round(Number(num)).toLocaleString("en-IN");
+  }
+
+  function switchCalcTab(tabId, btn) {
+    document.querySelectorAll(".calc-tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".calc-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + tabId).classList.add("active");
+  }
+
+  function setGstRate(rate, btn) {
+    currentGstRate = rate;
+    document.querySelectorAll("#gst-pills .gst-pill").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    calcGST();
+  }
+
+  function calcGST() {
+    const amt = parseFloat(document.getElementById("gst-amount").value) || 0;
+    const type = document.getElementById("gst-type").value;
+    const supply = document.getElementById("gst-supply").value;
+
+    let base = 0, tax = 0, total = 0;
+    if (type === "exclusive") {
+      base = amt;
+      tax = (amt * currentGstRate) / 100;
+      total = base + tax;
+    } else {
+      total = amt;
+      base = amt / (1 + currentGstRate / 100);
+      tax = total - base;
+    }
+
+    document.getElementById("gst-base").textContent = formatINR(base);
+    document.getElementById("gst-tax").textContent = formatINR(tax);
+    document.getElementById("gst-total").textContent = formatINR(total);
+
+    if (supply === "intra") {
+      document.getElementById("row-cgst").style.display = "flex";
+      document.getElementById("row-sgst").style.display = "flex";
+      document.getElementById("row-igst").style.display = "none";
+      document.getElementById("gst-cgst").textContent = formatINR(tax / 2);
+      document.getElementById("gst-sgst").textContent = formatINR(tax / 2);
+    } else {
+      document.getElementById("row-cgst").style.display = "none";
+      document.getElementById("row-sgst").style.display = "none";
+      document.getElementById("row-igst").style.display = "flex";
+      document.getElementById("gst-igst").textContent = formatINR(tax);
+    }
+  }
+
+  function calcITR() {
+    const gross = parseFloat(document.getElementById("itr-income").value) || 0;
+    const salaried = document.getElementById("itr-salaried").value === "yes";
+    const age = document.getElementById("itr-age").value;
+    const oldDed = parseFloat(document.getElementById("itr-ded").value) || 0;
+
+    // NEW REGIME FY 2026-27
+    const stdNew = salaried ? 75000 : 0;
+    const tiNew = Math.max(0, gross - stdNew);
+    let taxNew = 0;
+    if (tiNew > 400000) {
+      if (tiNew <= 800000) taxNew = (tiNew - 400000) * 0.05;
+      else if (tiNew <= 1200000) taxNew = 20000 + (tiNew - 800000) * 0.10;
+      else if (tiNew <= 1600000) taxNew = 60000 + (tiNew - 1200000) * 0.15;
+      else if (tiNew <= 2000000) taxNew = 120000 + (tiNew - 1600000) * 0.20;
+      else if (tiNew <= 2400000) taxNew = 200000 + (tiNew - 2000000) * 0.25;
+      else taxNew = 300000 + (tiNew - 2400000) * 0.30;
+    }
+    // Rebate u/s 87A / 156 up to 12L + Marginal Relief
+    if (tiNew <= 1200000) {
+      taxNew = 0;
+    } else if (tiNew > 1200000 && taxNew > (tiNew - 1200000)) {
+      taxNew = tiNew - 1200000;
+    }
+    const finalNew = Math.round(taxNew * 1.04);
+
+    // OLD REGIME FY 2026-27
+    const stdOld = salaried ? 50000 : 0;
+    const tiOld = Math.max(0, gross - stdOld - oldDed);
+    let exemptOld = 250000;
+    if (age === "60to80") exemptOld = 300000;
+    if (age === "above80") exemptOld = 500000;
+
+    let taxOld = 0;
+    if (tiOld > exemptOld) {
+      if (tiOld <= 500000) taxOld = (tiOld - exemptOld) * 0.05;
+      else if (tiOld <= 1000000) taxOld = (500000 - exemptOld) * 0.05 + (tiOld - 500000) * 0.20;
+      else taxOld = (500000 - exemptOld) * 0.05 + 100000 + (tiOld - 1000000) * 0.30;
+    }
+    if (tiOld <= 500000) taxOld = 0;
+    const finalOld = Math.round(taxOld * 1.04);
+
+    document.getElementById("itr-new-ti").textContent = formatINRInt(tiNew);
+    document.getElementById("itr-new-tax").textContent = formatINRInt(finalNew);
+    document.getElementById("itr-old-ti").textContent = formatINRInt(tiOld);
+    document.getElementById("itr-old-tax").textContent = formatINRInt(finalOld);
+
+    const diff = Math.abs(finalNew - finalOld);
+    if (finalNew < finalOld) {
+      document.getElementById("itr-best").textContent = `New Regime (Saves ${formatINRInt(diff)})`;
+    } else if (finalOld < finalNew) {
+      document.getElementById("itr-best").textContent = `Old Regime (Saves ${formatINRInt(diff)})`;
+    } else {
+      document.getElementById("itr-best").textContent = `Both Equal (${formatINRInt(finalNew)})`;
+    }
+  }
+
+  function calcCG() {
+    const asset = document.getElementById("cg-asset").value;
+    const term = document.getElementById("cg-term").value;
+    const buy = parseFloat(document.getElementById("cg-buy").value) || 0;
+    const sell = parseFloat(document.getElementById("cg-sell").value) || 0;
+    const gain = Math.max(0, sell - buy);
+
+    let exempt = 0, rate = 0, rateLabel = "";
+
+    if (asset === "crypto") {
+      rate = 30;
+      rateLabel = "30% Flat (Sec 115BBH) + 4% Cess";
+    } else if (asset === "debt") {
+      rate = 20;
+      rateLabel = "Slab Rate (~20% Est.) + 4% Cess";
+    } else if (asset === "equity") {
+      if (term === "long") {
+        exempt = Math.min(gain, 125000);
+        rate = 12.5;
+        rateLabel = "12.5% (u/s 112A/198) + 4% Cess";
+      } else {
+        rate = 20;
+        rateLabel = "20% (u/s 111A/196) + 4% Cess";
+      }
+    } else if (asset === "property") {
+      if (term === "long") {
+        rate = 12.5;
+        rateLabel = "12.5% (No Indexation) + 4% Cess";
+      } else {
+        rate = 20;
+        rateLabel = "Slab Rate (~20% Est.) + 4% Cess";
+      }
+    }
+
+    const taxable = Math.max(0, gain - exempt);
+    const totalTax = Math.round(((taxable * rate) / 100) * 1.04);
+
+    document.getElementById("cg-gain").textContent = formatINRInt(gain);
+    document.getElementById("cg-exempt").textContent = formatINRInt(exempt);
+    document.getElementById("cg-taxable").textContent = formatINRInt(taxable);
+    document.getElementById("cg-rate").textContent = rateLabel;
+    document.getElementById("cg-tax").textContent = formatINRInt(totalTax);
+  }
+
+  function calcTDS() {
+    const baseRate = parseFloat(document.getElementById("tds-sec").value) || 0;
+    const amt = parseFloat(document.getElementById("tds-amount").value) || 0;
+    const hasPan = document.getElementById("tds-pan").value === "yes";
+
+    const rate = hasPan ? baseRate : 20;
+    const tds = (amt * rate) / 100;
+    const net = amt - tds;
+
+    document.getElementById("tds-gross").textContent = formatINR(amt);
+    document.getElementById("tds-rate-disp").textContent = rate + (hasPan ? "%" : "% (No PAN)");
+    document.getElementById("tds-deduct").textContent = formatINR(tds);
+    document.getElementById("tds-net").textContent = formatINR(net);
+  }
+
+  // Initialize defaults
+  calcGST();
+  calcITR();
+  calcCG();
+  calcTDS();
+</script>
+<!-- ===== ALL-IN-ONE INDIA TAX CALCULATOR HUB (FY 2026-27) END ===== -->
+
 <!-- ===== HOW I WORK, CHECKLIST & FAQ SECTION START ===== -->
 <style>
   #workflow-faq {
