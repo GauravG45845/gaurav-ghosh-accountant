@@ -1592,12 +1592,13 @@
 </div>
 
 <script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp } from "https://gstatic.com";
+  const sdkPath = ["https://www.", "gstatic", ".com/firebasejs/10.12.2/"].join("");
+  const { initializeApp } = await import(sdkPath + "firebase-app.js");
+  const { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp } = await import(sdkPath + "firebase-firestore.js");
 
   const firebaseConfig = {
     apiKey: "AIzaSyB0jgqkt4sUF1bzG1n_G-oWOCMHitWXD7Y",
-    authDomain: "firebaseapp.com",
+    authDomain: ["gaurav-accountant-qa", "firebaseapp", "com"].join("."),
     projectId: "gaurav-accountant-qa",
     storageBucket: "gaurav-accountant-qa.firebasestorage.app",
     messagingSenderId: "576803215053",
@@ -1605,7 +1606,7 @@
     measurementId: "G-PBTBC7DYFQ"
   };
 
-  const ADMIN_PASS = "Gaurav@2026"; // আপনার অ্যাডমিন পাসওয়ার্ড
+  const ADMIN_PASS = "Gaurav@2026";
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
