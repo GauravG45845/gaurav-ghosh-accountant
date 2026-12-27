@@ -1,1 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Income Tax Return (ITR) Filing, Tax & Capital Gains Calculator | Gaurav Ghosh - Katihar</title>
+  <meta name="description" content="Online Income Tax Return (ITR-1, ITR-2, ITR-3, ITR-4) Filing in Katihar & All India starting ₹700. Calculate Income Tax (New vs Old Regime under Income-tax Act 2025 & 1961) and Capital Gains Tax.">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e293b;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --green: #10b981;
+      --green-hover: #059669;
+      --bg-light: #f8fafc;
+      --white: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg-light); color: var(--text-main); line-height: 1.6; }
+
+    /* Header & Navigation */
+    header { background: var(--primary); color: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .nav-wrap { max-width: 1200px; margin: 0 auto; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
+    .brand-badge { background: var(--accent); color: var(--primary); padding: 5px 9px; border-radius: 8px; font-weight: 900; }
+    .nav-links { display: flex; align-items: center; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 13.5px; font-weight: 600; white-space: nowrap; padding: 6px 10px; border-radius: 6px; transition: 0.2s; }
+    .nav-links a:hover, .nav-links a.active { background: rgba(245, 158, 11, 0.18); color: var(--accent); }
+    .wa-top-btn { background: var(--green); color: var(--white); padding: 8px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 700; white-space: nowrap; cursor: pointer; border: none; }
+
+    @media (max-width: 900px) {
+      .nav-wrap { flex-wrap: wrap; }
+      .nav-links { order: 3; flex-basis: 100%; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 8px; }
+    }
+
+    /* Hero Banner */
+    .page-hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: var(--white); padding: 55px 20px; text-align: center; }
+    .hero-tag { display: inline-block; background: rgba(245,158,11,0.18); color: var(--accent); font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 20px; margin-bottom: 12px; text-transform: uppercase; }
+    .page-hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
+    .page-hero p { max-width: 720px; margin: 0 auto 24px; color: #cbd5e1; font-size: 1.05rem; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn-gold { background: var(--accent); color: var(--primary); padding: 12px 22px; border-radius: 10px; font-weight: 800; text-decoration: none; }
+    .btn-green { background: var(--green); color: var(--white); padding: 12px 22px; border-radius: 10px; font-weight: 700; cursor: pointer; border: none; font-size: 1rem; }
+
+    /* Container & Sections */
+    .container { max-width: 1050px; margin: 0 auto; padding: 50px 20px; }
+    .sec-title { text-align: center; font-size: 1.8rem; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+    .sec-sub { text-align: center; color: var(--text-muted); max-width: 670px; margin: 0 auto 32px; font-size: 0.96rem; }
+
+    /* Pricing Table */
+    .table-box { background: var(--white); border-radius: 16px; border: 1px solid #e2e8f0; overflow-x: auto; box-shadow: 0 6px 20px rgba(0,0,0,0.04); margin-bottom: 50px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    thead { background: var(--primary); color: var(--white); }
+    th, td { padding: 15px 18px; border-bottom: 1px solid #e2e8f0; font-size: 0.94rem; }
+    .price-pill { background: #fef3c7; color: var(--primary); font-weight: 800; padding: 5px 12px; border-radius: 6px; white-space: nowrap; display: inline-block; }
+    .book-btn { background: var(--green); color: var(--white); padding: 7px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 700; white-space: nowrap; cursor: pointer; border: none; }
+
+    /* Calculator Boxes */
+    .calc-box { background: var(--white); border: 1px solid #cbd5e1; border-top: 5px solid var(--accent); border-radius: 16px; padding: 28px 22px; box-shadow: 0 10px 25px rgba(15,23,42,0.06); margin-bottom: 45px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .calc-inputs { background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 6px; }
+    .field input, .field select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14.5px; font-weight: 600; background: #fff; }
+    .res-box { background: linear-gradient(145deg, #0f172a, #1e293b); color: #fff; padding: 24px; border-radius: 14px; }
+    .res-box h3 { color: var(--accent); margin-bottom: 14px; border-bottom: 1px solid rgba(251,191,36,0.25); padding-bottom: 8px; font-size: 1.1rem; }
+    .res-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px; gap: 10px; }
+    .res-row.tot { border: none; margin-top: 8px; padding-top: 12px; border-top: 1px dashed rgba(251,191,36,0.5); font-size: 16px; font-weight: 800; color: var(--accent); }
+    .note-txt { font-size: 12px; color: #94a3b8; margin-top: 12px; line-height: 1.5; }
+    .cta-pair { display: flex; gap: 10px; margin-top: 16px; }
+    .cta-btn { flex: 1; text-align: center; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 13.5px; color: #fff; border: none; cursor: pointer; }
+
+    /* Checklist Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .card { background: var(--white); border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    .card h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.15rem; }
+    .card ul { padding-left: 18px; color: #475569; font-size: 0.94rem; }
+    .card li { margin-bottom: 7px; }
+
+    footer { background: var(--primary); color: #94a3b8; text-align: center; padding: 28px 20px; font-size: 0.9rem; margin-top: 40px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="brand"><span class="brand-badge">GG</span> GAURAV GHOSH</a>
+    <nav class="nav-links">
+      <a href="index.html">🏠 Home</a>
+      <a href="gst.html">🧾 GST Hub</a>
+      <a href="itr.html" class="active">💼 Income Tax (ITR)</a>
+      <a href="tools-qa.html">📊 Tools &amp; Public Q&amp;A</a>
+      <a href="index.html#contact">📞 Contact</a>
+    </nav>
+    <button type="button" onclick="sendWA('Hello Gaurav, I visited your Income Tax Hub and need help with ITR filing.')" class="wa-top-btn">💬 WhatsApp Me</button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <span class="hero-tag">Income-tax Act, 2025 &amp; 1961 Updated • Online &amp; Katihar</span>
+  <h1>Income Tax Return (ITR) &amp; Capital Gains Hub</h1>
+  <p>Accurate ITR-1, ITR-2, ITR-3 &amp; ITR-4 filing with AIS/TIS verification, Form-16 analysis, Section 89 arrears relief, and smart tax saving comparison.</p>
+  <div class="hero-btns">
+    <a href="#itr-calculator" class="btn-gold">🧮 Calculate Income Tax</a>
+    <button type="button" onclick="sendWA('Hello Gaurav, I want to book my Income Tax Return (ITR) filing.')" class="btn-green">🚀 File ITR Now (₹700)</button>
+  </div>
+</section>
+
+<div class="container">
+  <!-- ITR Pricing Table -->
+  <h2 class="sec-title">💼 Income Tax (ITR) Filing Fee Structure</h2>
+  <p class="sec-sub">Fast, accurate e-filing with e-verification and maximum legitimate tax refund.</p>
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>ITR Category</th>
+          <th>Who Should Choose &amp; What's Included</th>
+          <th>Fee</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ITR-1 (Salaried &amp; Pensioners)</strong></td>
+          <td>Form-16, AIS/TIS check, Old vs New Regime optimization &amp; e-verification</td>
+          <td><span class="price-pill">₹700</span></td>
+          <td><button type="button" onclick="sendWA('Hello Gaurav, I want to book ITR-1 Salaried Filing (₹700).')" class="book-btn">Book Now</button></td>
+        </tr>
+        <tr>
+          <td><strong>ITR-4 (Shopkeepers &amp; Presumptive Business)</strong></td>
+          <td>Sec 44AD / 44ADA business income, turnover summary &amp; e-filing</td>
+          <td><span class="price-pill">₹1,200</span></td>
+          <td><button type="button" onclick="sendWA('Hello Gaurav, I want to book ITR-4 Business Filing (₹1,200).')" class="book-btn">Book Now</button></td>
+        </tr>
+        <tr>
+          <td><strong>ITR-2 (Stocks, Mutual Funds &amp; Property)</strong></td>
+          <td>Capital Gains statement (STCG/LTCG), multiple properties &amp; dividend income</td>
+          <td><span class="price-pill">₹1,500</span></td>
+          <td><button type="button" onclick="sendWA('Hello Gaurav, I want to book ITR-2 Capital Gains Filing (₹1,500).')" class="book-btn">Book Now</button></td>
+        </tr>
+        <tr>
+          <td><strong>ITR-3 (F&amp;O Trading &amp; Proper Books)</strong></td>
+          <td>Profit &amp; Loss account, Balance Sheet preparation &amp; complete tax filing</td>
+          <td><span class="price-pill">₹2,500 Onwards</span></td>
+          <td><button type="button" onclick="sendWA('Hello Gaurav, I need help with ITR-3 Trading/Business Filing.')" class="book-btn">Book Now</button></td>
+        </tr>
+        <tr>
+          <td><strong>Belated / Revised ITR &amp; Sec 89 Relief</strong></td>
+          <td>Form 10E filing for salary arrears + late or revised return submission</td>
+          <td><span class="price-pill">₹1,000</span></td>
+          <td><button type="button" onclick="sendWA('Hello Gaurav, I need help with Belated/Revised ITR or Form 10E.')" class="book-btn">Book Now</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 1. Income Tax Calculator -->
+  <div class="calc-box" id="itr-calculator">
+    <h2 class="sec-title">🧮 Income Tax Calculator (TY / FY 2026-27)</h2>
+    <p class="sec-sub">Compare New Regime (Sec 202 / 115BAC) vs Old Regime with Marginal Relief &amp; 4% Cess.</p>
+    <div class="calc-grid">
+      <div class="calc-inputs">
+        <div class="field">
+          <label>Annual Gross Income (₹)</label>
+          <input type="number" id="itr-income" value="1250000" min="0" oninput="calcITR()">
+        </div>
+        <div class="field">
+          <label>Taxpayer Type (Std. Ded: Sec 19 [2025] / Sec 16 [1961])</label>
+          <select id="itr-salaried" onchange="calcITR()">
+            <option value="yes">Salaried (Std. Ded. ₹75k New / ₹50k Old)</option>
+            <option value="no">Business / Profession / Freelancer</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Age Group (For Old Regime)</label>
+          <select id="itr-age" onchange="calcITR()">
+            <option value="below60">Below 60 Years</option>
+            <option value="60to80">Senior Citizen (60 to 79 Years)</option>
+            <option value="above80">Super Senior Citizen (80+ Years)</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Old Regime Deductions: Sec 123/126 (2025) | Sec 80C/80D (1961)</label>
+          <input type="number" id="itr-ded" value="150000" min="0" oninput="calcITR()">
+        </div>
+      </div>
+
+      <div class="res-box">
+        <h3>Tax Comparison (Incl. 4% Cess)</h3>
+        <div class="res-row"><span>New Regime Taxable (Sec 202/115BAC):</span><strong id="itr-new-ti">₹11,75,000</strong></div>
+        <div class="res-row"><span>New Regime Tax Payable:</span><strong id="itr-new-tax" style="color:#4ade80;">₹0</strong></div>
+        <div class="res-row"><span>Old Regime Taxable Income:</span><strong id="itr-old-ti">₹10,50,000</strong></div>
+        <div class="res-row"><span>Old Regime Tax Payable:</span><strong id="itr-old-tax">₹1,32,600</strong></div>
+        <div class="res-row tot"><span>Best Option:</span><span id="itr-best">New Regime (Saves ₹1,32,600)</span></div>
+        <p class="note-txt">*Includes <strong>Sec 156 (2025 Act) / Sec 87A (1961 Act)</strong> rebate up to ₹12L taxable income (₹12.75L salaried) + Marginal Relief &amp; 4% Cess.</p>
+        <div class="cta-pair">
+          <button type="button" onclick="sendWA('Hello Gaurav, I checked my Income Tax on your calculator and want to file my ITR.')" class="cta-btn" style="background:#10b981;">💬 WhatsApp</button>
+          <button type="button" onclick="window.location.href='mailto:gauravghosh307@gmail.com'" class="cta-btn" style="background:#3b82f6;">✉️ Email</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Capital Gains Calculator -->
+  <div class="calc-box" id="cg-calculator" style="border-top-color:#10b981;">
+    <h2 class="sec-title">📈 Capital Gains Tax Calculator (STCG &amp; LTCG)</h2>
+    <p class="sec-sub">Calculate tax on Shares, Mutual Funds, Property, Gold &amp; Crypto under 2025 &amp; 1961 Acts.</p>
+    <div class="calc-grid">
+      <div class="calc-inputs">
+        <div class="field">
+          <label>Asset Type (2025 Act &amp; 1961 Act Sections)</label>
+          <select id="cg-asset" onchange="calcCG()">
+            <option value="equity">Listed Shares / Equity MF (Sec 196, 198 | 111A, 112A)</option>
+            <option value="property">Property / Gold / Unlisted (Sec 197 | Sec 112)</option>
+            <option value="debt">Debt Mutual Funds (Bought after 1 Apr 2023)</option>
+            <option value="crypto">Crypto / VDA (Sec 194 | Sec 115BBH)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Holding Period</label>
+          <select id="cg-term" onchange="calcCG()">
+            <option value="long">Long-Term (&gt;12M Equity / &gt;24M Property &amp; Gold)</option>
+            <option value="short">Short-Term (≤12M Equity / ≤24M Property &amp; Gold)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Purchase Cost + Transfer Expenses (₹)</label>
+          <input type="number" id="cg-buy" value="200000" min="0" oninput="calcCG()">
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Sale Value (₹)</label>
+          <input type="number" id="cg-sell" value="450000" min="0" oninput="calcCG()">
+        </div>
+      </div>
+
+      <div class="res-box">
+        <h3>Capital Gains Summary</h3>
+        <div class="res-row"><span>Total Capital Gain:</span><strong id="cg-gain">₹2,50,000</strong></div>
+        <div class="res-row"><span>Exemption (Sec 198 / 112A):</span><strong id="cg-exempt">₹1,25,000</strong></div>
+        <div class="res-row"><span>Taxable Capital Gain:</span><strong id="cg-taxable">₹1,25,000</strong></div>
+        <div class="res-row"><span>Section &amp; Tax Rate:</span><strong id="cg-rate">Sec 198 / 112A: 12.5% + 4%</strong></div>
+        <div class="res-row tot"><span>Total Tax Payable:</span><span id="cg-tax">₹16,250</span></div>
+        <div class="cta-pair">
+          <button type="button" onclick="sendWA('Hello Gaurav, I need help with Capital Gains Tax and ITR-2 filing.')" class="cta-btn" style="background:#10b981;">💬 WhatsApp</button>
+          <button type="button" onclick="window.location.href='mailto:gauravghosh307@gmail.com'" class="cta-btn" style="background:#3b82f6;">✉️ Email</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Documents Checklist -->
+  <h2 class="sec-title">📋 Documents Required for ITR Filing</h2>
+  <p class="sec-sub">Share these documents on WhatsApp or Email for quick filing.</p>
+  <div class="grid-2">
+    <div class="card">
+      <h3>👨‍💼 For Salaried Employees (ITR-1 / ITR-2)</h3>
+      <ul>
+        <li><strong>PAN Card &amp; Aadhaar Card</strong> (Linked with mobile)</li>
+        <li><strong>Form-16 (Part A &amp; Part B)</strong> from Employer</li>
+        <li><strong>AIS / TIS &amp; Form 26AS</strong> (I will download from portal)</li>
+        <li><strong>Bank Statement / Interest Certificate</strong> (Savings &amp; FD)</li>
+        <li><strong>Deduction Proofs</strong> (LIC, PPF, ELSS, Health Insurance, Home Loan)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🏪 For Business &amp; Traders (ITR-4 / ITR-3)</h3>
+      <ul>
+        <li><strong>PAN, Aadhaar &amp; GST Certificate</strong> (if GST registered)</li>
+        <li><strong>12-Month Bank Statements</strong> of all current &amp; savings accounts</li>
+        <li><strong>Sales &amp; Purchase Summary</strong> or Tally Backup</li>
+        <li><strong>Broker Tax P&amp;L Statement</strong> (Zerodha, Groww, AngelOne etc.)</li>
+        <li><strong>Loan &amp; Asset Details</strong> for Balance Sheet preparation</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 <strong>Gaurav Ghosh</strong> • Accountant &amp; Tax Consultant, Katihar, Bihar</p>
+  <p style="margin-top:6px;"><a href="index.html">Home</a> • <a href="gst.html">GST Hub</a> • <a href="itr.html">Income Tax</a> • <a href="tools-qa.html">Tools &amp; Public Q&amp;A</a></p>
+</footer>
+
+<script>
+  function sendWA(msg) {
+    const u = ["https://api.", "whatsapp", ".com/send?phone=918392038031&text="].join("") + encodeURIComponent(msg);
+    window.open(u, "_blank");
+  }
+  function fmtI(n) { return "₹" + Math.round(Number(n)).toLocaleString("en-IN"); }
+
+  function calcITR() {
+    const gross = parseFloat(document.getElementById("itr-income").value) || 0;
+    const sal = document.getElementById("itr-salaried").value === "yes";
+    const age = document.getElementById("itr-age").value;
+    const oldDed = parseFloat(document.getElementById("itr-ded").value) || 0;
+
+    const tiNew = Math.max(0, gross - (sal ? 75000 : 0));
+    let taxNew = 0;
+    if (tiNew > 400000) {
+      if (tiNew <= 800000) taxNew = (tiNew - 400000) * 0.05;
+      else if (tiNew <= 1200000) taxNew = 20000 + (tiNew - 800000) * 0.10;
+      else if (tiNew <= 1600000) taxNew = 60000 + (tiNew - 1200000) * 0.15;
+      else if (tiNew <= 2000000) taxNew = 120000 + (tiNew - 1600000) * 0.20;
+      else if (tiNew <= 2400000) taxNew = 200000 + (tiNew - 2000000) * 0.25;
+      else taxNew = 300000 + (tiNew - 2400000) * 0.30;
+    }
+    if (tiNew <= 1200000) taxNew = 0;
+    else if (taxNew > (tiNew - 1200000)) taxNew = tiNew - 1200000;
+    const finalNew = Math.round(taxNew * 1.04);
+
+    const tiOld = Math.max(0, gross - (sal ? 50000 : 0) - oldDed);
+    let ex = age === "60to80" ? 300000 : (age === "above80" ? 500000 : 250000);
+    let taxOld = 0;
+    if (tiOld > ex) {
+      if (tiOld <= 500000) taxOld = (tiOld - ex) * 0.05;
+      else if (tiOld <= 1000000) taxOld = (500000 - ex) * 0.05 + (tiOld - 500000) * 0.20;
+      else taxOld = (500000 - ex) * 0.05 + 100000 + (tiOld - 1000000) * 0.30;
+    }
+    if (tiOld <= 500000) taxOld = 0;
+    const finalOld = Math.round(taxOld * 1.04);
+
+    document.getElementById("itr-new-ti").textContent = fmtI(tiNew);
+    document.getElementById("itr-new-tax").textContent = fmtI(finalNew);
+    document.getElementById("itr-old-ti").textContent = fmtI(tiOld);
+    document.getElementById("itr-old-tax").textContent = fmtI(finalOld);
+
+    const diff = Math.abs(finalNew - finalOld);
+    document.getElementById("itr-best").textContent = finalNew < finalOld ? `New Regime (Saves ${fmtI(diff)})` : (finalOld < finalNew ? `Old Regime (Saves ${fmtI(diff)})` : `Both Equal (${fmtI(finalNew)})`);
+  }
+
+  function calcCG() {
+    const asset = document.getElementById("cg-asset").value;
+    const term = document.getElementById("cg-term").value;
+    const buy = parseFloat(document.getElementById("cg-buy").value) || 0;
+    const sell = parseFloat(document.getElementById("cg-sell").value) || 0;
+    const gain = Math.max(0, sell - buy);
+    let exempt = 0, rate = 0, label = "";
+
+    if (asset === "crypto") { rate = 30; label = "Sec 194 / 115BBH: 30% + 4%"; }
+    else if (asset === "debt") { rate = 20; label = "Slab Rate (~20% Est.) + 4%"; }
+    else if (asset === "equity") {
+      if (term === "long") { exempt = Math.min(gain, 125000); rate = 12.5; label = "Sec 198 / 112A: 12.5% + 4%"; }
+      else { rate = 20; label = "Sec 196 / 111A: 20% + 4%"; }
+    } else {
+      if (term === "long") { rate = 12.5; label = "Sec 197 / 112: 12.5% + 4%"; }
+      else { rate = 20; label = "Slab Rate (~20% Est.) + 4%"; }
+    }
+    const taxable = Math.max(0, gain - exempt);
+    const totalTax = Math.round(((taxable * rate) / 100) * 1.04);
+
+    document.getElementById("cg-gain").textContent = fmtI(gain);
+    document.getElementById("cg-exempt").textContent = fmtI(exempt);
+    document.getElementById("cg-taxable").textContent = fmtI(taxable);
+    document.getElementById("cg-rate").textContent = label;
+    document.getElementById("cg-tax").textContent = fmtI(totalTax);
+  }
+  calcITR();
+  calcCG();
+</script>
+</body>
+</html>
 
