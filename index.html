@@ -738,20 +738,24 @@
     }
 
     /* Mobile Horizontal Scroll Menu */
-    @media (max-width: 960px) {
+        @media (max-width: 960px) {
+      header > div,
       header .container,
       .navbar {
         flex-wrap: wrap !important;
-        gap: 10px !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
         padding: 10px 14px !important;
       }
       .nav-links {
         order: 3 !important;
+        flex-basis: 100% !important;
         width: 100% !important;
+        display: flex !important;
         overflow-x: auto !important;
         -webkit-overflow-scrolling: touch !important;
         padding: 8px 2px 4px !important;
-        border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
         gap: 16px !important;
         scrollbar-width: none !important;
       }
