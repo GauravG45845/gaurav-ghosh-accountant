@@ -1784,7 +1784,7 @@
     padding: 36px 24px;
     background: #ffffff;
     border: 1px solid #cbd5e1;
-    border-top: 5px solid #3b82f6;
+    border-top: 5px solid #166534;
     border-radius: 18px;
     box-shadow: 0 12px 30px -5px rgba(15, 23, 42, 0.06);
     font-family: inherit;
@@ -1793,8 +1793,8 @@
     display: block;
     width: fit-content;
     margin: 0 auto 10px;
-    background: rgba(59, 130, 246, 0.12);
-    color: #2563eb;
+    background: rgba(22, 101, 52, 0.12);
+    color: #166534;
     font-weight: 700;
     font-size: 12px;
     padding: 5px 14px;
@@ -1833,13 +1833,13 @@
   .tpl-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 20px rgba(15, 23, 42, 0.07);
-    border-color: #93c5fd;
+    border-color: #86efac;
   }
   .tpl-icon {
     font-size: 28px;
     margin-bottom: 12px;
     display: inline-block;
-    background: #dbeafe;
+    background: #dcfce7;
     padding: 8px 12px;
     border-radius: 10px;
     width: fit-content;
@@ -1858,8 +1858,8 @@
   }
   .tpl-dl-btn {
     width: 100%;
-    background: #0f172a;
-    color: #fbbf24;
+    background: #166534;
+    color: #ffffff;
     border: none;
     padding: 10px 14px;
     border-radius: 8px;
@@ -1873,14 +1873,14 @@
     transition: background 0.2s;
   }
   .tpl-dl-btn:hover {
-    background: #1e293b;
+    background: #14532d;
   }
 </style>
 
 <section id="free-templates">
-  <span class="tpl-badge">Free Accounting Resources</span>
+  <span class="tpl-badge">Free Formatted Excel Tools</span>
   <h2>📊 Free Excel &amp; Business Templates</h2>
-  <p class="tpl-sub">Download ready-to-use Excel formats with built-in formulas for GST billing, daily cashbook, salary registers, and BRS reconciliation.</p>
+  <p class="tpl-sub">Download professionally formatted Excel sheets with color-coded headers, borders, and automatic formulas.</p>
 
   <div class="tpl-grid">
     <!-- Template 1 -->
@@ -1888,9 +1888,9 @@
       <div>
         <div class="tpl-icon">🧾</div>
         <h3>GST Tax Invoice Format</h3>
-        <p>Ready-to-use B2B/B2C GST bill format with HSN code, taxable value, and auto CGST/SGST formula.</p>
+        <p>Formatted B2B/B2C GST bill with proper column widths, borders, HSN code, and auto CGST/SGST formulas.</p>
       </div>
-      <button type="button" class="tpl-dl-btn" onclick="downloadExcelTemplate('gst_invoice')">Download Excel ⬇️ (.csv)</button>
+      <button type="button" class="tpl-dl-btn" onclick="downloadExcelTemplate('gst_invoice')">Download Excel ⬇️ (.xls)</button>
     </div>
 
     <!-- Template 2 -->
@@ -1898,9 +1898,9 @@
       <div>
         <div class="tpl-icon">📒</div>
         <h3>Daily Cashbook Tracker</h3>
-        <p>Simple daily cash receipt, expense voucher, and auto closing balance sheet for shops &amp; offices.</p>
+        <p>Formatted daily receipt, payment voucher, and running closing balance register for shops &amp; offices.</p>
       </div>
-      <button type="button" class="tpl-dl-btn" onclick="downloadExcelTemplate('cashbook')">Download Excel ⬇️ (.csv)</button>
+      <button type="button" class="tpl-dl-btn" onclick="downloadExcelTemplate('cashbook')">Download Excel ⬇️ (.xls)</button>
     </div>
 
     <!-- Template 3 -->
@@ -1908,9 +1908,9 @@
       <div>
         <div class="tpl-icon">💼</div>
         <h3>Salary &amp; Payroll Register</h3>
-        <p>Monthly staff attendance, Basic, HRA, PF/TDS deduction, and net payable salary calculation sheet.</p>
+        <p>Styled monthly staff attendance, Basic, HRA, PF/TDS deduction, and net payable salary calculation sheet.</p>
       </div>
-      <button type="button" class="tpl-dl-btn" onclick="downloadExcelTemplate('payroll')">Download Excel ⬇️ (.csv)</button>
+      <button type="button" class="tpl-dl-btn" onclick="downloadExcelTemplate('payroll')">Download Excel ⬇️ (.xls)</button>
     </div>
 
     <!-- Template 4 -->
@@ -1918,70 +1918,187 @@
       <div>
         <div class="tpl-icon">🏦</div>
         <h3>BRS &amp; GSTR-2B Match Sheet</h3>
-        <p>Reconcile bank passbook vs Tally cashbook and match vendor bills with GSTR-2B to save ITC.</p>
+        <p>Color-coded Bank Reconciliation Statement (BRS) &amp; GSTR-2B ITC matching sheet for error-free filing.</p>
       </div>
-      <button type="button" class="tpl-dl-btn" onclick="downloadExcelTemplate('brs_gst')">Download Excel ⬇️ (.csv)</button>
+      <button type="button" class="tpl-dl-btn" onclick="downloadExcelTemplate('brs_gst')">Download Excel ⬇️ (.xls)</button>
     </div>
   </div>
 </section>
 
 <script>
   function downloadExcelTemplate(type) {
-    let filename = "Template.csv";
-    let rows = [];
+    let filename = "Template.xls";
+    let sheetName = "Sheet1";
+    let tableHTML = "";
+
+    const baseStyle = `
+      <style>
+        table { border-collapse: collapse; font-family: Calibri, Arial, sans-serif; font-size: 11pt; }
+        td, th { border: 1px solid #cbd5e1; padding: 7px 10px; vertical-align: middle; }
+        .title { background-color: #1f2937; color: #ffffff; font-size: 13.5pt; font-weight: bold; text-align: center; height: 34px; }
+        .sub-title { background-color: #374151; color: #ffffff; font-size: 11pt; font-weight: bold; text-align: center; }
+        .hdr { background-color: #166534; color: #ffffff; font-weight: bold; text-align: center; height: 28px; }
+        .meta-lbl { background-color: #f3f4f6; font-weight: bold; color: #111827; }
+        .tot { background-color: #dcfce7; font-weight: bold; color: #14532d; border-top: 2px solid #166534; border-bottom: 2px solid #166534; }
+        .num { text-align: right; mso-number-format:"\\#\\,\\#\\#0\\.00"; }
+        .int { text-align: center; }
+      </style>
+    `;
 
     if (type === "gst_invoice") {
-      filename = "GST_Tax_Invoice_Format_GauravGhosh.csv";
-      rows = [
-        ["TAX INVOICE (Prepared by Gaurav Ghosh - Accountant)"],
-        ["Seller Name:", "Your Business Name", "", "Invoice No:", "INV-2026-001"],
-        ["Seller GSTIN:", "10XXXXX0000X1Z5", "", "Invoice Date:", "27-Dec-2026"],
-        ["Customer Name:", "Client / Party Name", "", "State & Code:", "Bihar (10)"],
-        [],
-        ["Sr No", "Item Description", "HSN/SAC", "Qty", "Rate (Rs)", "Taxable Value", "CGST %", "CGST Amt", "SGST %", "SGST Amt", "Total Amount"],
-        [1, "Sample Product A", "8471", 2, 5000, "=D7*E7", 9, "=F7*G7/100", 9, "=F7*I7/100", "=F7+H7+J7"],
-        [2, "Sample Service B", "9983", 1, 3000, "=D8*E8", 9, "=F8*G8/100", 9, "=F8*I8/100", "=F8+H8+J8"],
-        [],
-        ["", "", "", "", "GRAND TOTAL", "=SUM(F7:F8)", "", "=SUM(H7:H8)", "", "=SUM(J7:J8)", "=SUM(K7:K8)"]
-      ];
+      filename = "GST_Tax_Invoice_Formatted_GauravGhosh.xls";
+      sheetName = "GST Tax Invoice";
+      tableHTML = `
+        <table>
+          <col width="60"><col width="220"><col width="95"><col width="65"><col width="100"><col width="115"><col width="75"><col width="100"><col width="75"><col width="100"><col width="125">
+          <tr><td colspan="11" class="title">TAX INVOICE (Prepared by Gaurav Ghosh - Accountant, Katihar)</td></tr>
+          <tr><td colspan="2" class="meta-lbl">Seller Name:</td><td colspan="4">Your Business / Firm Name</td><td colspan="2" class="meta-lbl">Invoice No:</td><td colspan="3">INV-2026-001</td></tr>
+          <tr><td colspan="2" class="meta-lbl">Seller GSTIN:</td><td colspan="4">10XXXXX0000X1Z5</td><td colspan="2" class="meta-lbl">Invoice Date:</td><td colspan="3">27-Dec-2026</td></tr>
+          <tr><td colspan="2" class="meta-lbl">Customer Name:</td><td colspan="4">Client / Party Name</td><td colspan="2" class="meta-lbl">Place of Supply:</td><td colspan="3">Bihar (State Code: 10)</td></tr>
+          <tr><td colspan="11" style="border:none; height:10px;"></td></tr>
+          <tr>
+            <th class="hdr">Sr No</th><th class="hdr">Item / Service Description</th><th class="hdr">HSN / SAC</th><th class="hdr">Qty</th><th class="hdr">Rate (₹)</th>
+            <th class="hdr">Taxable Value</th><th class="hdr">CGST %</th><th class="hdr">CGST Amt</th><th class="hdr">SGST %</th><th class="hdr">SGST Amt</th><th class="hdr">Total Amount</th>
+          </tr>
+          <tr>
+            <td class="int">1</td><td>Sample Product A</td><td class="int">8471</td><td class="int">2</td><td class="num">5000</td>
+            <td class="num" x:fmla="=D7*E7">10000</td><td class="int">9</td><td class="num" x:fmla="=F7*G7/100">900</td><td class="int">9</td><td class="num" x:fmla="=F7*I7/100">900</td><td class="num" x:fmla="=F7+H7+J7">11800</td>
+          </tr>
+          <tr>
+            <td class="int">2</td><td>Sample Service B</td><td class="int">9983</td><td class="int">1</td><td class="num">3000</td>
+            <td class="num" x:fmla="=D8*E8">3000</td><td class="int">9</td><td class="num" x:fmla="=F8*G8/100">270</td><td class="int">9</td><td class="num" x:fmla="=F8*I8/100">270</td><td class="num" x:fmla="=F8+H8+J8">3540</td>
+          </tr>
+          <tr>
+            <td class="int">3</td><td></td><td class="int"></td><td class="int">0</td><td class="num">0</td>
+            <td class="num" x:fmla="=D9*E9">0</td><td class="int">9</td><td class="num" x:fmla="=F9*G9/100">0</td><td class="int">9</td><td class="num" x:fmla="=F9*I9/100">0</td><td class="num" x:fmla="=F9+H9+J9">0</td>
+          </tr>
+          <tr>
+            <td colspan="5" class="tot" style="text-align:right;">GRAND TOTAL (₹)</td>
+            <td class="tot num" x:fmla="=SUM(F7:F9)">13000</td><td class="tot"></td><td class="tot num" x:fmla="=SUM(H7:H9)">1170</td><td class="tot"></td><td class="tot num" x:fmla="=SUM(J7:J9)">1170</td><td class="tot num" x:fmla="=SUM(K7:K9)">15340</td>
+          </tr>
+        </table>
+      `;
     } else if (type === "cashbook") {
-      filename = "Daily_Cashbook_Tracker_GauravGhosh.csv";
-      rows = [
-        ["DAILY CASHBOOK & EXPENSE REGISTER (Template by Gaurav Ghosh)"],
-        ["Date", "Voucher No", "Particulars / Ledger Name", "Category", "Receipt / Cash In (Rs)", "Payment / Cash Out (Rs)", "Closing Balance (Rs)"],
-        ["01-Dec-2026", "OB-01", "Opening Cash Balance", "Opening", 25000, 0, "=E3-F3"],
-        ["02-Dec-2026", "REC-01", "Cash Sales / Client Receipt", "Income", 12500, 0, "=G3+E4-F4"],
-        ["03-Dec-2026", "PAY-01", "Office Rent & Electricity", "Expense", 0, 4500, "=G4+E5-F5"],
-        ["04-Dec-2026", "PAY-02", "Stationery & Tea Expenses", "Expense", 0, 650, "=G5+E6-F6"],
-        [],
-        ["", "", "", "TOTAL", "=SUM(E3:E6)", "=SUM(F3:F6)", "=E7-F7"]
-      ];
+      filename = "Daily_Cashbook_Formatted_GauravGhosh.xls";
+      sheetName = "Daily Cashbook";
+      tableHTML = `
+        <table>
+          <col width="110"><col width="110"><col width="260"><col width="120"><col width="150"><col width="150"><col width="160">
+          <tr><td colspan="7" class="title">DAILY CASHBOOK &amp; EXPENSE REGISTER (Template by Gaurav Ghosh)</td></tr>
+          <tr>
+            <th class="hdr">Date</th><th class="hdr">Voucher No</th><th class="hdr">Particulars / Ledger Name</th><th class="hdr">Category</th>
+            <th class="hdr">Receipt / Cash In (₹)</th><th class="hdr">Payment / Cash Out (₹)</th><th class="hdr">Closing Balance (₹)</th>
+          </tr>
+          <tr>
+            <td class="int">01-Dec-2026</td><td class="int">OB-01</td><td>Opening Cash Balance</td><td class="int">Opening</td>
+            <td class="num">25000</td><td class="num">0</td><td class="num" x:fmla="=E3-F3">25000</td>
+          </tr>
+          <tr>
+            <td class="int">02-Dec-2026</td><td class="int">REC-01</td><td>Cash Sales / Client Receipt</td><td class="int">Income</td>
+            <td class="num">12500</td><td class="num">0</td><td class="num" x:fmla="=G3+E4-F4">37500</td>
+          </tr>
+          <tr>
+            <td class="int">03-Dec-2026</td><td class="int">PAY-01</td><td>Office Rent &amp; Electricity Bill</td><td class="int">Expense</td>
+            <td class="num">0</td><td class="num">4500</td><td class="num" x:fmla="=G4+E5-F5">33000</td>
+          </tr>
+          <tr>
+            <td class="int">04-Dec-2026</td><td class="int">PAY-02</td><td>Stationery &amp; Refreshment Expenses</td><td class="int">Expense</td>
+            <td class="num">0</td><td class="num">650</td><td class="num" x:fmla="=G5+E6-F6">32350</td>
+          </tr>
+          <tr>
+            <td colspan="4" class="tot" style="text-align:right;">TOTAL &amp; NET CLOSING CASH IN HAND (₹)</td>
+            <td class="tot num" x:fmla="=SUM(E3:E6)">37500</td><td class="tot num" x:fmla="=SUM(F3:F6)">5150</td><td class="tot num" x:fmla="=E7-F7">32350</td>
+          </tr>
+        </table>
+      `;
     } else if (type === "payroll") {
-      filename = "Employee_Salary_Payroll_Sheet_GauravGhosh.csv";
-      rows = [
-        ["MONTHLY SALARY & PAYROLL REGISTER (Template by Gaurav Ghosh)"],
-        ["Emp ID", "Employee Name", "Designation", "Days Worked", "Basic Salary", "HRA", "Conveyance", "Gross Salary", "PF / ESI", "TDS / Adv", "Net Payable"],
-        ["EMP-01", "Amit Kumar", "Sales Executive", 30, 15000, 5000, 2000, "=SUM(E3:G3)", 1800, 0, "=H3-I3-J3"],
-        ["EMP-02", "Priya Kumari", "Office Assistant", 28, 12000, 4000, 1500, "=SUM(E4:G4)", 1440, 500, "=H4-I4-J4"],
-        [],
-        ["", "", "", "TOTAL PAYROLL", "=SUM(E3:E4)", "=SUM(F3:F4)", "=SUM(G3:G4)", "=SUM(H3:H4)", "=SUM(I3:I4)", "=SUM(J3:J4)", "=SUM(K3:K4)"]
-      ];
+      filename = "Salary_Payroll_Register_Formatted_GauravGhosh.xls";
+      sheetName = "Salary Register";
+      tableHTML = `
+        <table>
+          <col width="90"><col width="180"><col width="160"><col width="95"><col width="115"><col width="100"><col width="110"><col width="120"><col width="100"><col width="100"><col width="125">
+          <tr><td colspan="11" class="title">MONTHLY SALARY &amp; PAYROLL REGISTER (Template by Gaurav Ghosh)</td></tr>
+          <tr>
+            <th class="hdr">Emp ID</th><th class="hdr">Employee Name</th><th class="hdr">Designation</th><th class="hdr">Days Worked</th>
+            <th class="hdr">Basic Salary</th><th class="hdr">HRA</th><th class="hdr">Conveyance</th><th class="hdr">Gross Salary</th>
+            <th class="hdr">PF / ESI</th><th class="hdr">TDS / Adv</th><th class="hdr">Net Payable (₹)</th>
+          </tr>
+          <tr>
+            <td class="int">EMP-01</td><td>Amit Kumar</td><td>Sales Executive</td><td class="int">30</td>
+            <td class="num">15000</td><td class="num">5000</td><td class="num">2000</td><td class="num" x:fmla="=SUM(E3:G3)">22000</td>
+            <td class="num">1800</td><td class="num">0</td><td class="num" x:fmla="=H3-I3-J3">20200</td>
+          </tr>
+          <tr>
+            <td class="int">EMP-02</td><td>Priya Kumari</td><td>Office Assistant</td><td class="int">28</td>
+            <td class="num">12000</td><td class="num">4000</td><td class="num">1500</td><td class="num" x:fmla="=SUM(E4:G4)">17500</td>
+            <td class="num">1440</td><td class="num">500</td><td class="num" x:fmla="=H4-I4-J4">15560</td>
+          </tr>
+          <tr>
+            <td colspan="4" class="tot" style="text-align:right;">TOTAL MONTHLY PAYROLL (₹)</td>
+            <td class="tot num" x:fmla="=SUM(E3:E4)">27000</td><td class="tot num" x:fmla="=SUM(F3:F4)">9000</td><td class="tot num" x:fmla="=SUM(G3:G4)">3500</td>
+            <td class="tot num" x:fmla="=SUM(H3:H4)">39500</td><td class="tot num" x:fmla="=SUM(I3:I4)">3240</td><td class="tot num" x:fmla="=SUM(J3:J4)">500</td>
+            <td class="tot num" x:fmla="=SUM(K3:K4)">35760</td>
+          </tr>
+        </table>
+      `;
     } else if (type === "brs_gst") {
-      filename = "BRS_and_GSTR2B_Reconciliation_GauravGhosh.csv";
-      rows = [
-        ["BANK RECONCILIATION STATEMENT (BRS) & GSTR-2B TRACKER"],
-        ["Date", "Party / Cheque Details", "Ref / Invoice No", "Balance as per Tally Books", "Unpresented Cheques (+)", "Uncredited Deposits (-)", "Balance as per Bank Passbook"],
-        ["31-Dec-2026", "Closing Reconciliation", "BRS-DEC", 145000, 18500, 12000, "=D3+E3-F3"],
-        [],
-        ["GSTR-2B vs TALLY PURCHASE ITC RECONCILIATION"],
-        ["Supplier Name", "Supplier GSTIN", "Invoice No", "ITC as per Tally Books", "ITC as per GSTR-2B Portal", "Difference (Mismatch)", "Action Status"],
-        ["ABC Traders", "10AABCA1234D1Z5", "GST-104", 9000, 9000, "=D7-E7", "Matched - Claim ITC"],
-        ["XYZ Enterprises", "10AAACX5678E1Z2", "GST-209", 5400, 0, "=D8-E8", "Hold ITC - Follow up with Vendor"]
-      ];
+      filename = "BRS_and_GSTR2B_Formatted_GauravGhosh.xls";
+      sheetName = "BRS & GSTR-2B";
+      tableHTML = `
+        <table>
+          <col width="115"><col width="220"><col width="130"><col width="160"><col width="160"><col width="160"><col width="170">
+          <tr><td colspan="7" class="title">BANK RECONCILIATION STATEMENT (BRS) &amp; GSTR-2B MATCH SHEET</td></tr>
+          <tr>
+            <th class="hdr">Date</th><th class="hdr">Party / Cheque Details</th><th class="hdr">Ref / Invoice No</th><th class="hdr">Balance as per Books</th>
+            <th class="hdr">Unpresented Cheques (+)</th><th class="hdr">Uncredited Deposits (-)</th><th class="hdr">Balance as per Bank</th>
+          </tr>
+          <tr>
+            <td class="int">31-Dec-2026</td><td>Monthly Closing BRS</td><td class="int">BRS-DEC-26</td>
+            <td class="num">145000</td><td class="num">18500</td><td class="num">12000</td><td class="num" x:fmla="=D3+E3-F3">151500</td>
+          </tr>
+          <tr><td colspan="7" style="border:none; height:12px;"></td></tr>
+          <tr><td colspan="7" class="sub-title">GSTR-2B vs TALLY PURCHASE ITC RECONCILIATION</td></tr>
+          <tr>
+            <th class="hdr">Supplier Name</th><th class="hdr">Supplier GSTIN</th><th class="hdr">Invoice No</th><th class="hdr">ITC in Tally Books</th>
+            <th class="hdr">ITC in GSTR-2B Portal</th><th class="hdr">Mismatch Difference</th><th class="hdr">Action Status</th>
+          </tr>
+          <tr>
+            <td>ABC Traders</td><td class="int">10AABCA1234D1Z5</td><td class="int">GST-104</td>
+            <td class="num">9000</td><td class="num">9000</td><td class="num" x:fmla="=D7-E7">0</td><td style="color:#059669; font-weight:bold;">Matched - Claim ITC</td>
+          </tr>
+          <tr>
+            <td>XYZ Enterprises</td><td class="int">10AAACX5678E1Z2</td><td class="int">GST-209</td>
+            <td class="num">5400</td><td class="num">0</td><td class="num" x:fmla="=D8-E8">5400</td><td style="color:#dc2626; font-weight:bold;">Hold ITC - Call Vendor</td>
+          </tr>
+        </table>
+      `;
     }
 
-    const csvContent = "\uFEFF" + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const nsOffice = ["urn:schemas-microsoft-com:", "office:office"].join("");
+    const nsExcel = ["urn:schemas-microsoft-com:", "office:excel"].join("");
+    const nsHtml = ["http://www.", "w3.org/TR/REC-html40"].join("");
+
+    const excelFile = `
+      <html xmlns:o="${nsOffice}" xmlns:x="${nsExcel}" xmlns="${nsHtml}">
+      <head>
+        <meta charset="UTF-8">
+        <xml>
+          <x:ExcelWorkbook>
+            <x:ExcelWorksheets>
+              <x:ExcelWorksheet>
+                <x:Name>${sheetName}</x:Name>
+                <x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>
+              </x:ExcelWorksheet>
+            </x:ExcelWorksheets>
+          </x:ExcelWorkbook>
+        </xml>
+        ${baseStyle}
+      </head>
+      <body>${tableHTML}</body>
+      </html>
+    `;
+
+    const blob = new Blob(["\uFEFF" + excelFile], { type: "application/vnd.ms-excel;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
