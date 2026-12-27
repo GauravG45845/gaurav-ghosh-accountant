@@ -5,4 +5,20 @@
     <lastmod>2026-12-21</lastmod>
     <priority>1.00</priority>
   </url>
+    <url>
+    <loc>https://gaurav-ghosh-accountant.vercel.app/gst.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://gaurav-ghosh-accountant.vercel.app/itr.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://gaurav-ghosh-accountant.vercel.app/tools-qa.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.80</priority>
+  </url>
+
 </urlset>
