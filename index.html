@@ -1775,6 +1775,224 @@
   calcTDS();
 </script>
 <!-- ===== ALL-IN-ONE INDIA TAX CALCULATOR HUB (FY 2026-27) END ===== -->
+  
+<!-- ===== FREE EXCEL & BUSINESS TEMPLATES SECTION START ===== -->
+<style>
+  #free-templates {
+    max-width: 980px;
+    margin: 70px auto;
+    padding: 36px 24px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 5px solid #3b82f6;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px -5px rgba(15, 23, 42, 0.06);
+    font-family: inherit;
+  }
+  #free-templates .tpl-badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 10px;
+    background: rgba(59, 130, 246, 0.12);
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+  #free-templates h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    color: #0f172a !important;
+  }
+  #free-templates .tpl-sub {
+    text-align: center;
+    color: #475569 !important;
+    font-size: 14.5px;
+    margin: 0 auto 30px;
+    max-width: 650px;
+  }
+  .tpl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .tpl-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .tpl-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.07);
+    border-color: #93c5fd;
+  }
+  .tpl-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: inline-block;
+    background: #dbeafe;
+    padding: 8px 12px;
+    border-radius: 10px;
+    width: fit-content;
+  }
+  .tpl-card h3 {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #0f172a !important;
+    margin: 0 0 8px;
+  }
+  .tpl-card p {
+    font-size: 13.5px;
+    color: #475569 !important;
+    line-height: 1.5;
+    margin: 0 0 18px;
+  }
+  .tpl-dl-btn {
+    width: 100%;
+    background: #0f172a;
+    color: #fbbf24;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.2s;
+  }
+  .tpl-dl-btn:hover {
+    background: #1e293b;
+  }
+</style>
+
+<section id="free-templates">
+  <span class="tpl-badge">Free Accounting Resources</span>
+  <h2>📊 Free Excel &amp; Business Templates</h2>
+  <p class="tpl-sub">Download ready-to-use Excel formats with built-in formulas for GST billing, daily cashbook, salary registers, and BRS reconciliation.</p>
+
+  <div class="tpl-grid">
+    <!-- Template 1 -->
+    <div class="tpl-card">
+      <div>
+        <div class="tpl-icon">🧾</div>
+        <h3>GST Tax Invoice Format</h3>
+        <p>Ready-to-use B2B/B2C GST bill format with HSN code, taxable value, and auto CGST/SGST formula.</p>
+      </div>
+      <button type="button" class="tpl-dl-btn" onclick="downloadExcelTemplate('gst_invoice')">Download Excel ⬇️ (.csv)</button>
+    </div>
+
+    <!-- Template 2 -->
+    <div class="tpl-card">
+      <div>
+        <div class="tpl-icon">📒</div>
+        <h3>Daily Cashbook Tracker</h3>
+        <p>Simple daily cash receipt, expense voucher, and auto closing balance sheet for shops &amp; offices.</p>
+      </div>
+      <button type="button" class="tpl-dl-btn" onclick="downloadExcelTemplate('cashbook')">Download Excel ⬇️ (.csv)</button>
+    </div>
+
+    <!-- Template 3 -->
+    <div class="tpl-card">
+      <div>
+        <div class="tpl-icon">💼</div>
+        <h3>Salary &amp; Payroll Register</h3>
+        <p>Monthly staff attendance, Basic, HRA, PF/TDS deduction, and net payable salary calculation sheet.</p>
+      </div>
+      <button type="button" class="tpl-dl-btn" onclick="downloadExcelTemplate('payroll')">Download Excel ⬇️ (.csv)</button>
+    </div>
+
+    <!-- Template 4 -->
+    <div class="tpl-card">
+      <div>
+        <div class="tpl-icon">🏦</div>
+        <h3>BRS &amp; GSTR-2B Match Sheet</h3>
+        <p>Reconcile bank passbook vs Tally cashbook and match vendor bills with GSTR-2B to save ITC.</p>
+      </div>
+      <button type="button" class="tpl-dl-btn" onclick="downloadExcelTemplate('brs_gst')">Download Excel ⬇️ (.csv)</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  function downloadExcelTemplate(type) {
+    let filename = "Template.csv";
+    let rows = [];
+
+    if (type === "gst_invoice") {
+      filename = "GST_Tax_Invoice_Format_GauravGhosh.csv";
+      rows = [
+        ["TAX INVOICE (Prepared by Gaurav Ghosh - Accountant)"],
+        ["Seller Name:", "Your Business Name", "", "Invoice No:", "INV-2026-001"],
+        ["Seller GSTIN:", "10XXXXX0000X1Z5", "", "Invoice Date:", "27-Dec-2026"],
+        ["Customer Name:", "Client / Party Name", "", "State & Code:", "Bihar (10)"],
+        [],
+        ["Sr No", "Item Description", "HSN/SAC", "Qty", "Rate (Rs)", "Taxable Value", "CGST %", "CGST Amt", "SGST %", "SGST Amt", "Total Amount"],
+        [1, "Sample Product A", "8471", 2, 5000, "=D7*E7", 9, "=F7*G7/100", 9, "=F7*I7/100", "=F7+H7+J7"],
+        [2, "Sample Service B", "9983", 1, 3000, "=D8*E8", 9, "=F8*G8/100", 9, "=F8*I8/100", "=F8+H8+J8"],
+        [],
+        ["", "", "", "", "GRAND TOTAL", "=SUM(F7:F8)", "", "=SUM(H7:H8)", "", "=SUM(J7:J8)", "=SUM(K7:K8)"]
+      ];
+    } else if (type === "cashbook") {
+      filename = "Daily_Cashbook_Tracker_GauravGhosh.csv";
+      rows = [
+        ["DAILY CASHBOOK & EXPENSE REGISTER (Template by Gaurav Ghosh)"],
+        ["Date", "Voucher No", "Particulars / Ledger Name", "Category", "Receipt / Cash In (Rs)", "Payment / Cash Out (Rs)", "Closing Balance (Rs)"],
+        ["01-Dec-2026", "OB-01", "Opening Cash Balance", "Opening", 25000, 0, "=E3-F3"],
+        ["02-Dec-2026", "REC-01", "Cash Sales / Client Receipt", "Income", 12500, 0, "=G3+E4-F4"],
+        ["03-Dec-2026", "PAY-01", "Office Rent & Electricity", "Expense", 0, 4500, "=G4+E5-F5"],
+        ["04-Dec-2026", "PAY-02", "Stationery & Tea Expenses", "Expense", 0, 650, "=G5+E6-F6"],
+        [],
+        ["", "", "", "TOTAL", "=SUM(E3:E6)", "=SUM(F3:F6)", "=E7-F7"]
+      ];
+    } else if (type === "payroll") {
+      filename = "Employee_Salary_Payroll_Sheet_GauravGhosh.csv";
+      rows = [
+        ["MONTHLY SALARY & PAYROLL REGISTER (Template by Gaurav Ghosh)"],
+        ["Emp ID", "Employee Name", "Designation", "Days Worked", "Basic Salary", "HRA", "Conveyance", "Gross Salary", "PF / ESI", "TDS / Adv", "Net Payable"],
+        ["EMP-01", "Amit Kumar", "Sales Executive", 30, 15000, 5000, 2000, "=SUM(E3:G3)", 1800, 0, "=H3-I3-J3"],
+        ["EMP-02", "Priya Kumari", "Office Assistant", 28, 12000, 4000, 1500, "=SUM(E4:G4)", 1440, 500, "=H4-I4-J4"],
+        [],
+        ["", "", "", "TOTAL PAYROLL", "=SUM(E3:E4)", "=SUM(F3:F4)", "=SUM(G3:G4)", "=SUM(H3:H4)", "=SUM(I3:I4)", "=SUM(J3:J4)", "=SUM(K3:K4)"]
+      ];
+    } else if (type === "brs_gst") {
+      filename = "BRS_and_GSTR2B_Reconciliation_GauravGhosh.csv";
+      rows = [
+        ["BANK RECONCILIATION STATEMENT (BRS) & GSTR-2B TRACKER"],
+        ["Date", "Party / Cheque Details", "Ref / Invoice No", "Balance as per Tally Books", "Unpresented Cheques (+)", "Uncredited Deposits (-)", "Balance as per Bank Passbook"],
+        ["31-Dec-2026", "Closing Reconciliation", "BRS-DEC", 145000, 18500, 12000, "=D3+E3-F3"],
+        [],
+        ["GSTR-2B vs TALLY PURCHASE ITC RECONCILIATION"],
+        ["Supplier Name", "Supplier GSTIN", "Invoice No", "ITC as per Tally Books", "ITC as per GSTR-2B Portal", "Difference (Mismatch)", "Action Status"],
+        ["ABC Traders", "10AABCA1234D1Z5", "GST-104", 9000, 9000, "=D7-E7", "Matched - Claim ITC"],
+        ["XYZ Enterprises", "10AAACX5678E1Z2", "GST-209", 5400, 0, "=D8-E8", "Hold ITC - Follow up with Vendor"]
+      ];
+    }
+
+    const csvContent = "\uFEFF" + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+</script>
+<!-- ===== FREE EXCEL & BUSINESS TEMPLATES SECTION END ===== -->
 
 <!-- ===== HOW I WORK, CHECKLIST & FAQ SECTION START ===== -->
 <style>
