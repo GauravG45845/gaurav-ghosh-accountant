@@ -1,1 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GST Registration, Return Filing & GST Calculator | Gaurav Ghosh - Accountant in Katihar</title>
+  <meta name="description" content="New GST Registration (₹1,200), Monthly GSTR-1 & GSTR-3B Return Filing, GSTR-2B Reconciliation, Free GST Calculator (GST 2.0 Slabs) and GST Excel Invoice Templates by Gaurav Ghosh in Katihar, Bihar.">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e293b;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --green: #10b981;
+      --green-hover: #059669;
+      --bg-light: #f8fafc;
+      --white: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg-light); color: var(--text-main); line-height: 1.6; }
+
+    /* Header & Navigation */
+    header { background: var(--primary); color: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .nav-wrap { max-width: 1200px; margin: 0 auto; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
+    .brand-badge { background: var(--accent); color: var(--primary); padding: 5px 9px; border-radius: 8px; font-weight: 900; }
+    .nav-links { display: flex; align-items: center; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 13.5px; font-weight: 600; white-space: nowrap; padding: 6px 10px; border-radius: 6px; transition: 0.2s; }
+    .nav-links a:hover, .nav-links a.active { background: rgba(245, 158, 11, 0.18); color: var(--accent); }
+    .wa-top-btn { background: var(--green); color: var(--white); text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 700; white-space: nowrap; cursor: pointer; border: none; }
+
+    @media (max-width: 900px) {
+      .nav-wrap { flex-wrap: wrap; }
+      .nav-links { order: 3; flex-basis: 100%; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 8px; }
+    }
+
+    /* Hero Banner */
+    .page-hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: var(--white); padding: 55px 20px; text-align: center; }
+    .hero-tag { display: inline-block; background: rgba(245,158,11,0.18); color: var(--accent); font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 20px; margin-bottom: 12px; text-transform: uppercase; }
+    .page-hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
+    .page-hero p { max-width: 720px; margin: 0 auto 24px; color: #cbd5e1; font-size: 1.05rem; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn-gold { background: var(--accent); color: var(--primary); padding: 12px 22px; border-radius: 10px; font-weight: 800; text-decoration: none; }
+    .btn-green { background: var(--green); color: var(--white); padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; cursor: pointer; border: none; font-size: 1rem; }
+
+    /* Container & Sections */
+    .container { max-width: 1050px; margin: 0 auto; padding: 50px 20px; }
+    .sec-title { text-align: center; font-size: 1.8rem; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+    .sec-sub { text-align: center; color: var(--text-muted); max-width: 650px; margin: 0 auto 32px; font-size: 0.96rem; }
+
+    /* Pricing Table */
+    .table-box { background: var(--white); border-radius: 16px; border: 1px solid #e2e8f0; overflow-x: auto; box-shadow: 0 6px 20px rgba(0,0,0,0.04); margin-bottom: 50px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    thead { background: var(--primary); color: var(--white); }
+    th, td { padding: 15px 18px; border-bottom: 1px solid #e2e8f0; font-size: 0.94rem; }
+    .price-pill { background: #fef3c7; color: var(--primary); font-weight: 800; padding: 5px 12px; border-radius: 6px; white-space: nowrap; display: inline-block; }
+    .book-btn { background: var(--green); color: var(--white); padding: 7px 14px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: 700; white-space: nowrap; display: inline-block; cursor: pointer; border: none; }
+
+    /* GST Calculator */
+    .calc-box { background: var(--white); border: 1px solid #cbd5e1; border-top: 5px solid var(--accent); border-radius: 16px; padding: 28px 22px; box-shadow: 0 10px 25px rgba(15,23,42,0.06); margin-bottom: 50px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .calc-inputs { background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 6px; }
+    .field input, .field select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; font-weight: 600; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { padding: 7px 13px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; font-weight: 700; cursor: pointer; }
+    .pill.active { background: var(--accent); border-color: var(--accent-hover); }
+    .res-box { background: linear-gradient(145deg, #0f172a, #1e293b); color: #fff; padding: 24px; border-radius: 14px; }
+    .res-box h3 { color: var(--accent); margin-bottom: 14px; border-bottom: 1px solid rgba(251,191,36,0.25); padding-bottom: 8px; }
+    .res-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14.5px; }
+    .res-row.tot { border: none; margin-top: 8px; padding-top: 12px; border-top: 1px dashed rgba(251,191,36,0.5); font-size: 17px; font-weight: 800; color: var(--accent); }
+    .cta-pair { display: flex; gap: 10px; margin-top: 18px; }
+    .cta-btn { flex: 1; text-align: center; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 13.5px; color: #fff; border: none; cursor: pointer; }
+
+    /* Templates & Checklist Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .card { background: var(--white); border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    .card h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.15rem; }
+    .card ul { padding-left: 18px; color: #475569; font-size: 0.94rem; }
+    .card li { margin-bottom: 7px; }
+    .dl-btn { width: 100%; margin-top: 12px; background: #166534; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+
+    footer { background: var(--primary); color: #94a3b8; text-align: center; padding: 28px 20px; font-size: 0.9rem; margin-top: 40px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="brand"><span class="brand-badge">GG</span> GAURAV GHOSH</a>
+    <nav class="nav-links">
+      <a href="index.html">🏠 Home</a>
+      <a href="gst.html" class="active">🧾 GST Hub</a>
+      <a href="itr.html">💼 Income Tax (ITR)</a>
+      <a href="tools-qa.html">📊 Tools &amp; Public Q&amp;A</a>
+      <a href="index.html#contact">📞 Contact</a>
+    </nav>
+    <button type="button" onclick="sendWA('Hello Gaurav, I visited your GST Hub page and need GST assistance.')" class="wa-top-btn">💬 WhatsApp Me</button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <span class="hero-tag">GST Compliance &amp; Advisory • Katihar &amp; All India</span>
+  <h1>GST Registration, Return Filing &amp; GST 2.0 Hub</h1>
+  <p>Complete end-to-end GST solutions for shops, traders, wholesalers, and service providers—accurate GSTR-1, GSTR-3B, GSTR-2B ITC matching, and fast online GST registration.</p>
+  <div class="hero-btns">
+    <a href="#gst-calculator" class="btn-gold">🧮 Use GST Calculator</a>
+    <button type="button" onclick="sendWA('Hello Gaurav, I want to apply for New GST Registration (₹1,200).')" class="btn-green">🚀 Apply New GST (₹1,200)</button>
+  </div>
+</section>
+
+<div class="container">
+  <!-- GST Pricing Table -->
+  <h2 class="sec-title">🧾 GST Service Fee Structure</h2>
+  <p class="sec-sub">Transparent, affordable fees with 100% timely filing and zero late-fee stress.</p>
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>GST Service</th>
+          <th>What's Included</th>
+          <th>Fee</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>New GST Registration</strong></td>
+          <td>Online ARN generation, TRN filing, Aadhaar authentication &amp; GST Certificate</td>
+          <td><span class="price-pill">₹1,200 One-Time</span></td>
+          <td><button type="button" onclick="sendWA('Hello Gaurav, I want to book New GST Registration (₹1,200).')" class="book-btn">Book Now</button></td>
+        </tr>
+        <tr>
+          <td><strong>Monthly GST Return Filing (Regular)</strong></td>
+          <td>GSTR-1, GSTR-3B filing + GSTR-2B Purchase ITC Reconciliation</td>
+          <td><span class="price-pill">₹1,000 / Month</span></td>
+          <td><button type="button" onclick="sendWA('Hello Gaurav, I want to book Monthly GST Return Filing (₹1,000/month).')" class="book-btn">Book Now</button></td>
+        </tr>
+        <tr>
+          <td><strong>Composition Scheme (CMP-08)</strong></td>
+          <td>Quarterly CMP-08 challan &amp; return filing + GSTR-4 annual support</td>
+          <td><span class="price-pill">₹600 / Quarter</span></td>
+          <td><button type="button" onclick="sendWA('Hello Gaurav, I want to book Composition CMP-08 Return Filing (₹600/quarter).')" class="book-btn">Book Now</button></td>
+        </tr>
+        <tr>
+          <td><strong>NIL GST Return Filing</strong></td>
+          <td>Timely GSTR-1 &amp; GSTR-3B Nil filing to avoid ₹50/day late fee</td>
+          <td><span class="price-pill">₹300 / Month</span></td>
+          <td><button type="button" onclick="sendWA('Hello Gaurav, I need NIL GST Return Filing (₹300/month).')" class="book-btn">Book Now</button></td>
+        </tr>
+        <tr>
+          <td><strong>GST Amendment / LUT / Cancellation</strong></td>
+          <td>Address/Mobile update, Export LUT filing, or GST surrender</td>
+          <td><span class="price-pill">₹500 Onwards</span></td>
+          <td><button type="button" onclick="sendWA('Hello Gaurav, I need help with GST Amendment / LUT / Cancellation.')" class="book-btn">Book Now</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- GST Calculator -->
+  <div class="calc-box" id="gst-calculator">
+    <h2 class="sec-title">🧮 Smart GST Calculator (GST 2.0 Slabs)</h2>
+    <p class="sec-sub">Calculate GST Exclusive or Inclusive amounts with instant CGST, SGST, and IGST breakdown.</p>
+    <div class="calc-grid">
+      <div class="calc-inputs">
+        <div class="field">
+          <label>Amount (₹)</label>
+          <input type="number" id="gst-amount" value="10000" min="0" oninput="calcGST()">
+        </div>
+        <div class="field">
+          <label>Select GST Slab Rate</label>
+          <div class="pills" id="gst-pills">
+            <button type="button" class="pill" onclick="setGstRate(0.25, this)">0.25%</button>
+            <button type="button" class="pill" onclick="setGstRate(3, this)">3%</button>
+            <button type="button" class="pill" onclick="setGstRate(5, this)">5%</button>
+            <button type="button" class="pill active" onclick="setGstRate(18, this)">18%</button>
+            <button type="button" class="pill" onclick="setGstRate(40, this)">40%</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Calculation Type</label>
+          <select id="gst-type" onchange="calcGST()">
+            <option value="exclusive">GST Exclusive (Add GST to Base Price)</option>
+            <option value="inclusive">GST Inclusive (Extract GST from Total Price)</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Supply Type</label>
+          <select id="gst-supply" onchange="calcGST()">
+            <option value="intra">Intra-State (Within Bihar: CGST + SGST)</option>
+            <option value="inter">Inter-State (Outside State: IGST)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="res-box">
+        <h3>GST Breakdown Summary</h3>
+        <div class="res-row"><span>Base / Taxable Value:</span><strong id="gst-base">₹10,000.00</strong></div>
+        <div class="res-row" id="row-cgst"><span>CGST (Half):</span><strong id="gst-cgst">₹900.00</strong></div>
+        <div class="res-row" id="row-sgst"><span>SGST (Half):</span><strong id="gst-sgst">₹900.00</strong></div>
+        <div class="res-row" id="row-igst" style="display:none;"><span>IGST (Full):</span><strong id="gst-igst">₹1,800.00</strong></div>
+        <div class="res-row"><span>Total GST Amount:</span><strong id="gst-tax">₹1,800.00</strong></div>
+        <div class="res-row tot"><span>Final Invoice Total:</span><span id="gst-total">₹11,800.00</span></div>
+        <div class="cta-pair">
+          <button type="button" onclick="sendWA('Hello Gaurav, I used your GST Calculator and need help with GST Filing.')" class="cta-btn" style="background:#10b981;">💬 WhatsApp</button>
+          <button type="button" onclick="window.location.href='mailto:gauravghosh307@gmail.com'" class="cta-btn" style="background:#3b82f6;">✉️ Email</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Documents Checklist & Excel Templates -->
+  <h2 class="sec-title">📂 GST Documents Checklist &amp; Free Excel Formats</h2>
+  <p class="sec-sub">Keep these documents ready for registration, or download formatted GST Excel sheets below.</p>
+  <div class="grid-2">
+    <div class="card">
+      <h3>📋 Documents for New GST Registration</h3>
+      <ul>
+        <li><strong>PAN Card &amp; Aadhaar Card</strong> of Proprietor / Partners</li>
+        <li><strong>Passport-Size Photo</strong> (JPEG format)</li>
+        <li><strong>Business Address Proof:</strong> Electricity Bill + Rent Agreement &amp; NOC</li>
+        <li><strong>Bank Proof:</strong> Cancelled Cheque or Front Page of Passbook</li>
+        <li><strong>Mobile &amp; Email:</strong> Active for OTP verification</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>📊 Free Formatted GST Excel Sheets</h3>
+      <p style="font-size:0.93rem; color:#475569; margin-bottom:10px;">Download ready-to-use Excel templates with automatic CGST/SGST and ITC mismatch formulas:</p>
+      <button type="button" class="dl-btn" onclick="dlGstExcel('invoice')">⬇️ Download GST Tax Invoice Format (.xls)</button>
+      <button type="button" class="dl-btn" style="background:#1f2937;" onclick="dlGstExcel('gstr2b')">⬇️ Download GSTR-2B vs Tally Match Sheet (.xls)</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 <strong>Gaurav Ghosh</strong> • Accountant &amp; Tax Consultant, Katihar, Bihar</p>
+  <p style="margin-top:6px;"><a href="index.html">Home</a> • <a href="gst.html">GST Hub</a> • <a href="itr.html">Income Tax</a> • <a href="tools-qa.html">Tools &amp; Public Q&amp;A</a></p>
+</footer>
+
+<script>
+  let currentGstRate = 18;
+  function sendWA(msg) {
+    const u = ["https://api.", "whatsapp", ".com/send?phone=918392038031&text="].join("") + encodeURIComponent(msg);
+    window.open(u, "_blank");
+  }
+  function fmt(n) { return "₹" + Number(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function setGstRate(r, btn) {
+    currentGstRate = r;
+    document.querySelectorAll("#gst-pills .pill").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    calcGST();
+  }
+  function calcGST() {
+    const amt = parseFloat(document.getElementById("gst-amount").value) || 0;
+    const type = document.getElementById("gst-type").value;
+    const supply = document.getElementById("gst-supply").value;
+    let base = type === "exclusive" ? amt : amt / (1 + currentGstRate / 100);
+    let tax = type === "exclusive" ? (amt * currentGstRate) / 100 : amt - base;
+    let total = base + tax;
+    document.getElementById("gst-base").textContent = fmt(base);
+    document.getElementById("gst-tax").textContent = fmt(tax);
+    document.getElementById("gst-total").textContent = fmt(total);
+    if (supply === "intra") {
+      document.getElementById("row-cgst").style.display = "flex";
+      document.getElementById("row-sgst").style.display = "flex";
+      document.getElementById("row-igst").style.display = "none";
+      document.getElementById("gst-cgst").textContent = fmt(tax / 2);
+      document.getElementById("gst-sgst").textContent = fmt(tax / 2);
+    } else {
+      document.getElementById("row-cgst").style.display = "none";
+      document.getElementById("row-sgst").style.display = "none";
+      document.getElementById("row-igst").style.display = "flex";
+      document.getElementById("gst-igst").textContent = fmt(tax);
+    }
+  }
+  function dlGstExcel(mode) {
+    const style = `<style>table{border-collapse:collapse;font-family:Calibri,Arial;font-size:11pt;}td,th{border:1px solid #cbd5e1;padding:7px 10px;}.t{background:#1f2937;color:#fff;font-weight:bold;text-align:center;font-size:13pt;}.h{background:#166534;color:#fff;font-weight:bold;text-align:center;}.tot{background:#dcfce7;font-weight:bold;color:#14532d;}.n{text-align:right;mso-number-format:"\\#\\,\\#\\#0\\.00";}</style>`;
+    let fname = mode === "invoice" ? "GST_Invoice_GauravGhosh.xls" : "GSTR2B_Reconciliation_GauravGhosh.xls";
+    let html = mode === "invoice" ? `<table><col width="60"><col width="220"><col width="90"><col width="65"><col width="100"><col width="115"><col width="75"><col width="100"><col width="75"><col width="100"><col width="125"><tr><td colspan="11" class="t">TAX INVOICE (Prepared by Gaurav Ghosh - Accountant)</td></tr><tr><th class="h">Sr</th><th class="h">Description</th><th class="h">HSN</th><th class="h">Qty</th><th class="h">Rate</th><th class="h">Taxable</th><th class="h">CGST%</th><th class="h">CGST</th><th class="h">SGST%</th><th class="h">SGST</th><th class="h">Total</th></tr><tr><td align="center">1</td><td>Product / Service</td><td align="center">9983</td><td align="center">1</td><td class="n">10000</td><td class="n" x:fmla="=D3*E3">10000</td><td align="center">9</td><td class="n" x:fmla="=F3*G3/100">900</td><td align="center">9</td><td class="n" x:fmla="=F3*I3/100">900</td><td class="n" x:fmla="=F3+H3+J3">11800</td></tr><tr><td colspan="5" class="tot" align="right">GRAND TOTAL</td><td class="tot n" x:fmla="=SUM(F3:F3)">10000</td><td class="tot"></td><td class="tot n" x:fmla="=SUM(H3:H3)">900</td><td class="tot"></td><td class="tot n" x:fmla="=SUM(J3:J3)">900</td><td class="tot n" x:fmla="=SUM(K3:K3)">11800</td></tr></table>` : `<table><col width="180"><col width="160"><col width="120"><col width="140"><col width="140"><col width="140"><col width="170"><tr><td colspan="7" class="t">GSTR-2B vs TALLY ITC RECONCILIATION SHEET</td></tr><tr><th class="h">Vendor Name</th><th class="h">GSTIN</th><th class="h">Invoice No</th><th class="h">Tally ITC</th><th class="h">GSTR-2B ITC</th><th class="h">Difference</th><th class="h">Status</th></tr><tr><td>ABC Traders</td><td>10AABCA1234D1Z5</td><td>INV-101</td><td class="n">9000</td><td class="n">9000</td><td class="n" x:fmla="=D3-E3">0</td><td>Matched</td></tr></table>`;
+    const nsO = ["urn:schemas-microsoft-com:", "office:office"].join("");
+    const nsX = ["urn:schemas-microsoft-com:", "office:excel"].join("");
+    const nsH = ["http://www.", "w3.org/TR/REC-html40"].join("");
+    const file = `<html xmlns:o="${nsO}" xmlns:x="${nsX}" xmlns="${nsH}"><head><meta charset="UTF-8">${style}</head><body>${html}</body></html>`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\uFEFF" + file], { type: "application/vnd.ms-excel" }));
+    a.download = fname;
+    a.click();
+  }
+  calcGST();
+</script>
+</body>
+</html>
 
