@@ -1307,6 +1307,228 @@
   </div>
 </section>
 <!-- ===== DEDICATED CATEGORY FOLDERS HUB END ===== -->
+  
+<!-- ===== LIVE TAX NOTICES & MONTHLY COMPLIANCE CALENDAR START ===== -->
+<style>
+  #tax-calendar-notices {
+    max-width: 1020px;
+    margin: 55px auto;
+    padding: 34px 24px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 5px solid #ef4444;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    font-family: inherit;
+  }
+  .notice-ticker-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 5px solid #dc2626;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 26px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .notice-pill {
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    flex-shrink: 0;
+  }
+  .notice-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: #991b1b;
+    flex: 1;
+    min-width: 240px;
+  }
+  .cal-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .cal-header h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 6px;
+  }
+  .cal-header p {
+    font-size: 14.5px;
+    color: #475569;
+    margin: 0;
+  }
+  .cal-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+  }
+  .cal-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+  }
+  .cal-table thead {
+    background: #0f172a;
+    color: #fbbf24;
+  }
+  .cal-table th, .cal-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .cal-date-badge {
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    display: inline-block;
+    font-size: 13px;
+  }
+  .cal-date-badge.urgent {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+  .cal-cat {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: #e2e8f0;
+    color: #1e293b;
+    display: inline-block;
+  }
+  .cal-book-btn {
+    background: #10b981;
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cal-book-btn:hover {
+    background: #059669;
+  }
+</style>
+
+<section id="tax-calendar-notices">
+  <!-- Latest Tax Alert / Notice Board -->
+  <div class="notice-ticker-box">
+    <span class="notice-pill">🚨 Latest Tax Alert</span>
+    <div class="notice-text" id="live-tax-notice-text">
+      31st December 2026 is the final deadline for filing Belated / Revised ITR (AY 2026-27) &amp; GST Annual Return (GSTR-9/9C)!
+    </div>
+  </div>
+
+  <div class="cal-header">
+    <h2>📅 Monthly &amp; Upcoming Tax Due Date Calendar</h2>
+    <p>Stay penalty-free! Track important monthly GST, TDS, and Income Tax compliance dates in India.</p>
+  </div>
+
+  <div class="cal-table-wrap">
+    <table class="cal-table">
+      <thead>
+        <tr>
+          <th>Due Date</th>
+          <th>Tax Category</th>
+          <th>Form / Compliance Details</th>
+          <th>Penalty / Late Fee if Missed</th>
+          <th>Quick Help</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="cal-date-badge urgent">31 Dec 2026</span></td>
+          <td><span class="cal-cat">Income Tax &amp; GST</span></td>
+          <td><strong>Belated / Revised ITR (AY 2026-27) &amp; GSTR-9</strong><br><small style="color:#64748b;">Last chance to file missed or corrected ITR &amp; GST Annual Return</small></td>
+          <td style="color:#dc2626; font-weight:600;">Up to ₹5,000 (u/s 234F) + 1% Monthly Interest</td>
+          <td><button type="button" class="cal-book-btn" onclick="openCalWA('Hello Gaurav, I need urgent help with 31st Dec ITR / GSTR-9 filing.')">File Now</button></td>
+        </tr>
+        <tr>
+          <td><span class="cal-date-badge">7th of Next Month</span></td>
+          <td><span class="cal-cat">TDS / TCS</span></td>
+          <td><strong>Monthly TDS &amp; TCS Challan Deposit</strong><br><small style="color:#64748b;">Deposit TDS deducted on Salary, Rent, Contractor &amp; Professional fees</small></td>
+          <td style="color:#b45309; font-weight:600;">1.5% Interest per month from date of deduction</td>
+          <td><button type="button" class="cal-book-btn" onclick="openCalWA('Hello Gaurav, I need help with monthly TDS payment challan.')">Book Help</button></td>
+        </tr>
+        <tr>
+          <td><span class="cal-date-badge">11th of Next Month</span></td>
+          <td><span class="cal-cat">GST (Monthly)</span></td>
+          <td><strong>GSTR-1 (Outward Sales Return)</strong><br><small style="color:#64748b;">B2B &amp; B2C sales invoice upload for regular monthly taxpayers</small></td>
+          <td style="color:#b45309; font-weight:600;">₹50/day (₹20/day for Nil) + Buyer ITC delay</td>
+          <td><button type="button" class="cal-book-btn" onclick="openCalWA('Hello Gaurav, I need help with GSTR-1 return filing.')">File GSTR-1</button></td>
+        </tr>
+        <tr>
+          <td><span class="cal-date-badge">13th of Next Month</span></td>
+          <td><span class="cal-cat">GST (QRMP)</span></td>
+          <td><strong>GSTR-1 IFF (Invoice Furnishing Facility)</strong><br><small style="color:#64748b;">Optional B2B invoice upload for quarterly QRMP dealers</small></td>
+          <td style="color:#64748b;">Optional (Prevents buyer ITC mismatch)</td>
+          <td><button type="button" class="cal-book-btn" onclick="openCalWA('Hello Gaurav, I need help with QRMP GSTR-1 IFF filing.')">Book Help</button></td>
+        </tr>
+        <tr>
+          <td><span class="cal-date-badge">18th after Quarter</span></td>
+          <td><span class="cal-cat">GST Composition</span></td>
+          <td><strong>CMP-08 Quarterly Tax Payment</strong><br><small style="color:#64748b;">Quarterly turnover tax statement for Composition dealers</small></td>
+          <td style="color:#b45309; font-weight:600;">₹50/day late fee + 18% p.a. interest</td>
+          <td><button type="button" class="cal-book-btn" onclick="openCalWA('Hello Gaurav, I need help with CMP-08 Composition return.')">File CMP-08</button></td>
+        </tr>
+        <tr>
+          <td><span class="cal-date-badge">20th of Next Month</span></td>
+          <td><span class="cal-cat">GST (Monthly)</span></td>
+          <td><strong>GSTR-3B Summary Return &amp; Tax Payment</strong><br><small style="color:#64748b;">Final monthly GST tax payment after GSTR-2B ITC set-off</small></td>
+          <td style="color:#dc2626; font-weight:600;">₹50/day (₹20/day Nil) + 18% p.a. interest</td>
+          <td><button type="button" class="cal-book-btn" onclick="openCalWA('Hello Gaurav, I need help with GSTR-3B & GSTR-2B reconciliation.')">File GSTR-3B</button></td>
+        </tr>
+        <tr>
+          <td><span class="cal-date-badge">31st Jul / Oct / Jan / May</span></td>
+          <td><span class="cal-cat">TDS Quarterly</span></td>
+          <td><strong>Quarterly TDS Return (Form 24Q &amp; 26Q)</strong><br><small style="color:#64748b;">Quarterly TDS statement filing for Form-16 &amp; Form-16A generation</small></td>
+          <td style="color:#dc2626; font-weight:600;">₹200 per day late fee (u/s 234E / Sec 427)</td>
+          <td><button type="button" class="cal-book-btn" onclick="openCalWA('Hello Gaurav, I need help with Quarterly TDS Return 24Q/26Q.')">File TDS</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+  function openCalWA(msg) {
+    const u = ["https://api.", "whatsapp", ".com/send?phone=918392038031&text="].join("") + encodeURIComponent(msg);
+    window.open(u, "_blank");
+  }
+
+  // Rotating Latest Tax Notices (Every 5 Seconds)
+  (function() {
+    const notices = [
+      "🚨 Urgent: 31st December 2026 is the final deadline for Belated / Revised ITR (AY 2026-27) & GST Annual Return (GSTR-9/9C)!",
+      "📢 Income-tax Act, 2025 Update: Salaried individuals get ₹0 tax up to ₹12.75 Lakh income under New Regime (Sec 202 & Sec 156).",
+      "🧾 GST Compliance Tip: Always reconcile GSTR-2B with TallyPrime purchase register before filing GSTR-3B on the 20th to save ITC.",
+      "✂️ TDS Reminder: Deposit monthly TDS by the 7th of next month to avoid 1.5% monthly interest & ₹200/day quarterly return late fee."
+    ];
+    let idx = 0;
+    const el = document.getElementById("live-tax-notice-text");
+    if (el) {
+      setInterval(() => {
+        idx = (idx + 1) % notices.length;
+        el.textContent = notices[idx];
+      }, 5000);
+    }
+  })();
+</script>
+<!-- ===== LIVE TAX NOTICES & MONTHLY COMPLIANCE CALENDAR END ===== -->
 
 <!-- ===== LIVE CLIENT REVIEWS & GOOGLE RATING SECTION START ===== -->
 <style>
