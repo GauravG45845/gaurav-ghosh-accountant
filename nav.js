@@ -1,4 +1,27 @@
 document.addEventListener("DOMContentLoaded", function () {
+  // Auto-fix header spacing & WhatsApp button size across all pages
+  const style = document.createElement("style");
+  style.textContent = `
+    header .nav-wrap {
+      max-width: 100% !important;
+      padding: 10px 18px !important;
+      gap: 10px !important;
+    }
+    header .nav-links {
+      gap: 8px !important;
+    }
+    header .nav-links a {
+      padding: 5px 8px !important;
+      font-size: 13px !important;
+    }
+    header .wa-top-btn {
+      padding: 7px 13px !important;
+      font-size: 13px !important;
+      margin-left: auto !important;
+    }
+  `;
+  document.head.appendChild(style);
+
   const navContainers = document.querySelectorAll(".nav-links");
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
 
@@ -24,4 +47,3 @@ document.addEventListener("DOMContentLoaded", function () {
     nav.innerHTML = menuHTML;
   });
 });
-
