@@ -1,1 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Income Tax & GST Notices + Due Date Calendar (English & Hindi) | Gaurav Ghosh</title>
+  <meta name="description" content="Auto-updated Monthly & Yearly Tax Due Date Calendar and Live Income Tax & GST Official Updates in English and Hindi by Gaurav Ghosh, Accountant in Katihar.">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e293b;
+      --accent: #f59e0b;
+      --green: #10b981;
+      --red: #dc2626;
+      --bg-light: #f8fafc;
+      --white: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg-light); color: var(--text-main); line-height: 1.6; }
+
+    /* Header */
+    header { background: var(--primary); color: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .nav-wrap { max-width: 1200px; margin: 0 auto; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
+    .brand-badge { background: var(--accent); color: var(--primary); padding: 5px 9px; border-radius: 8px; font-weight: 900; }
+    .nav-links { display: flex; align-items: center; gap: 12px; overflow-x: auto; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 13.5px; font-weight: 600; white-space: nowrap; padding: 6px 10px; border-radius: 6px; transition: 0.2s; }
+    .nav-links a:hover, .nav-links a.active { background: rgba(245, 158, 11, 0.18); color: var(--accent); }
+    .wa-top-btn { background: var(--green); color: var(--white); padding: 8px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 700; white-space: nowrap; cursor: pointer; border: none; }
+
+    @media (max-width: 960px) {
+      .nav-wrap { flex-wrap: wrap; }
+      .nav-links { order: 3; flex-basis: 100%; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 8px; }
+    }
+
+    /* Hero */
+    .page-hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: var(--white); padding: 48px 20px; text-align: center; }
+    .hero-tag { display: inline-block; background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 20px; margin-bottom: 12px; text-transform: uppercase; }
+    .page-hero h1 { font-size: 2.05rem; font-weight: 800; margin-bottom: 10px; }
+    .page-hero p { max-width: 720px; margin: 0 auto 18px; color: #cbd5e1; font-size: 1rem; }
+    .hero-controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+    .live-clock-pill { background: rgba(245, 158, 11, 0.18); color: var(--accent); font-weight: 700; font-size: 13.5px; padding: 7px 16px; border-radius: 8px; }
+    .lang-toggle-btn { background: #ffffff; color: #0f172a; border: 2px solid var(--accent); font-weight: 800; font-size: 13.5px; padding: 7px 16px; border-radius: 8px; cursor: pointer; }
+
+    .container { max-width: 1060px; margin: 0 auto; padding: 42px 20px; }
+    .sec-title { text-align: center; font-size: 1.7rem; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+    .sec-sub { text-align: center; color: var(--text-muted); max-width: 680px; margin: 0 auto 26px; font-size: 0.95rem; }
+
+    /* Live Govt RSS News Feed Box */
+    .govt-feed-box { background: var(--white); border: 1px solid #cbd5e1; border-top: 5px solid #2563eb; border-radius: 16px; padding: 24px; margin-bottom: 48px; box-shadow: 0 8px 24px rgba(15,23,42,0.05); }
+    .feed-hdr { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; }
+    .feed-hdr h3 { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+    .live-dot { display: inline-flex; align-items: center; gap: 6px; background: #dbeafe; color: #1d4ed8; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 20px; }
+    .feed-list { display: flex; flex-direction: column; gap: 12px; }
+    .feed-item { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb; padding: 14px 16px; border-radius: 10px; }
+    .feed-item a { font-weight: 700; color: #0f172a; text-decoration: none; font-size: 14.5px; display: block; margin-bottom: 4px; }
+    .feed-item a:hover { color: #2563eb; }
+    .feed-date { font-size: 12px; color: #64748b; }
+
+    /* Auto-Updating Notices Grid */
+    .notices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 20px; margin-bottom: 50px; }
+    .notice-card { background: var(--white); border: 1px solid #cbd5e1; border-left: 5px solid #dc2626; border-radius: 14px; padding: 22px; box-shadow: 0 6px 18px rgba(15,23,42,0.05); display: flex; flex-direction: column; justify-content: space-between; }
+    .notice-card.blue { border-left-color: #2563eb; }
+    .notice-card.green { border-left-color: #10b981; }
+    .not-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .not-badge { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 5px; background: #fee2e2; color: #b91c1c; text-transform: uppercase; }
+    .notice-card.blue .not-badge { background: #dbeafe; color: #1d4ed8; }
+    .notice-card.green .not-badge { background: #dcfce7; color: #15803d; }
+    .days-left { font-size: 12px; font-weight: 800; color: #dc2626; }
+    .notice-card h3 { font-size: 1.05rem; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+    .notice-card p { font-size: 0.92rem; color: #475569; margin-bottom: 14px; }
+    .not-btn { background: none; border: none; padding: 0; color: var(--primary); font-weight: 700; font-size: 13.5px; cursor: pointer; text-align: left; }
+    .not-btn:hover { color: #d97706; }
+
+    /* Filter Tabs */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 22px; }
+    .f-btn { background: var(--white); border: 1px solid #cbd5e1; padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 13.5px; cursor: pointer; color: var(--text-main); }
+    .f-btn.active { background: var(--primary); color: var(--accent); border-color: var(--primary); }
+
+    /* Calendar Table */
+    .table-wrap { background: var(--white); border-radius: 16px; border: 1px solid #cbd5e1; overflow-x: auto; box-shadow: 0 8px 24px rgba(15,23,42,0.05); }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    thead { background: var(--primary); color: var(--accent); }
+    th, td { padding: 14px 16px; border-bottom: 1px solid #e2e8f0; font-size: 0.92rem; }
+    .date-pill { background: #fef3c7; color: #92400e; font-weight: 800; padding: 4px 10px; border-radius: 6px; white-space: nowrap; display: inline-block; font-size: 13px; }
+    .date-pill.urgent { background: #fee2e2; color: #b91c1c; }
+    .cat-pill { background: #e2e8f0; color: #1e293b; font-weight: 700; font-size: 11.5px; padding: 3px 8px; border-radius: 5px; display: inline-block; }
+    .book-btn { background: var(--green); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    footer { background: var(--primary); color: #94a3b8; text-align: center; padding: 28px 20px; font-size: 0.9rem; margin-top: 50px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="brand"><span class="brand-badge">GG</span> GAURAV GHOSH</a>
+    <nav class="nav-links">
+      <a href="index.html">🏠 Home</a>
+      <a href="gst.html">🧾 GST Hub</a>
+      <a href="itr.html">💼 Income Tax (ITR)</a>
+      <a href="tax-calendar.html" class="active">📅 Tax Calendar &amp; Notices</a>
+      <a href="tools-qa.html">📊 Tools &amp; Public Q&amp;A</a>
+      <a href="index.html#contact">📞 Contact</a>
+    </nav>
+    <button type="button" onclick="sendWA('Hello Gaurav, I checked your Tax Calendar page and need help with upcoming tax filing.')" class="wa-top-btn">💬 WhatsApp Me</button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <span class="hero-tag" id="ui-hero-tag">Auto-Updated Live Compliance Tracker</span>
+  <h1 id="ui-hero-title">🚨 Tax Notices &amp; Monthly Due Date Calendar</h1>
+  <p id="ui-hero-sub">Never miss a GST, TDS, or Income Tax deadline. Switch between English and Hindi to easily understand tax notices and upcoming due dates.</p>
+  <div class="hero-controls">
+    <div class="live-clock-pill" id="live-today-banner">📅 Today: Loading...</div>
+    <button type="button" class="lang-toggle-btn" id="lang-btn" onclick="toggleLang()">🌐 हिन्दी में पढ़ें (Switch to Hindi)</button>
+  </div>
+</section>
+
+<div class="container">
+  <!-- Section 1: Auto-Updating Latest Notices (English + Hindi) -->
+  <h2 class="sec-title" id="ui-sec1-title">📢 Latest Tax Notices &amp; Easy Explanation</h2>
+  <p class="sec-sub" id="ui-sec1-sub">Automatically calculated upcoming deadlines and simple meaning of important tax rules.</p>
+
+  <div class="notices-grid" id="auto-notices-grid"></div>
+
+  <!-- Section 2: Live Official Govt Press Releases (Auto-Fetched) -->
+  <div class="govt-feed-box">
+    <div class="feed-hdr">
+      <h3 id="ui-feed-title">🏛️ Live Ministry of Finance / Income Tax &amp; GST News</h3>
+      <span class="live-dot">● Auto-Synced Live Feed</span>
+    </div>
+    <div class="feed-list" id="live-govt-feed">
+      <p style="font-size:13.5px; color:#64748b;">Fetching latest official Finance &amp; Tax updates...</p>
+    </div>
+  </div>
+
+  <!-- Section 3: Auto-Updating Compliance Calendar Table -->
+  <h2 class="sec-title" id="ui-sec2-title">📅 Auto-Updated Tax Compliance Calendar</h2>
+  <p class="sec-sub" id="ui-sec2-sub">Filter by category below to view exact upcoming due dates for the current compliance cycle.</p>
+
+  <div class="filter-bar">
+    <button type="button" class="f-btn active" onclick="filterCal('all', this)" id="f-all">All Taxes</button>
+    <button type="button" class="f-btn" onclick="filterCal('gst', this)" id="f-gst">🧾 GST Returns</button>
+    <button type="button" class="f-btn" onclick="filterCal('tds', this)" id="f-tds">✂️ TDS / TCS</button>
+    <button type="button" class="f-btn" onclick="filterCal('itr', this)" id="f-itr">💼 Income Tax</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th id="th-date">Upcoming Due Date</th>
+          <th id="th-stat">Status</th>
+          <th id="th-cat">Category</th>
+          <th id="th-det">Form &amp; Compliance Details</th>
+          <th id="th-pen">Late Fee / Interest</th>
+          <th id="th-act">Action</th>
+        </tr>
+      </thead>
+      <tbody id="auto-cal-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 <strong>Gaurav Ghosh</strong> • Accountant &amp; Tax Consultant, Katihar, Bihar</p>
+  <p style="margin-top:6px;"><a href="index.html">Home</a> • <a href="gst.html">GST Hub</a> • <a href="itr.html">Income Tax</a> • <a href="tax-calendar.html">Tax Calendar</a> • <a href="tools-qa.html">Tools &amp; Q&amp;A</a></p>
+</footer>
+
+<script>
+  let currentLang = "en";
+  let currentFilter = "all";
+
+  function sendWA(msg) {
+    const u = ["https://api.", "whatsapp", ".com/send?phone=918392038031&text="].join("") + encodeURIComponent(msg);
+    window.open(u, "_blank");
+  }
+
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const now = new Date();
+  const todayClean = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  document.getElementById("live-today-banner").textContent =
+    "📅 Today: " + todayClean.toLocaleDateString("en-IN", { weekday: "short", day: "2-digit", month: "long", year: "numeric" });
+
+  function getNextMonthlyDate(day) {
+    let candidate = new Date(todayClean.getFullYear(), todayClean.getMonth(), day);
+    if (candidate < todayClean) candidate = new Date(todayClean.getFullYear(), todayClean.getMonth() + 1, day);
+    return candidate;
+  }
+
+  function getNextFixedDate(monthIndex, day) {
+    let candidate = new Date(todayClean.getFullYear(), monthIndex, day);
+    if (candidate < todayClean) candidate = new Date(todayClean.getFullYear() + 1, monthIndex, day);
+    return candidate;
+  }
+
+  function formatD(d) {
+    return String(d.getDate()).padStart(2, "0") + " " + months[d.getMonth()] + " " + d.getFullYear();
+  }
+
+  function daysDiff(d) {
+    return Math.round((d - todayClean) / (1000 * 60 * 60 * 24));
+  }
+
+  const allEvents = [
+    {
+      date: getNextFixedDate(11, 31),
+      cat: "itr",
+      catEn: "Income Tax & GST",
+      catHi: "इनकम टैक्स और GST",
+      titleEn: "Belated / Revised ITR & GST Annual Return (GSTR-9)",
+      titleHi: "Belated / Revised ITR और GST वार्षिक रिटर्न (GSTR-9) की अंतिम तिथि",
+      descEn: "Last chance to file missed or corrected ITR and GSTR-9 annual return without higher penalties.",
+      descHi: "यदि आपने अभी तक ITR नहीं भरा है या पुराने ITR में कोई गलती सुधारनी है, तो 31 दिसंबर आखिरी मौका है।",
+      penEn: "Up to ₹5,000 (u/s 234F) + 1% Monthly Interest",
+      penHi: "₹5,000 तक लेट फीस + 1% मासिक ब्याज",
+      wa: "Hello Gaurav, I need urgent help with 31st December ITR / GSTR-9 filing."
+    },
+    {
+      date: getNextMonthlyDate(7),
+      cat: "tds",
+      catEn: "TDS / TCS Monthly",
+      catHi: "TDS / TCS मासिक",
+      titleEn: "Monthly TDS & TCS Payment (Challan 281)",
+      titleHi: "मासिक TDS और TCS जमा करने की अंतिम तिथि (Challan 281)",
+      descEn: "Deposit TDS deducted on Salary, Rent, Contractor & Professional fees to the Government.",
+      descHi: "पिछले महीने सैलरी, किराया, कॉन्ट्रैक्टर या प्रोफেশনल फीस पर काटा गया TDS सरकार को जमा करें।",
+      penEn: "1.5% Interest per month from deduction date",
+      penHi: "1.5% प्रति माह ब्याज लगेगा",
+      wa: "Hello Gaurav, I need help with monthly TDS deposit challan."
+    },
+    {
+      date: getNextMonthlyDate(11),
+      cat: "gst",
+      catEn: "GST Monthly",
+      catHi: "GST मासिक",
+      titleEn: "GSTR-1 (Outward Sales Return)",
+      titleHi: "GSTR-1 (बिक्री का मासिक GST रिटर्न)",
+      descEn: "Upload all B2B & B2C sales invoices so your buyers get timely Input Tax Credit (ITC).",
+      descHi: "अपने सभी B2B और B2C बिक्री बिल अपलोड करें ताकि आपके ग्राहकों को समय पर ITC मिल सके।",
+      penEn: "₹50/day (₹20/day Nil) + Buyer ITC delay",
+      penHi: "₹50/दिन लेट फीस (Nil पर ₹20/दिन)",
+      wa: "Hello Gaurav, I need help with GSTR-1 return filing."
+    },
+    {
+      date: getNextMonthlyDate(13),
+      cat: "gst",
+      catEn: "GST (QRMP)",
+      catHi: "GST (त्रैमासिक QRMP)",
+      titleEn: "GSTR-1 IFF (Invoice Furnishing Facility)",
+      titleHi: "GSTR-1 IFF (त्रैमासिक व्यापारियों के लिए B2B बिल अपलोड)",
+      descEn: "Optional B2B invoice upload for quarterly QRMP scheme dealers.",
+      descHi: "QRMP स्कीम वाले व्यापारी अपने B2B ग्राहकों को ITC देने के लिए बिल अपलोड कर सकते हैं।",
+      penEn: "Optional (Prevents buyer ITC mismatch)",
+      penHi: "वैकल्पिक (ग्राहक के ITC मिसमैच से बचाता है)",
+      wa: "Hello Gaurav, I need help with QRMP GSTR-1 IFF filing."
+    },
+    {
+      date: getNextMonthlyDate(20),
+      cat: "gst",
+      catEn: "GST Monthly",
+      catHi: "GST मासिक",
+      titleEn: "GSTR-3B Summary Return & Tax Payment",
+      titleHi: "GSTR-3B मासिक समरी रिटर्न और टैक्स भुगतान",
+      descEn: "Monthly GST tax payment after matching purchase bills with GSTR-2B.",
+      descHi: "GSTR-2B से खरीद बिलों का मिलान (ITC Match) करने के बाद मासिक GST रिटर्न भरें।",
+      penEn: "₹50/day (₹20/day Nil) + 18% p.a. interest",
+      penHi: "₹50/दिन लेट फीस + 18% वार्षिक ब्याज",
+      wa: "Hello Gaurav, I need help with GSTR-3B & GSTR-2B reconciliation."
+    },
+    {
+      date: getNextFixedDate(2, 15),
+      cat: "itr",
+      catEn: "Income Tax",
+      catHi: "इनकम टैक्स",
+      titleEn: "4th Installment of Advance Tax (100%)",
+      titleHi: "एडवांस टैक्स (Advance Tax) की चौथी और अंतिम किस्त",
+      descEn: "Mandatory if your estimated annual tax liability after TDS exceeds ₹10,000.",
+      descHi: "यदि साल भर का कुल टैक्स ₹10,000 से अधिक है, तो 15 मार्च तक पूरा एडवांस टैक्स जमा करना जरूरी है।",
+      penEn: "1% monthly interest u/s 234B & 234C",
+      penHi: "धारा 234B/234C के तहत 1% मासिक ब्याज",
+      wa: "Hello Gaurav, I need help calculating my Advance Tax payment."
+    },
+    {
+      date: getNextFixedDate(6, 31),
+      cat: "itr",
+      catEn: "Income Tax",
+      catHi: "इनकम टैक्स",
+      titleEn: "Original Income Tax Return (ITR) Due Date",
+      titleHi: "वार्षिक इनकम टैक्स रिटर्न (ITR) भरने की अंतिम तिथि",
+      descEn: "Annual ITR-1, ITR-2 & ITR-4 filing deadline for salaried individuals & small businesses.",
+      descHi: "नौकरीपेशा लोगों और छोटे व्यापारियों के लिए बिना लेट फीस के ITR भरने की आखिरी तारीख।",
+      penEn: "₹1,000 to ₹5,000 late fee",
+      penHi: "₹1,000 से ₹5,000 तक लेट फीस",
+      wa: "Hello Gaurav, I want to book my Income Tax Return (ITR) filing."
+    }
+  ].sort((a, b) => a.date - b.date);
+
+  function toggleLang() {
+    currentLang = currentLang === "en" ? "hi" : "en";
+    document.getElementById("lang-btn").textContent = currentLang === "en" ? "🌐 हिन्दी में पढ़ें (Switch to Hindi)" : "🌐 Read in English (अंग्रेजी में पढ़ें)";
+    document.getElementById("ui-hero-title").textContent = currentLang === "en" ? "🚨 Tax Notices & Monthly Due Date Calendar" : "🚨 इनकम टैक्स व GST नोटिस और मासिक कैलेंडर";
+    document.getElementById("ui-hero-sub").textContent = currentLang === "en"
+      ? "Never miss a GST, TDS, or Income Tax deadline. Switch between English and Hindi to easily understand tax notices and upcoming due dates."
+      : "अब कोई भी GST, TDS या इनकम टैक्स की तारीख न चूकें। सरकारी नोटिस का आसान मतलब और आने वाली तारीखें हिंदी और अंग्रेजी दोनों में देखें।";
+    document.getElementById("ui-sec1-title").textContent = currentLang === "en" ? "📢 Latest Tax Notices & Easy Explanation" : "📢 ताज़ा टैक्स नोटिस और उनका आसान मतलब";
+    document.getElementById("ui-sec1-sub").textContent = currentLang === "en"
+      ? "Automatically calculated upcoming deadlines and simple meaning of important tax rules."
+      : "आज की तारीख के अनुसार अपने आप अपडेट होने वाले जरूरी नोटिस और नियमों की सरल जानकारी।";
+    document.getElementById("ui-feed-title").textContent = currentLang === "en" ? "🏛️ Live Ministry of Finance / Income Tax & GST News" : "🏛️ वित्त मंत्रालय (Income Tax व GST) की ताज़ा सरकारी खबरें";
+    document.getElementById("ui-sec2-title").textContent = currentLang === "en" ? "📅 Auto-Updated Tax Compliance Calendar" : "📅 ऑटो-अपडेटेड टैक्स ड्यू डेट कैलेंडर";
+    document.getElementById("ui-sec2-sub").textContent = currentLang === "en"
+      ? "Filter by category below to view exact upcoming due dates for the current compliance cycle."
+      : "नीचे दिए गए बटन से GST, TDS या Income Tax चुनकर आने वाली तारीखें देखें।";
+    document.getElementById("th-date").textContent = currentLang === "en" ? "Upcoming Due Date" : "अंतिम तिथि (Due Date)";
+    document.getElementById("th-stat").textContent = currentLang === "en" ? "Status" : "स्थिति";
+    document.getElementById("th-cat").textContent = currentLang === "en" ? "Category" : "श्रेणी";
+    document.getElementById("th-det").textContent = currentLang === "en" ? "Form & Compliance Details" : "रिटर्न और विवरण";
+    document.getElementById("th-pen").textContent = currentLang === "en" ? "Late Fee / Interest" : "लेट फीस / जुर्माना";
+    document.getElementById("th-act").textContent = currentLang === "en" ? "Action" : "सहायता";
+
+    renderNotices();
+    renderTable(currentFilter);
+  }
+
+  function renderNotices() {
+    const grid = document.getElementById("auto-notices-grid");
+    grid.innerHTML = "";
+    const top3 = allEvents.slice(0, 3);
+    const colors = ["", "blue", "green"];
+
+    top3.forEach((ev, idx) => {
+      const diff = daysDiff(ev.date);
+      const badgeTxt = currentLang === "en"
+        ? (diff === 0 ? "DUE TODAY!" : (diff === 1 ? "1 DAY LEFT!" : `${diff} DAYS LEFT`))
+        : (diff === 0 ? "आज अंतिम दिन!" : (diff === 1 ? "1 दिन बाकी!" : `${diff} दिन बाकी`));
+      const card = document.createElement("div");
+      card.className = "notice-card " + colors[idx];
+      card.innerHTML = `
+        <div>
+          <div class="not-top">
+            <span class="not-badge">${currentLang === "en" ? ev.catEn : ev.catHi}</span>
+            <span class="days-left">⏳ ${badgeTxt}</span>
+          </div>
+          <h3>${formatD(ev.date)}: ${currentLang === "en" ? ev.titleEn : ev.titleHi}</h3>
+          <p>${currentLang === "en" ? ev.descEn : ev.descHi} <strong>${currentLang === "en" ? "Penalty:" : "जुर्माना:"}</strong> ${currentLang === "en" ? ev.penEn : ev.penHi}.</p>
+        </div>
+        <button type="button" class="not-btn" onclick="sendWA('${ev.wa.replace(/'/g, "\\'")}')">${currentLang === "en" ? "Get Filing Support on WhatsApp →" : "व्हाट्सएप पर फाइलिंग सहायता लें →"}</button>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function renderTable(filter) {
+    currentFilter = filter;
+    const tbody = document.getElementById("auto-cal-tbody");
+    tbody.innerHTML = "";
+    allEvents.filter(e => filter === "all" || e.cat === filter).forEach(ev => {
+      const diff = daysDiff(ev.date);
+      const isUrgent = diff <= 7;
+      const statusTxt = currentLang === "en"
+        ? (diff === 0 ? "🔴 Due Today" : (diff <= 7 ? `🟠 In ${diff} days` : `🟢 In ${diff} days`))
+        : (diff === 0 ? "🔴 आज अंतिम दिन" : (diff <= 7 ? `🟠 ${diff} दिन बाकी` : `🟢 ${diff} दिन बाकी`));
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><span class="date-pill ${isUrgent ? "urgent" : ""}">${formatD(ev.date)}</span></td>
+        <td style="font-weight:700; font-size:13px;">${statusTxt}</td>
+        <td><span class="cat-pill">${currentLang === "en" ? ev.catEn : ev.catHi}</span></td>
+        <td><strong>${currentLang === "en" ? ev.titleEn : ev.titleHi}</strong><br><small style="color:#64748b;">${currentLang === "en" ? ev.descEn : ev.descHi}</small></td>
+        <td style="color:#b91c1c; font-weight:600;">${currentLang === "en" ? ev.penEn : ev.penHi}</td>
+        <td><button type="button" class="book-btn" onclick="sendWA('${ev.wa.replace(/'/g, "\\'")}')">${currentLang === "en" ? "File Now" : "अभी भरें"}</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function filterCal(cat, btn) {
+    document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderTable(cat);
+  }
+
+  // Auto-Fetch Live Ministry of Finance (PIB India) RSS Feed via rss2json
+  async function loadGovtFeed() {
+    const feedEl = document.getElementById("live-govt-feed");
+    try {
+      const pibRss = encodeURIComponent("https://pib.gov.in");
+      const res = await fetch("https://rss2json.com" + pibRss);
+      const data = await res.json();
+      if (data.status === "ok" && data.items && data.items.length > 0) {
+        const taxKeywords = /tax|gst|cbdt|cbic|finance|itr|tds|customs|excise|return|revenue/i;
+        let filtered = data.items.filter(item => taxKeywords.test(item.title));
+        if (filtered.length < 3) filtered = data.items.slice(0, 4);
+        feedEl.innerHTML = "";
+        filtered.slice(0, 4).forEach(item => {
+          const div = document.createElement("div");
+          div.className = "feed-item";
+          div.innerHTML = `<a href="${item.link}" target="_blank" rel="noopener">📰 ${item.title} ↗</a><span class="feed-date">Official PIB Press Release • ${item.pubDate.split(" ")[0]}</span>`;
+          feedEl.appendChild(div);
+        });
+      } else {
+        throw new Error("Fallback");
+      }
+    } catch (e) {
+      feedEl.innerHTML = `
+        <div class="feed-item"><a href="https://incometax.gov.in" target="_blank" rel="noopener">📰 Income Tax e-Filing Portal: Check AIS/TIS &amp; File Belated/Revised ITR (AY 2026-27) ↗</a><span class="feed-date">Income Tax Department, Govt. of India</span></div>
+        <div class="feed-item"><a href="https://gst.gov.in" target="_blank" rel="noopener">📰 GST Portal Advisories: GSTR-2B Auto-Population &amp; GSTR-9 Annual Return Updates ↗</a><span class="feed-date">Goods &amp; Services Tax Network (GSTN)</span></div>
+      `;
+    }
+  }
+
+  renderNotices();
+  renderTable("all");
+  loadGovtFeed();
+</script>
+</body>
+</html>
 
