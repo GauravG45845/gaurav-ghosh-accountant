@@ -47,3 +47,34 @@ document.addEventListener("DOMContentLoaded", function () {
     nav.innerHTML = menuHTML;
   });
 });
+// Auto-inject Favicon Logo & Site Name across all pages
+(function() {
+  const head = document.head;
+
+  // 1. Standard Favicon
+  if (!document.querySelector("link[rel*='icon']")) {
+    const favicon = document.createElement("link");
+    favicon.rel = "icon";
+    favicon.type = "image/png";
+    favicon.sizes = "96x96";
+    favicon.href = "/favicon.png";
+    head.appendChild(favicon);
+  }
+
+  // 2. Apple Touch Icon
+  if (!document.querySelector("link[rel='apple-touch-icon']")) {
+    const appleIcon = document.createElement("link");
+    appleIcon.rel = "apple-touch-icon";
+    appleIcon.sizes = "180x180";
+    appleIcon.href = "/favicon.png";
+    head.appendChild(appleIcon);
+  }
+
+  // 3. Google Site Name Meta Tag
+  if (!document.querySelector("meta[property='og:site_name']")) {
+    const siteName = document.createElement("meta");
+    siteName.setAttribute("property", "og:site_name");
+    siteName.content = "Gaurav Ghosh";
+    head.appendChild(siteName);
+  }
+})();
