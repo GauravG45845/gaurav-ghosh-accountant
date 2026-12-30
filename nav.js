@@ -27,11 +27,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const menuItems = [
     { href: "index.html", label: "🏠 Home", match: "index.html" },
-    { href: "gst.html", label: "🧾 GST Hub", match: "gst.html" },
-    { href: "itr.html", label: "💼 Income Tax (ITR)", match: "itr.html" },
+    { href: "gst.html", label: "🧾 GST", match: "gst.html" },
+    { href: "itr.html", label: "💼 ITR", match: "itr.html" },
     { href: "tax-calendar.html", label: "📅 Tax Calendar", match: "tax-calendar.html" },
     { href: "tools.html", label: "🛠️ Business Tools", match: "tools.html" },
-    { href: "tools-qa.html", label: "📊 Tools &amp; Public Q&amp;A", match: "tools-qa.html" },
+    { href: "tools-qa.html", label: "📊 Tools Q&amp;A", match: "tools-qa.html" },
     { href: "index.html#client-reviews", label: "⭐ Reviews", match: "" },
     { href: "index.html#experience", label: "Experience", match: "" },
     { href: "index.html#contact", label: "📞 Contact", match: "" }
