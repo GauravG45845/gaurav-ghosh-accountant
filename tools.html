@@ -1,1 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All-in-One Business & Finance Tools</title>
+  <!-- Chart.js for EMI & SIP Visuals -->
+  <script src="https://jsdelivr.net"></script>
+  <!-- QRCode.js for UPI & Link QR Generation -->
+  <script src="https://cloudflare.com"></script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #10b981;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .master-container {
+      max-width: 1050px; margin: 0 auto; background: var(--card);
+      border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff; padding: 22px 25px; text-align: center;
+    }
+    .header h1 { margin: 0; font-size: 1.6rem; }
+    .header p { margin: 6px 0 0; font-size: 0.9rem; opacity: 0.9; }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex; flex-wrap: wrap; background: #f1f5f9;
+      border-bottom: 1px solid var(--border); padding: 8px; gap: 6px;
+    }
+    .tab-btn {
+      flex: 1; min-width: 140px; padding: 11px 14px; border: none;
+      background: transparent; color: var(--muted); font-weight: 600;
+      border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 0.9rem;
+    }
+    .tab-btn:hover { background: #e2e8f0; color: var(--text); }
+    .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(37,99,235,0.3); }
+
+    /* Tool Panels */
+    .tool-section { display: none; padding: 25px; animation: fadeIn 0.25s ease; }
+    .tool-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; align-items: start; }
+    @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.95rem; outline: none; transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+
+    .btn {
+      background: var(--primary); color: #fff; border: none; padding: 11px 18px;
+      border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem;
+      display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-green { background: var(--accent); }
+    .btn-green:hover { background: #059669; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    /* Result Cards */
+    .result-box {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px;
+    }
+    .stat-row {
+      display: flex; justify-content: space-between; padding: 10px 0;
+      border-bottom: 1px dashed var(--border); font-size: 0.95rem;
+    }
+    .stat-row:last-child { border-bottom: none; font-weight: 700; font-size: 1.05rem; color: var(--primary); }
+    .chart-wrap { max-width: 240px; margin: 15px auto 0; }
+
+    /* Quotation & Receipt Printable Sheet */
+    .print-sheet {
+      background: #fff; border: 1px solid #cbd5e1; padding: 25px;
+      border-radius: 8px; margin-top: 15px;
+    }
+    table.q-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+    table.q-table th, table.q-table td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+    table.q-table th { background: #f1f5f9; }
+    .stamp-box {
+      width: 90px; height: 70px; border: 1px dashed #64748b;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; color: #64748b; text-align: center;
+    }
+
+    /* QR Box */
+    .qr-preview {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 260px; background: #fff; border: 1px dashed #cbd5e1;
+      border-radius: 10px; padding: 20px; text-align: center;
+    }
+    #qrcode { margin: 12px auto; padding: 12px; background: #fff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+
+    /* Print Media Query */
+    @media print {
+      body * { visibility: hidden; }
+      .printable-area, .printable-area * { visibility: visible; }
+      .printable-area {
+        position: absolute; left: 0; top: 0; width: 100%;
+        border: none !important; box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="master-container">
+  <div class="header no-print">
+    <h1>Smart Business & Finance Toolkit</h1>
+    <p>Loan EMI • SIP Planner • Quotation Maker • Rent Receipt • UPI & Link QR Generator</p>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="tabs no-print">
+    <button class="tab-btn active" onclick="openTab('emi-tab', this)">Loan EMI</button>
+    <button class="tab-btn" onclick="openTab('sip-tab', this)">SIP Planner</button>
+    <button class="tab-btn" onclick="openTab('quote-tab', this)">Quotation Maker</button>
+    <button class="tab-btn" onclick="openTab('rent-tab', this)">Rent Receipt</button>
+    <button class="tab-btn" onclick="openTab('qr-tab', this)">UPI & Link QR</button>
+  </div>
+
+  <!-- 1. LOAN EMI CALCULATOR -->
+  <div id="emi-tab" class="tool-section active">
+    <div class="grid-2">
+      <div>
+        <h3>Loan EMI Calculator</h3>
+        <div class="form-group">
+          <label>Loan Amount (₹)</label>
+          <input type="number" id="emi-amount" value="500000" oninput="calcEMI()" />
+        </div>
+        <div class="form-group">
+          <label>Interest Rate (% p.a.)</label>
+          <input type="number" id="emi-rate" value="9.5" step="0.1" oninput="calcEMI()" />
+        </div>
+        <div class="form-group">
+          <label>Loan Tenure (Years)</label>
+          <input type="number" id="emi-years" value="5" oninput="calcEMI()" />
+        </div>
+      </div>
+      <div class="result-box">
+        <div class="stat-row"><span>Monthly EMI:</span> <span id="res-emi">₹ 0</span></div>
+        <div class="stat-row"><span>Principal Amount:</span> <span id="res-principal">₹ 0</span></div>
+        <div class="stat-row"><span>Total Interest:</span> <span id="res-interest">₹ 0</span></div>
+        <div class="stat-row"><span>Total Payment:</span> <span id="res-total">₹ 0</span></div>
+        <div class="chart-wrap"><canvas id="emiChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SIP PLANNER -->
+  <div id="sip-tab" class="tool-section">
+    <div class="grid-2">
+      <div>
+        <h3>SIP & Wealth Planner</h3>
+        <div class="form-group">
+          <label>Monthly Investment (₹)</label>
+          <input type="number" id="sip-amount" value="5000" oninput="calcSIP()" />
+        </div>
+        <div class="form-group">
+          <label>Expected Annual Return (%)</label>
+          <input type="number" id="sip-rate" value="12" step="0.5" oninput="calcSIP()" />
+        </div>
+        <div class="form-group">
+          <label>Time Period (Years)</label>
+          <input type="number" id="sip-years" value="10" oninput="calcSIP()" />
+        </div>
+      </div>
+      <div class="result-box">
+        <div class="stat-row"><span>Invested Amount:</span> <span id="sip-invested">₹ 0</span></div>
+        <div class="stat-row"><span>Est. Returns:</span> <span id="sip-returns">₹ 0</span></div>
+        <div class="stat-row"><span>Total Future Value:</span> <span id="sip-total">₹ 0</span></div>
+        <div class="chart-wrap"><canvas id="sipChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. QUOTATION MAKER -->
+  <div id="quote-tab" class="tool-section">
+    <div class="grid-2">
+      <div class="no-print">
+        <h3>Create Quotation</h3>
+        <div class="form-group">
+          <label>Your Business / Firm Name</label>
+          <input type="text" id="q-from" value="ABC Enterprises" oninput="renderQuote()" />
+        </div>
+        <div class="form-group">
+          <label>Client / Customer Name</label>
+          <input type="text" id="q-to" value="XYZ Traders" oninput="renderQuote()" />
+        </div>
+        <div class="form-group">
+          <label>Quotation Date</label>
+          <input type="date" id="q-date" oninput="renderQuote()" />
+        </div>
+        <hr style="border:0; border-top:1px solid var(--border); margin:15px 0;">
+        <label>Add Item / Service</label>
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <input type="text" id="item-name" placeholder="Description" style="flex:2;" />
+          <input type="number" id="item-qty" placeholder="Qty" value="1" style="flex:1;" />
+          <input type="number" id="item-price" placeholder="Rate ₹" style="flex:1;" />
+        </div>
+        <div class="form-group">
+          <label>GST Rate (%)</label>
+          <select id="q-gst" onchange="renderQuote()">
+            <option value="0">0% (No GST)</option>
+            <option value="5">5% GST</option>
+            <option value="12">12% GST</option>
+            <option value="18" selected>18% GST</option>
+          </select>
+        </div>
+        <button class="btn" onclick="addQuoteItem()">+ Add Item</button>
+        <button class="btn btn-outline" onclick="clearQuoteItems()">Clear Items</button>
+      </div>
+
+      <!-- Printable Quotation Preview -->
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center;" class="no-print">
+          <strong>Live Preview</strong>
+          <button class="btn btn-green" onclick="printSection('quote-print')">Print / Save PDF</button>
+        </div>
+        <div id="quote-print" class="print-sheet">
+          <div style="display:flex; justify-content:space-between; border-bottom:2px solid #1e293b; padding-bottom:10px;">
+            <div>
+              <h2 style="margin:0; color:#1e3a8a;" id="p-q-from">ABC Enterprises</h2>
+              <small>Quotation / Estimate</small>
+            </div>
+            <div style="text-align:right;">
+              <strong>Date:</strong> <span id="p-q-date"></span><br>
+              <strong>Quote #:</strong> QT-101
+            </div>
+          </div>
+          <p style="margin:12px 0;"><strong>To:</strong> <span id="p-q-to">XYZ Traders</span></p>
+          <table class="q-table">
+            <thead>
+              <tr><th>#</th><th>Item Description</th><th>Qty</th><th>Rate (₹)</th><th>Amount (₹)</th></tr>
+            </thead>
+            <tbody id="q-items-body"></tbody>
+          </table>
+          <div style="text-align:right; font-size:0.95rem;">
+            <div>Subtotal: <strong>₹ <span id="q-sub">0.00</span></strong></div>
+            <div>GST (<span id="p-q-gst">18</span>%): <strong>₹ <span id="q-tax">0.00</span></strong></div>
+            <div style="font-size:1.15rem; color:#1e3a8a; margin-top:5px;">Grand Total: <strong>₹ <span id="q-grand">0.00</span></strong></div>
+          </div>
+          <div style="margin-top:35px; text-align:right; font-size:0.85rem;">
+            _______________________<br>Authorized Signatory
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. RENT RECEIPT GENERATOR -->
+  <div id="rent-tab" class="tool-section">
+    <div class="grid-2">
+      <div class="no-print">
+        <h3>Rent Receipt Generator (HRA)</h3>
+        <div class="form-group">
+          <label>Tenant Name (Employee)</label>
+          <input type="text" id="r-tenant" value="Rahul Sharma" oninput="renderRent()" />
+        </div>
+        <div class="form-group">
+          <label>Landlord Name (Owner)</label>
+          <input type="text" id="r-owner" value="Suresh Verma" oninput="renderRent()" />
+        </div>
+        <div class="form-group">
+          <label>Landlord PAN (Optional if Rent > ₹1L/yr)</label>
+          <input type="text" id="r-pan" placeholder="ABCDE1234F" oninput="renderRent()" />
+        </div>
+        <div class="form-group">
+          <label>Monthly / Total Rent Amount (₹)</label>
+          <input type="number" id="r-amount" value="12000" oninput="renderRent()" />
+        </div>
+        <div class="form-group">
+          <label>Rent Period (e.g. April 2026 to March 2027)</label>
+          <input type="text" id="r-period" value="December 2026" oninput="renderRent()" />
+        </div>
+        <div class="form-group">
+          <label>Rented Property Address</label>
+          <textarea id="r-addr" rows="2" oninput="renderRent()">Flat 2B, Shanti Apartment, Kolkata - 700001</textarea>
+        </div>
+      </div>
+
+      <!-- Printable Rent Receipt -->
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center;" class="no-print">
+          <strong>Receipt Preview</strong>
+          <button class="btn btn-green" onclick="printSection('rent-print')">Print / Save PDF</button>
+        </div>
+        <div id="rent-print" class="print-sheet">
+          <div style="text-align:center; border-bottom:1px solid #94a3b8; padding-bottom:8px;">
+            <h2 style="margin:0;">RENT RECEIPT</h2>
+            <small>Generated for HRA Income Tax Exemption</small>
+          </div>
+          <p style="line-height:1.7; margin-top:16px; font-size:0.95rem;">
+            Received a sum of <strong>₹ <span id="p-r-amount">12,000</span>/-</strong> from
+            <strong><span id="p-r-tenant">Rahul Sharma</span></strong> towards the rent of property situated at
+            <strong><span id="p-r-addr">Flat 2B, Shanti Apartment, Kolkata - 700001</span></strong>
+            for the period <strong><span id="p-r-period">December 2026</span></strong>.
+          </p>
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:30px;">
+            <div style="font-size:0.85rem;">
+              <strong>Landlord Name:</strong> <span id="p-r-owner">Suresh Verma</span><br>
+              <strong>Landlord PAN:</strong> <span id="p-r-pan">N/A</span>
+            </div>
+            <div class="stamp-box">Affix ₹1<br>Revenue Stamp<br>& Sign</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. UPI & LINK QR CODE GENERATOR -->
+  <div id="qr-tab" class="tool-section">
+    <div class="grid-2">
+      <div>
+        <h3>UPI Payment & Link QR Maker</h3>
+        <div class="form-group">
+          <label>QR Type</label>
+          <select id="qr-type" onchange="toggleQRInputs()">
+            <option value="upi">UPI Payment QR (GPay / PhonePe / Paytm)</option>
+            <option value="link">Website URL / Text QR</option>
+          </select>
+        </div>
+
+        <div id="upi-fields">
+          <div class="form-group">
+            <label>Merchant / Payee Name</label>
+            <input type="text" id="qr-name" placeholder="e.g. Gaurav Traders" oninput="generateQR()" />
+          </div>
+          <div class="form-group">
+            <label>UPI ID (VPA)</label>
+            <input type="text" id="qr-upi" placeholder="e.g. merchant@okaxis" oninput="generateQR()" />
+          </div>
+          <div class="form-group">
+            <label>Fixed Amount ₹ (Optional - leave blank for customer entry)</label>
+            <input type="number" id="qr-amt" placeholder="e.g. 500" oninput="generateQR()" />
+          </div>
+        </div>
+
+        <div id="link-fields" style="display:none;">
+          <div class="form-group">
+            <label>Enter Website URL or Text</label>
+            <input type="text" id="qr-url" value="https://example.com" oninput="generateQR()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-preview">
+        <strong id="qr-label">Scan & Pay with Any UPI App</strong>
+        <div id="qrcode"></div>
+        <small id="qr-subtext" style="color:var(--muted); margin-bottom:12px;">Enter UPI ID to generate live QR</small>
+        <button class="btn btn-green" onclick="downloadQR()">Download QR Image (PNG)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Tab Switcher
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.tool-section').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Format INR
+  const fmt = num => '₹ ' + Math.round(num).toLocaleString('en-IN');
+
+  // 1. EMI Calculator
+  let emiChart;
+  function calcEMI() {
+    const P = parseFloat(document.getElementById('emi-amount').value) || 0;
+    const annualRate = parseFloat(document.getElementById('emi-rate').value) || 0;
+    const years = parseFloat(document.getElementById('emi-years').value) || 0;
+    const r = annualRate / 12 / 100;
+    const n = years * 12;
+
+    let emi = 0;
+    if (r > 0 && n > 0) {
+      emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    } else if (n > 0) {
+      emi = P / n;
+    }
+    const totalPay = emi * n;
+    const totalInt = Math.max(0, totalPay - P);
+
+    document.getElementById('res-emi').innerText = fmt(emi);
+    document.getElementById('res-principal').innerText = fmt(P);
+    document.getElementById('res-interest').innerText = fmt(totalInt);
+    document.getElementById('res-total').innerText = fmt(totalPay);
+
+    const ctx = document.getElementById('emiChart').getContext('2d');
+    if (emiChart) emiChart.destroy();
+    emiChart = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Principal', 'Interest'],
+        datasets: [{ data: [P, totalInt], backgroundColor: ['#2563eb', '#f59e0b'] }]
+      },
+      options: { plugins: { legend: { position: 'bottom' } } }
+    });
+  }
+
+  // 2. SIP Calculator
+  let sipChart;
+  function calcSIP() {
+    const P = parseFloat(document.getElementById('sip-amount').value) || 0;
+    const annualRate = parseFloat(document.getElementById('sip-rate').value) || 0;
+    const years = parseFloat(document.getElementById('sip-years').value) || 0;
+    const i = annualRate / 12 / 100;
+    const n = years * 12;
+
+    let fv = 0;
+    if (i > 0 && n > 0) {
+      fv = P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+    } else {
+      fv = P * n;
+    }
+    const invested = P * n;
+    const returns = Math.max(0, fv - invested);
+
+    document.getElementById('sip-invested').innerText = fmt(invested);
+    document.getElementById('sip-returns').innerText = fmt(returns);
+    document.getElementById('sip-total').innerText = fmt(fv);
+
+    const ctx = document.getElementById('sipChart').getContext('2d');
+    if (sipChart) sipChart.destroy();
+    sipChart = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Invested', 'Est. Returns'],
+        datasets: [{ data: [invested, returns], backgroundColor: ['#64748b', '#10b981'] }]
+      },
+      options: { plugins: { legend: { position: 'bottom' } } }
+    });
+  }
+
+  // 3. Quotation Maker
+  let quoteItems = [{ name: 'Web Design & Development', qty: 1, price: 15000 }];
+  function addQuoteItem() {
+    const name = document.getElementById('item-name').value.trim();
+    const qty = parseFloat(document.getElementById('item-qty').value) || 1;
+    const price = parseFloat(document.getElementById('item-price').value) || 0;
+    if (!name) return alert('Please enter item description');
+    quoteItems.push({ name, qty, price });
+    document.getElementById('item-name').value = '';
+    document.getElementById('item-price').value = '';
+    renderQuote();
+  }
+  function clearQuoteItems() {
+    quoteItems = [];
+    renderQuote();
+  }
+  function renderQuote() {
+    document.getElementById('p-q-from').innerText = document.getElementById('q-from').value || 'Business Name';
+    document.getElementById('p-q-to').innerText = document.getElementById('q-to').value || 'Client Name';
+    document.getElementById('p-q-date').innerText = document.getElementById('q-date').value;
+    const gstRate = parseFloat(document.getElementById('q-gst').value) || 0;
+    document.getElementById('p-q-gst').innerText = gstRate;
+
+    const tbody = document.getElementById('q-items-body');
+    tbody.innerHTML = '';
+    let sub = 0;
+    quoteItems.forEach((item, idx) => {
+      const amt = item.qty * item.price;
+      sub += amt;
+      tbody.innerHTML += `<tr><td>${idx + 1}</td><td>${item.name}</td><td>${item.qty}</td><td>${item.price.toFixed(2)}</td><td>${amt.toFixed(2)}</td></tr>`;
+    });
+    const tax = (sub * gstRate) / 100;
+    document.getElementById('q-sub').innerText = sub.toFixed(2);
+    document.getElementById('q-tax').innerText = tax.toFixed(2);
+    document.getElementById('q-grand').innerText = (sub + tax).toFixed(2);
+  }
+
+  // 4. Rent Receipt
+  function renderRent() {
+    document.getElementById('p-r-tenant').innerText = document.getElementById('r-tenant').value;
+    document.getElementById('p-r-owner').innerText = document.getElementById('r-owner').value;
+    document.getElementById('p-r-pan').innerText = document.getElementById('r-pan').value || 'N/A';
+    const amt = parseFloat(document.getElementById('r-amount').value) || 0;
+    document.getElementById('p-r-amount').innerText = amt.toLocaleString('en-IN');
+    document.getElementById('p-r-period').innerText = document.getElementById('r-period').value;
+    document.getElementById('p-r-addr').innerText = document.getElementById('r-addr').value;
+  }
+
+  // Print Helper
+  function printSection(elementId) {
+    document.querySelectorAll('.print-sheet').forEach(el => el.classList.remove('printable-area'));
+    document.getElementById(elementId).classList.add('printable-area');
+    window.print();
+  }
+
+  // 5. QR Code Generator
+  let qrObj;
+  function toggleQRInputs() {
+    const type = document.getElementById('qr-type').value;
+    document.getElementById('upi-fields').style.display = type === 'upi' ? 'block' : 'none';
+    document.getElementById('link-fields').style.display = type === 'link' ? 'block' : 'none';
+    document.getElementById('qr-label').innerText = type === 'upi' ? 'Scan & Pay with Any UPI App' : 'Scan QR Code';
+    generateQR();
+  }
+  function generateQR() {
+    const type = document.getElementById('qr-type').value;
+    const container = document.getElementById('qrcode');
+    container.innerHTML = '';
+    let qrData = '';
+
+    if (type === 'upi') {
+      const upi = document.getElementById('qr-upi').value.trim() || 'demo@upi';
+      const name = encodeURIComponent(document.getElementById('qr-name').value.trim() || 'Merchant');
+      const amt = document.getElementById('qr-amt').value.trim();
+      qrData = `upi://pay?pa=${upi}&pn=${name}&cu=INR` + (amt ? `&am=${amt}` : '');
+      document.getElementById('qr-subtext').innerText = `UPI ID: ${upi}` + (amt ? ` | Amount: ₹${amt}` : '');
+    } else {
+      qrData = document.getElementById('qr-url').value.trim() || 'https://example.com';
+      document.getElementById('qr-subtext').innerText = qrData;
+    }
+
+    qrObj = new QRCode(container, { text: qrData, width: 190, height: 190 });
+  }
+  function downloadQR() {
+    const img = document.querySelector('#qrcode img');
+    if (!img) return;
+    const link = document.createElement('a');
+    link.href = img.src;
+    link.download = 'QR-Code.png';
+    link.click();
+  }
+
+  // Initialize Defaults on Load
+  window.onload = () => {
+    document.getElementById('q-date').valueAsDate = new Date();
+    calcEMI();
+    calcSIP();
+    renderQuote();
+    renderRent();
+    generateQR();
+  };
+</script>
+
+</body>
+</html>
 
